@@ -1,0 +1,23 @@
+# made by 100x verify mutate
+# command: python3 -m unittest test_control.ControlTests.test_restart
+# defect: control.py:145 edit: Ignore earlier dispatches
+# exit: 1
+# digest: ae78e21efed55a12
+FAIL  replay. a planted defect made the check fail at control.py:145: edit: Ignore earlier dispatches (exit 1)
+F
+======================================================================
+FAIL: test_restart (test_control.ControlTests.test_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/test_control.py", line 111, in test_restart
+    self.assertEqual(result['errorCode'], 'already_dispatched')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'journal_error' != 'already_dispatched'
+- journal_error
++ already_dispatched
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

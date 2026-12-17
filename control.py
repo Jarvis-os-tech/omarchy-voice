@@ -43,7 +43,7 @@ def validate(r):
     for field in ('actionId', 'objectiveId', 'taskId', 'agentId', 'idempotencyKey', 'cancellationRef'):
         require(isinstance(r[field], str) and IDENTIFIER.fullmatch(r[field]), 'invalid_' + field)
     require(r['authorizationRef'] == 'operator' and r['recoveryPolicy'] == 'inspect', 'unsupported_policy')
-    require(type(r['deadlineMs']) is int and r['deadlineMs'] <= now() + 300_000, 'invalid_deadline')
+    require(type(r['deadlineMs']) is int and 0 <= r['deadlineMs'] <= now() + 300_000, 'invalid_deadline')
     require(isinstance(r['capabilityId'], str) and r['capabilityId'] in CAPABILITIES, 'unknown_capability')
     require(type(r['target']) is dict and r['target'].keys() == {'id'}, 'invalid_target')
     spec = CAPABILITIES[r['capabilityId']]
@@ -155,12 +155,14 @@ class Control:
                             (key, r['actionId'], cap, digest(r), now(), 'unknown'))
             reserved = True
             state = platform.apply(cap, target, params, before) if spec.risk else before
-            check()
             result['evidence'] = [{'source': spec.source, 'state': state}]
             result['observedPostconditions'] = [{'field': k, 'equals': v} for k, v in state.items()]
+            check()
             if not matches(state, r['expectedPostconditions']):
                 raise ActionError('postcondition_failed', 'partial' if spec.risk else 'failed')
             result['status'] = 'succeeded'
+        except sqlite3.Error:
+            result.update(status='unknown' if reserved else 'blocked', errorCode='journal_error')
         except (ActionError, OSError, ValueError, KeyError, KeyboardInterrupt) as exc:
             code = 'cancelled' if isinstance(exc, KeyboardInterrupt) else 'adapter_error'
             status = 'cancelled' if code == 'cancelled' else 'failed'
@@ -171,8 +173,11 @@ class Control:
             result.update(status=status, errorCode=code, retryable=not reserved and status == 'failed')
         result['durationMs'] = round((time.monotonic() - started) * 1000)
         if reserved:
-            self.db.execute('UPDATE journal SET status=?,error=?,evidence=? WHERE key=?',
-                            (result['status'], result.get('errorCode'), digest(result['evidence']), key))
+            try:
+                self.db.execute('UPDATE journal SET status=?,error=?,evidence=? WHERE key=?',
+                                (result['status'], result.get('errorCode'), digest(result['evidence']), key))
+            except sqlite3.Error:
+                result.update(status='unknown', errorCode='journal_error', retryable=False)
         return result
 
 
@@ -188,7 +193,11 @@ def show(value):
 
 def main():
     parser = argparse.ArgumentParser(description='JARVIS • Local Linux control. No command changes your desktop by default.',
-        epilog='Start: python3 control.py get desktop.state\nChanges: plan → review → run --approve DIGEST. See README.md.',
+        epilog='Try these without applying changes:\n'
+               '  python3 control.py list\n'
+               '  python3 control.py get desktop.state\n'
+               '  python3 control.py plan workspace.switch 2\n'
+               'Changes need approval: plan → review → run --approve DIGEST. See README.md.',
         formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest='command')
     commands.add_parser('list', help='show capability contracts and available tools')
@@ -230,7 +239,9 @@ def main():
                 data['preconditions'].append({'field': 'focused', 'equals': True})
         validate(data)
         if cmd == 'plan':
-            show(data)
+            wire = json.dumps(data, ensure_ascii=sys.stdout.isatty(), separators=(',', ':')).encode() + b'\n'
+            require(len(wire) <= 262144, 'input_too_large')
+            sys.stdout.buffer.write(wire)
             return 0
     core = Control(home)
     if cmd in ('stop', 'resume'):
@@ -286,6 +297,10 @@ if __name__ == '__main__':
         sys.exit(main())
     except (ActionError, OSError, sqlite3.Error, ValueError, RecursionError) as exc:
         code = exc.code if isinstance(exc, ActionError) else 'invalid_json' if isinstance(exc, (ValueError, RecursionError)) else 'state_unavailable'
+        if code in ('invalid_target', 'invalid_parameters', 'unknown_capability'):
+            print('Use python3 control.py list for supported inputs. Terminal targets: uname, uptime, df.', file=sys.stderr)
+        elif code == 'approval_required':
+            print('Review the plan first: python3 control.py review < PLAN', file=sys.stderr)
         show(dict(actionId='', status='blocked', errorCode=code, durationMs=0, retryable=False,
                   evidence=[], observedPostconditions=[]))
         sys.exit(2)

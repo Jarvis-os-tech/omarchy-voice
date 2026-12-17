@@ -1,0 +1,20 @@
+# made by 100x verify mutate
+# command: python3 -m unittest test_control.ControlTests.test_deadline
+# defect: control.py:133 edit: Dispatch an expired request
+# exit: 1
+# digest: a2bb635ff4d74383
+FAIL  deadline. a planted defect made the check fail at control.py:133: edit: Dispatch an expired request (exit 1)
+E
+======================================================================
+ERROR: test_deadline (test_control.ControlTests.test_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/test_control.py", line 185, in test_deadline
+    self.assertEqual(self.execute(self.create)['errorCode'], 'deadline')
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'errorCode'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (errors=1)

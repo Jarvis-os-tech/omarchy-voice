@@ -28,7 +28,11 @@ python3 control.py run --approve PASTE_DIGEST_HERE < "$plan"
 python3 control.py get file.read note.txt
 ```
 
+If the same plan is run twice, the second attempt exits 1 with `already_dispatched`. This does not mean the original action failed. Check `previousStatus`, `history` and the target before making another plan. Exit 2 is for rejection before execution starts.
+
 `plan` produces a request, not an authorization. Plans expire after two minutes. `review` displays the parsed request and computes a SHA-256 fingerprint bound to this state directory and stop generation. **The trusted operator supplies the approval separately.** Never pipe a generated digest straight into `run` or give an untrusted agent this shell, the state directory or the approval argument. A digest is not authentication or a secret. This is a local tool for an operator, not a security boundary against another process running as you.
+
+File creation and moves use Linux `renameat2` without replacement. A crash before publication may leave a hidden `.stage-` file under `files/`; inspect it locally before removing it. A `journal_error` after dispatch means the receipt could not be saved, even if the file exists. Inspect the target before issuing a new request.
 
 `python3 control.py cancel REF` cancels a `cancellationRef`. `stop` blocks new executions and requests interruption of current work. A dispatched operation may already have taken effect: `unknown` means inspect the target before planning again. Closing a window requests a graceful close; an unsaved-work dialog is not success. Use a window address from `desktop.state`. `active` resolves at **plan time** and also requires focus at execution, so a focus change blocks it.
 

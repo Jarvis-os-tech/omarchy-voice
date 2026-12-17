@@ -1,0 +1,23 @@
+# made by 100x verify mutate
+# command: python3 -m unittest test_control.ControlTests.test_conditions
+# defect: control.py:161 edit: Ignore unmet expectations
+# exit: 1
+# digest: c4fbd9072a9a2d0a
+FAIL  observe. a planted defect made the check fail at control.py:161: edit: Ignore unmet expectations (exit 1)
+F
+======================================================================
+FAIL: test_conditions (test_control.ControlTests.test_conditions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/test_control.py", line 166, in test_conditions
+    self.assertEqual(result[0]['status'], 'partial')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'succeeded' != 'partial'
+- succeeded
++ partial
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

@@ -1,0 +1,42 @@
+# made by 100x verify mutate
+# command: python3 -m unittest test_control.ControlTests.test_reservation
+# defect: control.py:155 edit: Mark work successful before dispatch
+# exit: 1
+# digest: 8da1efcee79cc359
+FAIL  reserve. a planted defect made the check fail at control.py:155: edit: Mark work successful before dispatch (exit 1)
+F
+======================================================================
+FAIL: test_reservation (test_control.ControlTests.test_reservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/test_control.py", line 102, in test_reservation
+    self.assertEqual(self.execute(self.create)['status'], 'cancelled')
+                     ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "<project>/test_control.py", line 29, in execute
+    return self.core.execute(data, self.core.approval(data))
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/control.py", line 118, in execute
+    result = self._one(r, spec, epoch)
+  File "<project>/control.py", line 157, in _one
+    state = platform.apply(cap, target, params, before) if spec.risk else before
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "<project>/test_control.py", line 99, in interrupt
+    self.assertEqual(status, 'unknown')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'succeeded' != 'unknown'
+- succeeded
++ unknown
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+FAILED (failures=1)

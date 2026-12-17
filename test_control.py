@@ -1,5 +1,9 @@
+import json
 import hashlib
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -23,6 +27,19 @@ class ControlTests(unittest.TestCase):
 
     def execute(self, data):
         return self.core.execute(data, self.core.approval(data))
+
+    def test_browser_ambiguous(self):
+        from browser import browse
+        url = 'https://example.org/'
+        element = {'element-6066-11e4-a52e-4f735466cecf': 'one'}
+        with patch('browser.http.client.HTTPConnection') as http:
+            reply = http.return_value.getresponse.return_value
+            reply.status = 200
+            reply.read.side_effect = [json.dumps({'value': v}) for v in
+                                      ({'sessionId': 'a'}, None, url, [element, element], None)]
+            with self.assertRaisesRegex(ValueError, 'ambiguous_element'):
+                browse(1234, url, {'selector': 'a', 'destination': url + 'next'})
+            self.assertFalse(any('/click' in call.args[1] for call in http.return_value.request.call_args_list))
 
     def test_scope(self):
         for approval in (None, 'operator', 'yes'):
@@ -58,6 +75,24 @@ class ControlTests(unittest.TestCase):
         self.assertFalse(result['retryable'])
         self.assertNotIn(b'hello', (self.home / 'journal.db').read_bytes())
 
+    def test_journal_update_failure_after_create(self):
+        self.core.db.execute("""
+            CREATE TRIGGER fail_create BEFORE UPDATE ON journal
+            WHEN OLD.capability = 'file.create'
+            BEGIN SELECT RAISE(ABORT, 'cannot finalize'); END
+        """)
+        search = request('file.search', 'local', {'query': 'note'})
+        later = request('file.create', 'other', {'text': 'no'})
+        prior, result = self.execute([search, self.create, later])
+        self.assertEqual((prior['actionId'], prior['status']), (search['actionId'], 'succeeded'))
+        self.assertEqual(result['actionId'], self.create['actionId'])
+        self.assertEqual((result['status'], result['errorCode']), ('unknown', 'journal_error'))
+        self.assertEqual(result['evidence'][0]['state']['sha256'], hashlib.sha256(b'hello').hexdigest())
+        self.assertEqual(self.note.read_text(), 'hello')
+        self.assertFalse(self.note.with_name('other').exists())
+        replay = self.execute(self.create)
+        self.assertEqual((replay['errorCode'], replay['previousStatus']), ('already_dispatched', 'unknown'))
+
     def test_reservation(self):
         def interrupt(*args):
             status, = self.core.db.execute('SELECT status FROM journal').fetchone()
@@ -87,6 +122,28 @@ class ControlTests(unittest.TestCase):
         result = self.execute([self.create, edit, move, read])
         self.assertEqual([r['status'] for r in result], ['succeeded'] * 4)
         self.assertEqual(self.note.with_name('renamed').read_text(), 'second')
+        self.assertFalse(self.note.exists())
+
+    def test_interrupted_publication_is_readable(self):
+        publish = Linux.publish
+
+        def interrupt(source, dest):
+            publish(source, dest)
+            raise KeyboardInterrupt
+
+        move = request('file.move', 'note', {'to': 'renamed'})
+        for action, name in [(self.create, 'note'), (move, 'renamed')]:
+            with patch.object(Linux, 'publish', side_effect=interrupt):
+                result = self.execute(action)
+            self.assertEqual((result['status'], result['errorCode']), ('unknown', 'cancelled'))
+            read = self.execute(request('file.read', name, {}))
+            self.assertEqual(read['status'], 'succeeded')
+            self.assertEqual(read['evidence'][0]['state']['text'], 'hello')
+        self.assertFalse(self.note.exists())
+
+    def test_missing_read_stops_workflow(self):
+        result, = self.execute([request('file.read', 'missing', {}), self.create])
+        self.assertEqual((result['status'], result['errorCode']), ('failed', 'missing_file'))
         self.assertFalse(self.note.exists())
 
     def test_no_clobber(self):
@@ -128,13 +185,41 @@ class ControlTests(unittest.TestCase):
         self.assertEqual(self.execute(self.create)['errorCode'], 'deadline')
         self.assertFalse(self.note.exists())
 
+    def test_invalid_later_deadline_prevents_first_write(self):
+        read = request('file.read', 'note', {})
+        read['deadlineMs'] = -(10**400)
+        with self.assertRaisesRegex(ActionError, 'invalid_deadline'):
+            self.execute([self.create, read])
+        self.assertFalse(self.note.exists())
+
+    def test_utf8_plan_round_trip(self):
+        cli = [sys.executable, Path(__file__).with_name('control.py')]
+        env = dict(os.environ, XDG_STATE_HOME=str(self.home))
+        params = {'text': 'é' * 50_000}
+        plan = subprocess.check_output(cli + ['plan', 'file.create', 'note', '--params',
+                                              json.dumps(params, ensure_ascii=False)], env=env)
+        self.assertLessEqual(len(plan), 262144)
+        review = subprocess.check_output(cli + ['review'], input=plan, env=env)
+        self.assertEqual(json.loads(review)['requests']['parameters'], params)
+
     def test_launch_needs_new_window(self):
-        action = request('app.launch', 'sample.desktop', {'class': 'Example'})
-        with patch.object(Path, 'is_file', return_value=True), patch.object(Linux, 'windows', return_value=[{'address': '0x1', 'class': 'Example'}]), \
-                patch.object(Linux, 'run', return_value='ok'), patch('linux.time.sleep', side_effect=lambda _: self.core.cancel(action['cancellationRef'])):
-            result = self.execute(action)
-        self.assertNotEqual(result['status'], 'succeeded')
-        self.assertEqual(result['errorCode'], 'cancelled')
+        def launch(before, after):
+            action = request('app.launch', 'sample.desktop', {'class': 'Example'})
+            with patch.object(Path, 'is_file', return_value=True), patch.object(Path, 'is_symlink', return_value=False), \
+                    patch.object(Linux, 'windows', side_effect=[before, after]), \
+                    patch.object(Linux, 'run', return_value='ok'), patch('linux.time') as clock:
+                clock.monotonic.side_effect = [0, 6]
+                return self.execute(action)
+
+        old = {'address': '0xa', 'pid': 100, 'stableId': '4', 'class': 'Example'}
+        for previous_class in ('Loading', 'Example'):
+            with self.subTest(previous_class=previous_class):
+                result = launch([{**old, 'class': previous_class}], [old])
+                self.assertEqual(result['errorCode'], 'effect_not_observed')
+        new = {**old, 'address': '0xb', 'stableId': '5'}
+        result = launch([old], [old, new])
+        self.assertEqual(result['status'], 'succeeded')
+        self.assertEqual(result['evidence'][0]['state']['address'], '0xb')
 
     def test_window_close(self):
         r = request('window.close', '0xabc', {})
