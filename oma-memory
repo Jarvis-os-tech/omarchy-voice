@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+root="$(dirname "$(readlink -f "$0")")"
+export PYTHONPATH="$root/memory_core${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m oma_memory "$@"

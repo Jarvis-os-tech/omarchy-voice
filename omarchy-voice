@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+root="$(dirname "$(readlink -f "$0")")"
+export PYTHONPATH="$root/voice_layer${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m omarchy_voice "$@"
