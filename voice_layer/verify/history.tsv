@@ -1,0 +1,93 @@
+ts	id	event	commit	hash	note	result
+2026-12-18T02:34:17Z	voice-keys	add	no-commit	334a90d0d4670657	Credentials from an owner-only project file are distinct ordered provider pools; unrelated agent slots stay out.	unchecked
+2026-12-18T02:34:17Z	voice-keys	run	no-commit	334a90d0d4670657	exit 0, 1.5 s	holds
+2026-12-18T02:34:50Z	voice-keys	mutate	no-commit	334a90d0d4670657	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/voice-keys.txt	killed 1 of 1
+2026-12-18T02:35:16Z	voice-switch	add	no-commit	5334ec61709e37b4	Live moves immediately to the next key on a quota rejection.	unchecked
+2026-12-18T02:35:16Z	voice-switch	run	no-commit	5334ec61709e37b4	exit 0, 1.6 s	holds
+2026-12-18T02:35:21Z	voice-switch	mutate	no-commit	5334ec61709e37b4	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/voice-switch.txt	killed 1 of 1
+2026-12-18T02:35:21Z	voice-guard	add	no-commit	5334ec61709e37b4	Configuration and policy errors do not consume backups.	unchecked
+2026-12-18T02:35:21Z	voice-guard	run	no-commit	5334ec61709e37b4	exit 0, 1.6 s	holds
+2026-12-18T02:35:26Z	voice-guard	mutate	no-commit	5334ec61709e37b4	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/voice-guard.txt	killed 1 of 1
+2026-12-18T02:35:26Z	voice-session	add	no-commit	5334ec61709e37b4	After mid-turn quota failure the new connection has no old handle and no duplicate greeting.	unchecked
+2026-12-18T02:35:26Z	voice-session	run	no-commit	5334ec61709e37b4	exit 0, 1.6 s	holds
+2026-12-18T02:35:31Z	voice-session	mutate	no-commit	5334ec61709e37b4	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/voice-session.txt	killed 1 of 1
+2026-12-18T02:35:32Z	voice-groq	add	no-commit	44249891c2a3f2d6	Rejected and cooling Groq keys are skipped while an eligible reasoning key remains.	unchecked
+2026-12-18T02:35:32Z	voice-groq	run	no-commit	44249891c2a3f2d6	exit 0, 1.6 s	holds
+2026-12-18T02:35:37Z	voice-groq	mutate	no-commit	44249891c2a3f2d6	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/voice-groq.txt	killed 1 of 1
+2026-12-18T02:35:37Z	voice-bounded	add	no-commit	9a2b3bcacc117eaa	If each provider attempt returns a denial, activation stops after one pass over the unique keys.	unchecked
+2026-12-18T02:35:37Z	voice-bounded	run	no-commit	9a2b3bcacc117eaa	exit 0, 1.6 s	holds
+2026-12-18T02:35:42Z	voice-bounded	mutate	no-commit	9a2b3bcacc117eaa	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/voice-bounded.txt	killed 1 of 1
+2026-12-18T02:55:56Z	standby-state	add	no-commit	37a7f8f4c4759157	After a standby match the session remains quiet and ignores late replies.	unchecked
+2026-12-18T02:55:56Z	standby-state	run	no-commit	37a7f8f4c4759157	exit 0, 2.5 s	holds
+2026-12-18T02:56:03Z	standby-state	mutate	no-commit	37a7f8f4c4759157	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/standby-state.txt	killed 1 of 1
+2026-12-18T02:56:03Z	standby-transition	add	no-commit	f4c0e3bdcba5726b	A scored local command exits active conversation into wake mode.	unchecked
+2026-12-18T02:56:03Z	standby-transition	run	no-commit	f4c0e3bdcba5726b	exit 0, 1.7 s	holds
+2026-12-18T02:56:08Z	standby-transition	mutate	no-commit	f4c0e3bdcba5726b	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/standby-transition.txt	killed 1 of 1
+2026-12-18T02:56:09Z	standby-precondition	add	no-commit	a0230ecbf4b6476c	Only a complete direct request, not a quotation, correction or background voice, changes mode.	unchecked
+2026-12-18T02:56:09Z	standby-precondition	run	no-commit	a0230ecbf4b6476c	exit 0, 1.7 s	holds
+2026-12-18T02:56:14Z	standby-precondition	mutate	no-commit	a0230ecbf4b6476c	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/standby-precondition.txt	killed 1 of 1
+2026-12-18T02:56:14Z	standby-postcondition	add	no-commit	19a0b62bf64e50e2	On entering standby queued microphone data is discarded instead of uploaded.	unchecked
+2026-12-18T02:56:14Z	standby-postcondition	run	no-commit	19a0b62bf64e50e2	exit 0, 1.7 s	holds
+2026-12-18T02:56:20Z	standby-postcondition	mutate	no-commit	19a0b62bf64e50e2	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/standby-postcondition.txt	killed 1 of 1
+2026-12-18T02:56:20Z	standby-invariant	add	no-commit	97060c71565bc0e8	A partial wake name, unrelated phrase or low confidence cannot open the listener.	unchecked
+2026-12-18T02:56:20Z	standby-invariant	run	no-commit	97060c71565bc0e8	exit 0, 1.8 s	holds
+2026-12-18T02:56:25Z	standby-invariant	mutate	no-commit	97060c71565bc0e8	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/standby-invariant.txt	killed 1 of 1
+2026-12-18T02:56:25Z	standby-liveness	add	no-commit	46867aae08ddfe90	After standby and concurrent disconnect, an explicit wake signal returns to live without an earlier connection.	unchecked
+2026-12-18T02:56:25Z	standby-liveness	run	no-commit	46867aae08ddfe90	exit 0, 1.8 s	holds
+2026-12-18T02:56:33Z	standby-liveness	mutate	no-commit	46867aae08ddfe90	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/standby-liveness.txt	killed 1 of 1
+2026-12-18T02:56:33Z	waived-omarchy-voice-persona-py	waive	no-commit		Spoken guidance only. Controller and transport enforce standby independently of generated speech.	waived
+2026-12-18T02:56:33Z	voice-keys	run	no-commit	2b42104ea2fbd32c	exit 0, 1.6 s	holds
+2026-12-18T02:56:35Z	voice-keys	sync	no-commit	2b42104ea2fbd32c	Standby exits the transport before retrying a disconnect. No provider credential, failover or quota policy changed while live.	holds
+2026-12-18T02:56:35Z	voice-switch	run	no-commit	d343620473555dd1	exit 0, 1.7 s	holds
+2026-12-18T02:56:37Z	voice-switch	sync	no-commit	d343620473555dd1	Standby exits the transport before retrying a disconnect. No provider credential, failover or quota policy changed while live.	holds
+2026-12-18T02:56:37Z	voice-guard	run	no-commit	d343620473555dd1	exit 0, 1.7 s	holds
+2026-12-18T02:56:39Z	voice-guard	sync	no-commit	d343620473555dd1	Standby exits the transport before retrying a disconnect. No provider credential, failover or quota policy changed while live.	holds
+2026-12-18T02:56:39Z	voice-session	run	no-commit	d343620473555dd1	exit 0, 1.7 s	holds
+2026-12-18T02:56:41Z	voice-session	sync	no-commit	d343620473555dd1	Standby exits the transport before retrying a disconnect. No provider credential, failover or quota policy changed while live.	holds
+2026-12-18T02:56:41Z	voice-groq	run	no-commit	19a0b62bf64e50e2	exit 0, 1.7 s	holds
+2026-12-18T02:56:43Z	voice-groq	sync	no-commit	19a0b62bf64e50e2	Standby exits the transport before retrying a disconnect. No provider credential, failover or quota policy changed while live.	holds
+2026-12-18T02:56:43Z	voice-bounded	run	no-commit	9962b64ca48d6e2a	exit 0, 2.1 s	holds
+2026-12-18T02:56:45Z	voice-bounded	sync	no-commit	9962b64ca48d6e2a	Standby exits the transport before retrying a disconnect. No provider credential, failover or quota policy changed while live.	holds
+2026-12-18T03:13:10Z	voice-response	add	no-commit	1d51c9b1955911d1	A silent foreground question requests speech only once, then recovers on audio or leaves the stalled session without re-executing tools.	unchecked
+2026-12-18T03:13:10Z	voice-response	run	no-commit	1d51c9b1955911d1	exit 0, 2.2 s	holds
+2026-12-18T03:13:18Z	voice-response	mutate	no-commit	1d51c9b1955911d1	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/voice-response.txt	killed 2 of 2
+2026-12-18T03:13:18Z	voice-keys	run	no-commit	fb84c8fabe8f5d65	exit 0, 1.7 s	holds
+2026-12-18T03:13:20Z	voice-switch	run	no-commit	3c55008e8648b3cc	exit 0, 1.9 s	holds
+2026-12-18T03:13:22Z	voice-guard	run	no-commit	3c55008e8648b3cc	exit 0, 1.8 s	holds
+2026-12-18T03:13:24Z	voice-session	run	no-commit	3c55008e8648b3cc	exit 0, 1.7 s	holds
+2026-12-18T03:13:25Z	voice-groq	run	no-commit	6a3efd77127d2834	exit 0, 1.7 s	holds
+2026-12-18T03:13:27Z	voice-bounded	run	no-commit	fdf706f5fb4a7307	exit 0, 1.8 s	holds
+2026-12-18T03:13:29Z	standby-state	run	no-commit	97bb13cfe09f3d17	exit 0, 1.8 s	holds
+2026-12-18T03:13:31Z	standby-transition	run	no-commit	3010854bd2fe23eb	exit 0, 1.9 s	holds
+2026-12-18T03:13:32Z	standby-precondition	run	no-commit	729dcb3d14f0a07e	exit 0, 1.7 s	holds
+2026-12-18T03:13:34Z	standby-postcondition	run	no-commit	6a3efd77127d2834	exit 0, 1.7 s	holds
+2026-12-18T03:13:36Z	standby-invariant	run	no-commit	78ae6b9336601476	exit 0, 1.6 s	holds
+2026-12-18T03:13:37Z	standby-liveness	run	no-commit	bf5774a4fed4d5a2	exit 0, 1.8 s	holds
+2026-12-18T03:13:39Z	voice-response	run	no-commit	1d51c9b1955911d1	exit 0, 1.7 s	holds
+2026-12-18T03:13:41Z	voice-keys	sync	no-commit	fb84c8fabe8f5d65	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:13:41Z	voice-switch	sync	no-commit	3c55008e8648b3cc	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:13:41Z	voice-guard	sync	no-commit	3c55008e8648b3cc	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:13:42Z	voice-session	sync	no-commit	3c55008e8648b3cc	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:13:42Z	voice-groq	sync	no-commit	6a3efd77127d2834	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:13:42Z	voice-bounded	sync	no-commit	fdf706f5fb4a7307	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:13:42Z	standby-state	sync	no-commit	97bb13cfe09f3d17	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:13:42Z	standby-transition	sync	no-commit	3010854bd2fe23eb	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:13:42Z	standby-precondition	sync	no-commit	729dcb3d14f0a07e	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:13:42Z	standby-postcondition	sync	no-commit	6a3efd77127d2834	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:13:42Z	standby-invariant	sync	no-commit	78ae6b9336601476	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:13:43Z	standby-liveness	sync	no-commit	bf5774a4fed4d5a2	Speaker scoring and wake setup overlap the connection. No tools can run on speech-only recovery. Activation, standby, retry and provider rules retested.	holds
+2026-12-18T03:21:23Z	voice-router	add	no-commit	dcb3480571f042a2	Direct voice mode uses only the native daemon, even with the preapproval flag on, and waits for the first desktop call before speech-only recovery.	unchecked
+2026-12-18T03:21:23Z	voice-router	run	no-commit	dcb3480571f042a2	exit 0, 2.1 s	holds
+2026-12-18T03:21:34Z	voice-router	mutate	no-commit	dcb3480571f042a2	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/voice-router.txt	killed 3 of 3
+2026-12-18T03:21:34Z	voice-groq	run	no-commit	26a7f65f07303517	exit 0, 1.6 s	holds
+2026-12-18T03:21:36Z	voice-groq	sync	no-commit	26a7f65f07303517	Exclusive desktop routing, longer initial command wait and command phrasing; voice verification rerun.	holds
+2026-12-18T03:21:36Z	voice-bounded	run	no-commit	63d49471eaa79e99	exit 0, 1.6 s	holds
+2026-12-18T03:21:38Z	voice-bounded	sync	no-commit	63d49471eaa79e99	Exclusive desktop routing, longer initial command wait and command phrasing; voice verification rerun.	holds
+2026-12-18T03:21:38Z	standby-state	run	no-commit	2ce41f2b5a77471c	exit 0, 1.5 s	holds
+2026-12-18T03:21:39Z	standby-state	sync	no-commit	2ce41f2b5a77471c	Exclusive desktop routing, longer initial command wait and command phrasing; voice verification rerun.	holds
+2026-12-18T03:21:40Z	standby-precondition	run	no-commit	33fa36fabba0e2ee	exit 0, 1.5 s	holds
+2026-12-18T03:21:41Z	standby-precondition	sync	no-commit	33fa36fabba0e2ee	Exclusive desktop routing, longer initial command wait and command phrasing; voice verification rerun.	holds
+2026-12-18T03:21:41Z	standby-postcondition	run	no-commit	26a7f65f07303517	exit 0, 1.6 s	holds
+2026-12-18T03:21:43Z	standby-postcondition	sync	no-commit	26a7f65f07303517	Exclusive desktop routing, longer initial command wait and command phrasing; voice verification rerun.	holds
+2026-12-18T03:21:43Z	voice-response	run	no-commit	7c53a1d8c1cc1089	exit 0, 1.6 s	holds
+2026-12-18T03:21:45Z	voice-response	sync	no-commit	7c53a1d8c1cc1089	Exclusive desktop routing, longer initial command wait and command phrasing; voice verification rerun.	holds

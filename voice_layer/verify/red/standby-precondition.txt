@@ -1,0 +1,173 @@
+# made by 100x verify mutate
+# command: python3 -m pytest -q tests/test_conversation.py -k standby_ignores
+# defect: omarchy_voice/turns.py:67 edit: Break standby-precondition
+# exit: 1
+# digest: a72bd9469a3014c0
+FAIL  standby-precondition. a planted defect made the check fail at omarchy_voice/turns.py:67: edit: Break standby-precondition (exit 1)
+FFF.F...F                                                                [100%]
+=================================== FAILURES ===================================
+_ test_standby_ignores_mentions_and_unrelated_requests[What is standby mode?] __
+
+text = 'What is standby mode?'
+
+    @pytest.mark.parametrize('text', [
+        'What is standby mode?', 'Do not go to standby.', 'Stand by me', 'Stop talking',
+        'OMA, "stand by"', "OMA, 'stand by'", 'Mom, go to sleep', 'Mute the speakers',
+    ])
+    def test_standby_ignores_mentions_and_unrelated_requests(text):
+        c = speaking()
+>       say(c, text)
+
+tests/test_conversation.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_conversation.py:28: in say
+    assert c.frame(SILENCE, now + 2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+omarchy_voice/coordinator.py:121: in frame
+    self._decide()
+omarchy_voice/coordinator.py:219: in _decide
+    self.request_standby()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <omarchy_voice.coordinator.Coordinator object at 0x7f0ae12634d0>
+
+    def request_standby(self):
+        self.standby_requested = True
+        self.local_stop()
+        self.metrics.count('standby_matches')
+>       raise StandbyRequested
+E       omarchy_voice.coordinator.StandbyRequested
+
+omarchy_voice/coordinator.py:294: StandbyRequested
+_ test_standby_ignores_mentions_and_unrelated_requests[Do not go to standby.] __
+
+text = 'Do not go to standby.'
+
+    @pytest.mark.parametrize('text', [
+        'What is standby mode?', 'Do not go to standby.', 'Stand by me', 'Stop talking',
+        'OMA, "stand by"', "OMA, 'stand by'", 'Mom, go to sleep', 'Mute the speakers',
+    ])
+    def test_standby_ignores_mentions_and_unrelated_requests(text):
+        c = speaking()
+>       say(c, text)
+
+tests/test_conversation.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_conversation.py:28: in say
+    assert c.frame(SILENCE, now + 2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+omarchy_voice/coordinator.py:121: in frame
+    self._decide()
+omarchy_voice/coordinator.py:219: in _decide
+    self.request_standby()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <omarchy_voice.coordinator.Coordinator object at 0x7f0ae1263770>
+
+    def request_standby(self):
+        self.standby_requested = True
+        self.local_stop()
+        self.metrics.count('standby_matches')
+>       raise StandbyRequested
+E       omarchy_voice.coordinator.StandbyRequested
+
+omarchy_voice/coordinator.py:294: StandbyRequested
+______ test_standby_ignores_mentions_and_unrelated_requests[Stand by me] _______
+
+text = 'Stand by me'
+
+    @pytest.mark.parametrize('text', [
+        'What is standby mode?', 'Do not go to standby.', 'Stand by me', 'Stop talking',
+        'OMA, "stand by"', "OMA, 'stand by'", 'Mom, go to sleep', 'Mute the speakers',
+    ])
+    def test_standby_ignores_mentions_and_unrelated_requests(text):
+        c = speaking()
+>       say(c, text)
+
+tests/test_conversation.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_conversation.py:28: in say
+    assert c.frame(SILENCE, now + 2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+omarchy_voice/coordinator.py:121: in frame
+    self._decide()
+omarchy_voice/coordinator.py:219: in _decide
+    self.request_standby()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <omarchy_voice.coordinator.Coordinator object at 0x7f0a99c04050>
+
+    def request_standby(self):
+        self.standby_requested = True
+        self.local_stop()
+        self.metrics.count('standby_matches')
+>       raise StandbyRequested
+E       omarchy_voice.coordinator.StandbyRequested
+
+omarchy_voice/coordinator.py:294: StandbyRequested
+____ test_standby_ignores_mentions_and_unrelated_requests[OMA, "stand by"] _____
+
+text = 'OMA, "stand by"'
+
+    @pytest.mark.parametrize('text', [
+        'What is standby mode?', 'Do not go to standby.', 'Stand by me', 'Stop talking',
+        'OMA, "stand by"', "OMA, 'stand by'", 'Mom, go to sleep', 'Mute the speakers',
+    ])
+    def test_standby_ignores_mentions_and_unrelated_requests(text):
+        c = speaking()
+>       say(c, text)
+
+tests/test_conversation.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_conversation.py:28: in say
+    assert c.frame(SILENCE, now + 2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+omarchy_voice/coordinator.py:121: in frame
+    self._decide()
+omarchy_voice/coordinator.py:219: in _decide
+    self.request_standby()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <omarchy_voice.coordinator.Coordinator object at 0x7f0a99c04440>
+
+    def request_standby(self):
+        self.standby_requested = True
+        self.local_stop()
+        self.metrics.count('standby_matches')
+>       raise StandbyRequested
+E       omarchy_voice.coordinator.StandbyRequested
+
+omarchy_voice/coordinator.py:294: StandbyRequested
+_________ test_standby_ignores_interim_corrections_and_other_speakers __________
+
+    def test_standby_ignores_interim_corrections_and_other_speakers():
+        c = speaking()
+        c.primary = 'owner'
+        c.frame(VOICE, monotonic())
+        c.transcript(types.Transcription(text='Stand by'), interim=True)
+        c.transcript(types.Transcription(text='Stand by', finished=False))
+>       c.transcript(types.Transcription(text=' me.', finished=True))
+
+tests/test_conversation.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+omarchy_voice/coordinator.py:201: in transcript
+    self.request_standby()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <omarchy_voice.coordinator.Coordinator object at 0x7f0ae1263770>
+
+    def request_standby(self):
+        self.standby_requested = True
+        self.local_stop()
+        self.metrics.count('standby_matches')
+>       raise StandbyRequested
+E       omarchy_voice.coordinator.StandbyRequested
+
+omarchy_voice/coordinator.py:294: StandbyRequested
+=========================== short test summary info ============================
+FAILED tests/test_conversation.py::test_standby_ignores_mentions_and_unrelated_requests[What is standby mode?] - omarchy_voice.coordinator.StandbyRequested
+FAILED tests/test_conversation.py::test_standby_ignores_mentions_and_unrelated_requests[Do not go to standby.] - omarchy_voice.coordinator.StandbyRequested
+FAILED tests/test_conversation.py::test_standby_ignores_mentions_and_unrelated_requests[Stand by me] - omarchy_voice.coordinator.StandbyRequested
+FAILED tests/test_conversation.py::test_standby_ignores_mentions_and_unrelated_requests[OMA, "stand by"] - omarchy_voice.coordinator.StandbyRequested
+FAILED tests/test_conversation.py::test_standby_ignores_interim_corrections_and_other_speakers - omarchy_voice.coordinator.StandbyRequested
+5 failed, 4 passed, 70 deselected in 1.12s

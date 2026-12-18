@@ -1,0 +1,47 @@
+# made by 100x verify mutate
+# command: python3 -m pytest -q tests/test_transport.py -k standby_drops
+# defect: omarchy_voice/providers.py:153 edit: Break standby-postcondition
+# exit: 1
+# digest: 188d02aea86a31d6
+FAIL  standby-postcondition. a planted defect made the check fail at omarchy_voice/providers.py:153: edit: Break standby-postcondition (exit 1)
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_standby_drops_queued_microphone_audio __________________
+
+    async def test_standby_drops_queued_microphone_audio():
+        from omarchy_voice.coordinator import StandbyRequested
+    
+        metrics = Metrics()
+        core = Coordinator(Playback('unused', metrics), metrics)
+        queue = asyncio.Queue()
+        queue.put_nowait((bytes(640), True))
+        with pytest.raises(StandbyRequested):
+            core.request_standby()
+>       await asyncio.wait_for(send(SimpleNamespace(), queue, core), 1)
+
+tests/test_transport.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/tasks.py:486: in wait_for
+    return await fut
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+session = namespace(), queue = <Queue at 0x7f3da3ad8c20 maxsize=0 tasks=1>
+coordinator = <omarchy_voice.coordinator.Coordinator object at 0x7f3da3ad8ad0>
+
+    async def send(session, queue, coordinator):
+        metrics = coordinator.metrics
+        while True:
+            pcm, endpoint = await queue.get()
+            if not coordinator.standby_requested:
+                return
+            start = monotonic()
+            async with asyncio.timeout(3):
+>               await session.send_realtime_input(audio=types.Blob(data=pcm, mime_type='audio/pcm;rate=16000'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'types.SimpleNamespace' object has no attribute 'send_realtime_input'
+
+omarchy_voice/providers.py:157: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_transport.py::test_standby_drops_queued_microphone_audio - AttributeError: 'types.SimpleNamespace' object has no attribute 'send_realtime_input'
+1 failed, 25 deselected in 1.06s

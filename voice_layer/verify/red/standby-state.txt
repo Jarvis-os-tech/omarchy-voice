@@ -1,0 +1,206 @@
+# made by 100x verify mutate
+# command: python3 -m pytest -q tests/test_conversation.py -k standby_silences
+# defect: omarchy_voice/coordinator.py:291 edit: Break standby-state
+# exit: 1
+# digest: 2299b1d7c71c646d
+FAIL  standby-state. a planted defect made the check fail at omarchy_voice/coordinator.py:291: edit: Break standby-state (exit 1)
+    def test_standby_silences_playback_and_discards_late_replies(command):
+        c = speaking()
+        c.frame(VOICE, monotonic())
+        with pytest.raises(StandbyRequested):
+            c.event(model(b'no', input_transcription=types.Transcription(text=command, finished=True)))
+        c.frame(VOICE, monotonic())
+        c.event(model(b'late', input_transcription=types.Transcription(text='Hello?')))
+>       assert c.standby_requested and c.quiet and not c.player.busy
+E       assert (False)
+E        +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd72c47b4d0>.standby_requested
+
+tests/test_conversation.py:68: AssertionError
+_ test_standby_silences_playback_and_discards_late_replies[Hey Oh-mah, stand by.] _
+
+command = 'Hey Oh-mah, stand by.'
+
+    @pytest.mark.parametrize('command', [
+        'OMA, go to standby mode.', 'Hey Oh-mah, stand by.', 'Standby', 'Stand by mode',
+        'Omar, please switch to stand-by mode!', 'Go to sleep', 'Stop listening',
+        "Don't respond until I call you", 'Could you please enter standby?',
+    ])
+    def test_standby_silences_playback_and_discards_late_replies(command):
+        c = speaking()
+        c.frame(VOICE, monotonic())
+        with pytest.raises(StandbyRequested):
+            c.event(model(b'no', input_transcription=types.Transcription(text=command, finished=True)))
+        c.frame(VOICE, monotonic())
+        c.event(model(b'late', input_transcription=types.Transcription(text='Hello?')))
+>       assert c.standby_requested and c.quiet and not c.player.busy
+E       assert (False)
+E        +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd72c47bcb0>.standby_requested
+
+tests/test_conversation.py:68: AssertionError
+______ test_standby_silences_playback_and_discards_late_replies[Standby] _______
+
+command = 'Standby'
+
+    @pytest.mark.parametrize('command', [
+        'OMA, go to standby mode.', 'Hey Oh-mah, stand by.', 'Standby', 'Stand by mode',
+        'Omar, please switch to stand-by mode!', 'Go to sleep', 'Stop listening',
+        "Don't respond until I call you", 'Could you please enter standby?',
+    ])
+    def test_standby_silences_playback_and_discards_late_replies(command):
+        c = speaking()
+        c.frame(VOICE, monotonic())
+        with pytest.raises(StandbyRequested):
+            c.event(model(b'no', input_transcription=types.Transcription(text=command, finished=True)))
+        c.frame(VOICE, monotonic())
+        c.event(model(b'late', input_transcription=types.Transcription(text='Hello?')))
+>       assert c.standby_requested and c.quiet and not c.player.busy
+E       assert (False)
+E        +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c050>.standby_requested
+
+tests/test_conversation.py:68: AssertionError
+___ test_standby_silences_playback_and_discards_late_replies[Stand by mode] ____
+
+command = 'Stand by mode'
+
+    @pytest.mark.parametrize('command', [
+        'OMA, go to standby mode.', 'Hey Oh-mah, stand by.', 'Standby', 'Stand by mode',
+        'Omar, please switch to stand-by mode!', 'Go to sleep', 'Stop listening',
+        "Don't respond until I call you", 'Could you please enter standby?',
+    ])
+    def test_standby_silences_playback_and_discards_late_replies(command):
+        c = speaking()
+        c.frame(VOICE, monotonic())
+        with pytest.raises(StandbyRequested):
+            c.event(model(b'no', input_transcription=types.Transcription(text=command, finished=True)))
+        c.frame(VOICE, monotonic())
+        c.event(model(b'late', input_transcription=types.Transcription(text='Hello?')))
+>       assert c.standby_requested and c.quiet and not c.player.busy
+E       assert (False)
+E        +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c2f0>.standby_requested
+
+tests/test_conversation.py:68: AssertionError
+_ test_standby_silences_playback_and_discards_late_replies[Omar, please switch to stand-by mode!] _
+
+command = 'Omar, please switch to stand-by mode!'
+
+    @pytest.mark.parametrize('command', [
+        'OMA, go to standby mode.', 'Hey Oh-mah, stand by.', 'Standby', 'Stand by mode',
+        'Omar, please switch to stand-by mode!', 'Go to sleep', 'Stop listening',
+        "Don't respond until I call you", 'Could you please enter standby?',
+    ])
+    def test_standby_silences_playback_and_discards_late_replies(command):
+        c = speaking()
+        c.frame(VOICE, monotonic())
+        with pytest.raises(StandbyRequested):
+            c.event(model(b'no', input_transcription=types.Transcription(text=command, finished=True)))
+        c.frame(VOICE, monotonic())
+        c.event(model(b'late', input_transcription=types.Transcription(text='Hello?')))
+>       assert c.standby_requested and c.quiet and not c.player.busy
+E       assert (False)
+E        +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c590>.standby_requested
+
+tests/test_conversation.py:68: AssertionError
+____ test_standby_silences_playback_and_discards_late_replies[Go to sleep] _____
+
+command = 'Go to sleep'
+
+    @pytest.mark.parametrize('command', [
+        'OMA, go to standby mode.', 'Hey Oh-mah, stand by.', 'Standby', 'Stand by mode',
+        'Omar, please switch to stand-by mode!', 'Go to sleep', 'Stop listening',
+        "Don't respond until I call you", 'Could you please enter standby?',
+    ])
+    def test_standby_silences_playback_and_discards_late_replies(command):
+        c = speaking()
+        c.frame(VOICE, monotonic())
+        with pytest.raises(StandbyRequested):
+            c.event(model(b'no', input_transcription=types.Transcription(text=command, finished=True)))
+        c.frame(VOICE, monotonic())
+        c.event(model(b'late', input_transcription=types.Transcription(text='Hello?')))
+>       assert c.standby_requested and c.quiet and not c.player.busy
+E       assert (False)
+E        +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c6e0>.standby_requested
+
+tests/test_conversation.py:68: AssertionError
+___ test_standby_silences_playback_and_discards_late_replies[Stop listening] ___
+
+command = 'Stop listening'
+
+    @pytest.mark.parametrize('command', [
+        'OMA, go to standby mode.', 'Hey Oh-mah, stand by.', 'Standby', 'Stand by mode',
+        'Omar, please switch to stand-by mode!', 'Go to sleep', 'Stop listening',
+        "Don't respond until I call you", 'Could you please enter standby?',
+    ])
+    def test_standby_silences_playback_and_discards_late_replies(command):
+        c = speaking()
+        c.frame(VOICE, monotonic())
+        with pytest.raises(StandbyRequested):
+            c.event(model(b'no', input_transcription=types.Transcription(text=command, finished=True)))
+        c.frame(VOICE, monotonic())
+        c.event(model(b'late', input_transcription=types.Transcription(text='Hello?')))
+>       assert c.standby_requested and c.quiet and not c.player.busy
+E       assert (False)
+E        +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c830>.standby_requested
+
+tests/test_conversation.py:68: AssertionError
+_ test_standby_silences_playback_and_discards_late_replies[Don't respond until I call you] _
+
+command = "Don't respond until I call you"
+
+    @pytest.mark.parametrize('command', [
+        'OMA, go to standby mode.', 'Hey Oh-mah, stand by.', 'Standby', 'Stand by mode',
+        'Omar, please switch to stand-by mode!', 'Go to sleep', 'Stop listening',
+        "Don't respond until I call you", 'Could you please enter standby?',
+    ])
+    def test_standby_silences_playback_and_discards_late_replies(command):
+        c = speaking()
+        c.frame(VOICE, monotonic())
+        with pytest.raises(StandbyRequested):
+            c.event(model(b'no', input_transcription=types.Transcription(text=command, finished=True)))
+        c.frame(VOICE, monotonic())
+        c.event(model(b'late', input_transcription=types.Transcription(text='Hello?')))
+>       assert c.standby_requested and c.quiet and not c.player.busy
+E       assert (False)
+E        +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c980>.standby_requested
+
+tests/test_conversation.py:68: AssertionError
+_ test_standby_silences_playback_and_discards_late_replies[Could you please enter standby?] _
+
+command = 'Could you please enter standby?'
+
+    @pytest.mark.parametrize('command', [
+        'OMA, go to standby mode.', 'Hey Oh-mah, stand by.', 'Standby', 'Stand by mode',
+        'Omar, please switch to stand-by mode!', 'Go to sleep', 'Stop listening',
+        "Don't respond until I call you", 'Could you please enter standby?',
+    ])
+    def test_standby_silences_playback_and_discards_late_replies(command):
+        c = speaking()
+        c.frame(VOICE, monotonic())
+        with pytest.raises(StandbyRequested):
+            c.event(model(b'no', input_transcription=types.Transcription(text=command, finished=True)))
+        c.frame(VOICE, monotonic())
+        c.event(model(b'late', input_transcription=types.Transcription(text='Hello?')))
+>       assert c.standby_requested and c.quiet and not c.player.busy
+E       assert (False)
+E        +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd72c47bcb0>.standby_requested
+
+tests/test_conversation.py:68: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_conversation.py::test_standby_silences_playback_and_discards_late_replies[OMA, go to standby mode.] - assert (False)
+ +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd72c47b4d0>.standby_requested
+FAILED tests/test_conversation.py::test_standby_silences_playback_and_discards_late_replies[Hey Oh-mah, stand by.] - assert (False)
+ +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd72c47bcb0>.standby_requested
+FAILED tests/test_conversation.py::test_standby_silences_playback_and_discards_late_replies[Standby] - assert (False)
+ +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c050>.standby_requested
+FAILED tests/test_conversation.py::test_standby_silences_playback_and_discards_late_replies[Stand by mode] - assert (False)
+ +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c2f0>.standby_requested
+FAILED tests/test_conversation.py::test_standby_silences_playback_and_discards_late_replies[Omar, please switch to stand-by mode!] - assert (False)
+ +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c590>.standby_requested
+FAILED tests/test_conversation.py::test_standby_silences_playback_and_discards_late_replies[Go to sleep] - assert (False)
+ +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c6e0>.standby_requested
+FAILED tests/test_conversation.py::test_standby_silences_playback_and_discards_late_replies[Stop listening] - assert (False)
+ +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c830>.standby_requested
+FAILED tests/test_conversation.py::test_standby_silences_playback_and_discards_late_replies[Don't respond until I call you] - assert (False)
+ +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd6e4d8c980>.standby_requested
+FAILED tests/test_conversation.py::test_standby_silences_playback_and_discards_late_replies[Could you please enter standby?] - assert (False)
+ +  where False = <omarchy_voice.coordinator.Coordinator object at 0x7fd72c47bcb0>.standby_requested
+9 failed, 70 deselected in 1.11s

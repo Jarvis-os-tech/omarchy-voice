@@ -1,0 +1,36 @@
+# made by 100x verify mutate
+# command: python3 -m pytest -q tests/test_transport.py -k watchdog
+# defect: omarchy_voice/coordinator.py:478 edit: Leave silent sessions connected indefinitely
+# exit: 1
+# digest: 225f85e549bf140a
+FAIL  voice-response. a planted defect made the check fail at omarchy_voice/coordinator.py:478: edit: Leave silent sessions connected indefinitely (exit 1)
+F.............                                                           [100%]
+=================================== FAILURES ===================================
+_____ test_watchdog_prompts_once_then_reconnects_without_repeating_action ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fae1d6c3bb0>
+
+    async def test_watchdog_prompts_once_then_reconnects_without_repeating_action(monkeypatch):
+        from omarchy_voice.runtime import reconnect
+    
+        core, clock = _question(monkeypatch, 'Open ChatGPT', control=True)
+        core.handle = 'silent-session'
+        assert core.control() is None
+        clock[0] += 4
+        kind, cue = core.control()
+        assert kind == 'text' and 'Do not call tools' in cue
+        core.event(types.LiveServerMessage(tool_call={'function_calls': [
+            {'id': 'late', 'name': 'os_control', 'args': {'capability': 'app.launch', 'target': 'ChatGPT'}},
+        ]}))
+        assert core.desktop.task is None and core.control() is None
+        clock[0] += 15
+>       with pytest.raises(ConnectionError, match='reply'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ConnectionError
+
+tests/test_transport.py:405: Failed
+----------------------------- Captured stdout call -----------------------------
+No spoken reply · requesting speech once, without tools.
+=========================== short test summary info ============================
+FAILED tests/test_transport.py::test_watchdog_prompts_once_then_reconnects_without_repeating_action - Failed: DID NOT RAISE ConnectionError
+1 failed, 13 passed, 30 deselected in 1.13s

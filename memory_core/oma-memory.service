@@ -1,0 +1,17 @@
+[Unit]
+Description=OMA local memory vault
+
+[Service]
+Type=exec
+WorkingDirectory=%h/OMA-JAR/memory_core
+ExecStart=/usr/bin/python -EsB -m oma_memory serve
+UMask=0077
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+LimitCORE=0
+RuntimeDirectory=oma-memory
+RuntimeDirectoryMode=0700
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

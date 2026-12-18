@@ -1,0 +1,41 @@
+# made by 100x verify mutate
+# command: python3 -m pytest -q tests/test_local.py -k wake_requires
+# defect: omarchy_voice/local.py:242 edit: Break standby-invariant
+# exit: 1
+# digest: 942d33cae0838e9d
+FAIL  standby-invariant. a planted defect made the check fail at omarchy_voice/local.py:242: edit: Break standby-invariant (exit 1)
+......F.......                                                           [100%]
+=================================== FAILURES ===================================
+___________ test_wake_requires_complete_confident_name[hey-1-False] ____________
+
+phrase = 'hey', confidence = 1, expected = False
+
+    @pytest.mark.parametrize(('phrase', 'confidence', 'expected'), [
+        ('hey oma', 1, True), ('hey oh ma', 1, True), ('hey oh mah', 1, True),
+        ('hello oma', 1, True), ('wake up oma', 1, True), ('wakeup oma', 1, True),
+        ('hey', 1, False), ('hey oh', 1, False), ('oma', 1, False),
+        ('hey there', 1, False), ('hey oma', .4, False),
+        ('hey emma', 1, False), ('hey mom', 1, False), ('hello everyone', 1, False),
+    ])
+    def test_wake_requires_complete_confident_name(phrase, confidence, expected):
+        detector = WakeDetector()
+        words = [{'word': word, 'conf': confidence} for word in phrase.split()]
+        events = iter([False, True])
+        detector._recognizer = SimpleNamespace(
+            AcceptWaveform=lambda _: next(events),
+            Result=lambda: json.dumps({'text': phrase, 'result': words}),
+        )
+        assert not detector.process(bytes(640))
+>       assert detector.process(bytes(640)) is expected
+E       AssertionError: assert True is False
+E        +  where True = process(b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00')
+E        +    where process = <omarchy_voice.local.WakeDetector object at 0x7f3aca429f20>.process
+E        +    and   b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' = bytes(640)
+
+tests/test_local.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_local.py::test_wake_requires_complete_confident_name[hey-1-False] - AssertionError: assert True is False
+ +  where True = process(b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00')
+ +    where process = <omarchy_voice.local.WakeDetector object at 0x7f3aca429f20>.process
+ +    and   b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' = bytes(640)
+1 failed, 13 passed, 19 deselected in 0.98s

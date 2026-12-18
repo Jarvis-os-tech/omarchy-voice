@@ -1,0 +1,62 @@
+# made by 100x verify mutate
+# command: python3 -m pytest -q tests/test_failover.py -k setup_switches
+# defect: omarchy_voice/runtime.py:293 edit: Negate voice-switch
+# exit: 1
+# digest: c7a6381952807d5b
+FAIL  voice-switch. a planted defect made the check fail at omarchy_voice/runtime.py:293: edit: Negate voice-switch (exit 1)
+F....                                                                    [100%]
+=================================== FAILURES ===================================
+________ test_setup_switches_without_backoff_then_stops[failure0-True] _________
+
+project = PosixPath('<tmp>/pytest-of-gopi/pytest-23/test_setup_switches_without_ba0/.env')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdec7994770>
+failure = APIError('429 None. quota'), switches = True
+capsys = <_pytest.capture.CaptureFixture object at 0x7fdec7b63e00>
+
+    @pytest.mark.parametrize('failure, switches', [
+        (APIError(429, 'quota'), True),
+        (ConnectionClosedError(Close(1008, 'API key not valid.'), None), True),
+        (APIError(1008, 'Resource exhausted'), True),
+        (APIError(1007, 'diarization is not supported in BidiGenerateContent.'), False),
+        (ConnectionClosedError(Close(1008, 'policy violation'), None), False),
+    ])
+    async def test_setup_switches_without_backoff_then_stops(project, monkeypatch, failure, switches, capsys):
+        attempts = []
+    
+        @asynccontextmanager
+        async def client(api_key):
+            def connect(model, config):
+                assert 'diarization' not in config.input_audio_transcription.model_dump(exclude_none=True)
+                attempts.append(api_key)
+                raise failure if len(attempts) == 1 else APIError(429, 'backup rejected')
+            yield SimpleNamespace(live=SimpleNamespace(connect=connect))
+    
+        monkeypatch.setattr(runtime.genai, 'Client', lambda api_key, **kw: SimpleNamespace(aio=client(api_key)))
+        args = SimpleNamespace(voice='Aoede', on_state=lambda _: None)
+        with pytest.raises((APIError, ConnectionClosedError)):
+            await asyncio.wait_for(runtime.active(args, Metrics(), *credentials()), 0.9)
+>       assert attempts == (['primary', 'backup'] if switches else ['primary'])
+E       AssertionError: assert ['primary'] == ['primary', 'backup']
+E         
+E         Right contains one more item: 'backup'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               'primary',
+E         -     'backup',
+E           ]
+
+tests/test_failover.py:61: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Connecting · mic off
+=========================== short test summary info ============================
+FAILED tests/test_failover.py::test_setup_switches_without_backoff_then_stops[failure0-True] - AssertionError: assert ['primary'] == ['primary', 'backup']
+  
+  Right contains one more item: 'backup'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+        'primary',
+  -     'backup',
+    ]
+1 failed, 4 passed, 3 deselected in 0.99s

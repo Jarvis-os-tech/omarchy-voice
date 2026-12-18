@@ -1,0 +1,637 @@
+# OMA — Native Voice Core
+
+## 1. Project context
+
+I am building OMA, a personal OS layer on Omarchy (Arch Linux). Voice is the primary way to interact with OMA, not a separate assistant app.
+
+This phase focuses on natural, real-time conversations.
+
+Available infrastructure:
+
+- Omarchy / Arch Linux
+- Gemini API key
+- Groq API key
+- Gemini Live API for native speech-to-speech conversations
+- Groq API for asynchronous reasoning
+- OMA checkout at `~/OMA-JAR`
+
+Upstream reference only (not required to run OMA): https://github.com/Jarvis-os-tech/JARVIS-OS.git
+
+Inspect the existing repository and local environment before making architectural decisions or modifying files.
+
+## 2. Your role
+
+Act as a Staff Systems Engineer, Principal Software Architect and real-time audio systems engineer.
+
+Do not blindly implement requirements without validating technical feasibility.
+
+Prioritize:
+
+- Low latency
+- Natural conversational behavior
+- System stability
+- Resource efficiency
+- Concurrency safety
+- Maintainability
+- Modular architecture
+- Privacy and security
+- Predictable failure handling
+
+Identify architectural flaws, race conditions, unsupported API capabilities and missing specifications before implementation.
+
+Do not claim that a feature works without testing it.
+
+## 3. Primary objective
+
+Build a Voice Core that makes talking to OMA feel like a conversation rather than a series of commands.
+
+The user must be able to speak naturally, pause, hesitate, interrupt, correct themselves, change languages and acknowledge responses without following rigid conversational patterns.
+
+Do not implement a traditional command-based voice assistant.
+
+## 4. Mandatory Voice Core capabilities
+
+### 4.1 Native speech-to-speech
+
+Use Gemini Live API as the primary real-time conversational engine.
+
+- Stream microphone audio continuously during active conversations.
+- Receive and play streaming audio responses.
+- Preserve vocal tone, emotion, emphasis and conversational nuances.
+- Avoid unnecessary speech-to-text-to-speech conversion.
+- Do not wait for complete audio responses before beginning playback.
+
+### 4.2 Full-duplex communication
+
+OMA must be able to listen while speaking.
+
+- Simultaneous microphone capture and speaker playback.
+- Continuous speech detection during AI responses.
+- Real-time interruption detection.
+- Acoustic echo cancellation.
+- Prevention of self-triggering from OMA's own voice.
+
+Do not implement half-duplex communication that disables the microphone while OMA speaks.
+
+### 4.3 Context-aware interruptions
+
+Distinguish genuine interruptions from ordinary conversational acknowledgments.
+
+Acknowledgments such as:
+
+- Hmm
+- Okay
+- Yeah
+- Correct
+- Right
+- I understand
+
+Should not automatically interrupt OMA.
+
+Actual interruptions such as:
+
+- Wait
+- Stop
+- That's incorrect
+- Let me explain
+- I have another question
+
+Should be evaluated using semantic meaning, vocal cues and conversational context.
+
+Do not rely exclusively on keyword matching.
+
+### 4.4 Two interruption modes
+
+Support two distinct interruption behaviors.
+
+**Replacement interruption:**
+
+- Cancel the previous response or conversational operation.
+- Invalidate its pending output.
+- Process the new instruction.
+- Do not automatically resume the canceled conversation.
+
+**Temporary interruption:**
+
+- Suspend the current conversational topic.
+- Address the new question or clarification.
+- Automatically resume the previous topic when appropriate.
+
+If OMA cannot confidently distinguish replacement from temporary interruption, it must ask the user rather than guess.
+
+### 4.5 Adaptive interruption timing
+
+- Urgent interruptions must stop playback immediately.
+- Ordinary interruptions may stop at a natural speaking boundary when doing so does not noticeably delay the user.
+- Acknowledgments must not unnecessarily stop playback.
+- Canceled audio must never reappear in the playback queue.
+
+### 4.6 Mid-sentence correction
+
+Understand corrections made before the user finishes speaking.
+
+Example:
+
+User: "Open Firefox, actually no, Chrome."
+
+The final interpreted intention must be Chrome.
+
+Earlier provisional interpretations must be invalidated.
+
+Do not treat every partial sentence as a finalized instruction.
+
+### 4.7 Semantic turn detection
+
+Determine whether the user has finished speaking using multiple available signals:
+
+- Sentence completeness
+- Semantic meaning
+- Vocal tone
+- Pauses
+- Hesitation
+- Speech rhythm
+- Breathing cues
+- Conversational context
+- Personal speaking patterns
+
+Do not rely exclusively on fixed silence thresholds.
+
+A thinking pause must not automatically be interpreted as the end of a conversational turn.
+
+### 4.8 Incomplete sentences and hesitation
+
+Understand natural speech containing:
+
+- Unfinished sentences
+- Filler words
+- Repeated words
+- Self-corrections
+- Long thinking pauses
+- Changes in intention
+
+Allow the user to complete their thoughts without unnecessary interruptions.
+
+### 4.9 Natural conversational acknowledgments
+
+OMA should provide appropriate verbal backchanneling during longer conversations.
+
+Examples:
+
+- Hmm
+- Okay
+- Right
+- I see
+
+These acknowledgments must be context-aware, naturally timed and non-disruptive.
+
+Do not generate acknowledgments mechanically at fixed intervals.
+
+Short, straightforward requests generally do not require additional acknowledgments.
+
+### 4.10 Predictive parallel processing
+
+Where supported, process incoming speech incrementally.
+
+OMA should be capable of:
+
+- Listening
+- Understanding partial speech
+- Preparing provisional interpretations
+- Preparing provisional responses
+- Revising interpretations when corrected
+
+These activities may overlap.
+
+Provisional interpretations and responses must remain cancellable.
+
+Do not emit premature substantive responses based on incomplete or unstable user intentions.
+
+### 4.11 Asynchronous conversational intelligence
+
+Complex reasoning must not block real-time conversation.
+
+Use Gemini Live for the live conversational experience and Groq for separate asynchronous reasoning when appropriate.
+
+While deeper reasoning is running, OMA must remain capable of:
+
+- Listening to the user
+- Acknowledging the request
+- Answering unrelated short questions
+- Receiving corrections
+- Canceling obsolete reasoning
+- Delivering completed results at an appropriate conversational moment
+
+Background reasoning must never independently control speaker playback.
+
+### 4.12 Adaptive multilingual intelligence
+
+Support natural multilingual conversations.
+
+Requirements:
+
+- Automatic language recognition.
+- Mixed-language sentences.
+- Mid-conversation language switching.
+- Regional accent recognition where supported.
+- Natural pronunciation.
+- Context-aware language selection.
+- Adaptation to user pronunciation patterns where technically feasible.
+
+Example: The user may speak Telugu and English within the same sentence without manually changing language settings.
+
+### 4.13 Context-aware speaker intelligence
+
+OMA should:
+
+- Distinguish individual speakers where technically feasible.
+- Prioritize the primary user's voice.
+- Ignore unrelated background conversations.
+- Engage with other speakers when invited.
+- Avoid interpreting every nearby voice as a direct instruction.
+
+Speaker recognition must not be treated as secure authentication.
+
+### 4.14 Adaptive emotional voice intelligence
+
+Adapt conversational delivery according to vocal cues and context.
+
+Consider:
+
+- Excitement
+- Frustration
+- Urgency
+- Hesitation
+- Humor
+- Sarcasm
+- Vocal energy
+
+Adapt:
+
+- Speaking speed
+- Tone
+- Warmth
+- Emphasis
+- Expressiveness
+- Humor
+
+Maintain a consistent OMA personality.
+
+Emotional interpretations are probabilistic and must not be treated as confirmed psychological facts.
+
+### 4.15 Advanced intelligent audio filtering
+
+Implement an audio-processing layer that prioritizes intelligible speech.
+
+Handle:
+
+- Fan noise
+- Traffic noise
+- Music
+- Television audio
+- Background conversations
+- Microphone noise
+- Speaker feedback
+
+Include:
+
+- Acoustic echo cancellation
+- Noise suppression
+- Automatic gain control where appropriate
+- Voice activity detection
+- Speech isolation where feasible
+- Audio clipping prevention
+
+Avoid aggressive filtering that removes meaningful speech or damages vocal quality.
+
+### 4.16 Hybrid intelligent activation
+
+Support:
+
+- Wake-word activation
+- Keyboard shortcut activation
+- Natural contextual activation within permitted listening sessions
+- Explicit microphone mute
+- Explicit conversation termination
+
+Prefer local wake-word detection.
+
+Do not continuously upload ambient microphone audio outside an authorized active listening session.
+
+## 5. Architecture
+
+Use a hybrid dual-path architecture.
+
+### Path A — Real-time voice
+
+Gemini Live API handles:
+
+- Streaming audio input
+- Native speech understanding
+- Conversational intelligence
+- Streaming audio generation
+- Supported native interruption behavior
+- Supported multilingual and expressive speech capabilities
+
+### Path B — Asynchronous reasoning
+
+Groq API initially handles:
+
+- Complex reasoning requests
+- Non-blocking conversational reasoning
+- Background response preparation
+
+Design a lightweight provider-independent reasoning interface that permits additional providers later.
+
+Do not implement unnecessary providers during the initial phase.
+
+### Voice Coordinator
+
+Implement a central Voice Coordinator responsible for:
+
+- Authoritative conversation state
+- Conversational turn identifiers
+- Interruption classification
+- Response cancellation
+- Temporary conversational suspension
+- Conversation resumption
+- Audio playback arbitration
+- Background reasoning coordination
+- Stale-response rejection
+
+There must be exactly one authoritative owner of conversational state and one owner of speaker playback.
+
+Neither Gemini nor Groq should independently mutate authoritative local conversation state.
+
+## 6. Real-time audio architecture
+
+Inspect the existing Omarchy audio environment.
+
+Prefer integration with the existing PipeWire audio stack if available and suitable.
+
+Do not replace the system audio infrastructure unnecessarily.
+
+Separate:
+
+- Audio capture
+- Audio preprocessing
+- Voice activity detection
+- Provider transport
+- Conversational coordination
+- Audio playback
+- Background reasoning
+
+Requirements:
+
+- Non-blocking audio processing.
+- Bounded audio queues.
+- Backpressure handling.
+- Cancellation-aware streaming.
+- Safe concurrent capture and playback.
+- Audio format negotiation and resampling where required.
+- Microphone and speaker device selection.
+- Audio device disconnection handling.
+- No blocking network operations inside real-time audio callbacks.
+- No unbounded buffering.
+- No busy-waiting loops.
+
+Use monotonic timestamps for latency measurements.
+
+## 7. Conversational state and concurrency
+
+Do not model full-duplex communication using a single mutually exclusive LISTENING or SPEAKING state.
+
+Maintain independent state dimensions for:
+
+- Audio capture
+- User speech activity
+- AI speech playback
+- Conversational turn
+- Interruption handling
+- Background reasoning
+- Provider connection
+
+Use explicit turn IDs, response IDs and cancellation tokens or equivalent generation identifiers.
+
+When a response is canceled:
+
+- Stop its active playback.
+- Flush its queued audio.
+- Invalidate subsequent chunks belonging to that response.
+- Reject stale background reasoning results.
+
+When a conversation is temporarily interrupted, preserve the necessary in-session context for resumption.
+
+Prevent race conditions between incoming speech, provider events, cancellation and playback.
+
+## 8. Provider integration requirements
+
+Before implementation, inspect the current official Gemini Live and Groq API documentation.
+
+Verify:
+
+- Available models
+- Supported audio formats
+- Streaming protocols
+- Voice activity detection configuration
+- Interruption behavior
+- Session limitations
+- Supported languages
+- Authentication
+- Rate limits
+- Error handling
+- Cancellation mechanisms
+
+Create a capability matrix distinguishing:
+
+1. Natively supported capabilities.
+2. Capabilities requiring local orchestration.
+3. Capabilities requiring additional audio-processing components.
+4. Unsupported or experimentally achievable capabilities.
+
+Never invent API methods, model identifiers, configuration parameters or unsupported features.
+
+If Gemini Live cannot provide a required behavior natively, identify the limitation and propose a technically feasible solution.
+
+Do not silently remove requirements.
+
+## 9. Security and privacy
+
+- Never hardcode API keys.
+- Never commit credentials to Git.
+- Load credentials from secure local configuration or environment variables.
+- Support GEMINI_API_KEY and GROQ_API_KEY.
+- Redact credentials from logs.
+- Do not persist raw microphone recordings by default.
+- Provide an explicit microphone mute mechanism.
+- Make active microphone capture observable.
+- Stop microphone streaming when the session is terminated.
+- Keep provider access restricted to required data.
+
+## 10. Latency and performance
+
+Optimize for natural conversational responsiveness.
+
+Measure:
+
+- Microphone capture latency
+- Audio preprocessing latency
+- Network transport latency
+- End-of-turn detection latency
+- Time to first response audio
+- Audio playback latency
+- Interruption-to-playback-stop latency
+- Audio buffer underruns
+- CPU usage
+- Memory usage
+- Network usage
+
+Report p50, p95 and p99 latency where sufficient measurements exist.
+
+Proposed initial engineering targets:
+
+- Local urgent-interruption playback stop: p95 within 100 ms after interruption classification.
+- Time to first response audio for simple conversational turns: target p50 within 800 ms after semantic turn completion.
+- No stale audio playback following confirmed cancellation.
+- No sustained memory growth during extended conversations.
+
+These are initial performance targets, not guaranteed provider capabilities. Benchmark and report actual results.
+
+## 11. Required acceptance tests
+
+The Voice Core must be tested against the following scenarios:
+
+1. Natural uninterrupted conversation.
+2. Simultaneous listening and speaking.
+3. User acknowledgment without stopping OMA.
+4. Urgent interruption.
+5. Replacement interruption.
+6. Temporary interruption followed by resumption.
+7. Ambiguous interruption requiring clarification.
+8. Mid-sentence correction.
+9. Long thinking pause.
+10. Incomplete sentence.
+11. Natural backchanneling.
+12. English and Telugu code-switching.
+13. Regional accent recognition.
+14. Multiple speakers.
+15. Background music and television noise.
+16. Acoustic echo and speaker feedback.
+17. Emotional tone adaptation.
+18. Background reasoning without blocking conversation.
+19. Cancellation of obsolete reasoning.
+20. Network interruption without crashing.
+21. Microphone disconnection.
+22. API errors and rate limits.
+23. Extended continuous conversation.
+24. Microphone mute and conversation termination.
+
+Use reproducible test scenarios and measurable results.
+
+Do not mark experimental conversational capabilities as complete based solely on successful API connectivity.
+
+## 12. Strict scope boundaries
+
+Implement only the Voice Core.
+
+Do not implement:
+
+- OS command execution
+- Desktop automation
+- System monitoring
+- Autonomous OS administration
+- Permission management
+- Long-term memory architecture
+- Persistent task management
+- Screen understanding
+- Computer vision
+- File management
+- Proactive OS intelligence
+- Custom kernel integration
+- Unnecessary graphical interfaces
+
+These belong to later development phases.
+
+In-session conversational context is permitted because it is necessary for natural voice interaction.
+
+## 13. Implementation workflow
+
+### Phase 1 — Audit
+
+Inspect the repository, existing architecture, installed dependencies, audio stack, hardware capabilities and development environment.
+
+Identify reusable components and technical risks.
+
+Validate Gemini Live and Groq capabilities.
+
+### Phase 2 — Audio foundation
+
+Implement reliable microphone capture, audio preprocessing, streaming playback and device management.
+
+### Phase 3 — Gemini Live integration
+
+Establish native speech-to-speech communication with low-latency audio streaming.
+
+### Phase 4 — Conversational coordination
+
+Implement full-duplex coordination, turn detection, cancellation, interruption classification and conversational resumption.
+
+### Phase 5 — Natural conversational behavior
+
+Implement or integrate backchanneling, hesitation handling, mid-sentence corrections, multilingual behavior and adaptive vocal expression.
+
+### Phase 6 — Groq integration
+
+Introduce non-blocking background reasoning with cancellation and synchronized conversational context.
+
+### Phase 7 — Audio intelligence
+
+Improve noise suppression, echo cancellation, speaker distinction and environmental speech isolation.
+
+### Phase 8 — Validation
+
+Execute acceptance tests, latency benchmarks, resource profiling and extended-session reliability tests.
+
+Do not proceed to more advanced phases on top of an unstable audio foundation.
+
+## 14. Required deliverables
+
+Produce:
+
+- Existing environment and repository audit.
+- API capability matrix.
+- Architecture specification.
+- Component and data-flow diagrams.
+- Clear repository structure.
+- Working modular Voice Core implementation.
+- Dependency and installation instructions for Omarchy.
+- Secure API configuration instructions.
+- Automated tests.
+- Manual conversational test scenarios.
+- Latency benchmark results.
+- Known limitations and unresolved technical risks.
+- Instructions to start, stop and test the Voice Core.
+
+## 15. Engineering instructions
+
+Before writing implementation code, present:
+
+1. Architectural assessment.
+2. Existing repository findings.
+3. API capability findings.
+4. Critical failure modes.
+5. Recommended architecture.
+6. Proposed implementation language and libraries with justification.
+7. Phased implementation plan.
+8. Any genuinely blocking architectural questions.
+
+Do not introduce unnecessary microservices, frameworks or abstractions.
+
+Reuse existing components when technically appropriate.
+
+Do not overwrite unrelated repository files.
+
+Make reasonable, reversible engineering decisions independently. Ask for clarification only when a decision materially changes the intended product behavior or architecture.
+
+The Voice Core must provide a reliable, extensible, low-latency conversational interface for OMA.
+
+Build the foundation correctly before expanding the system.

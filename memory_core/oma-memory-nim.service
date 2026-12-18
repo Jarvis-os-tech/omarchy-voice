@@ -1,0 +1,14 @@
+[Unit]
+Description=Summarize a consolidated OMA memory day with NVIDIA NIM
+After=oma-memory.service
+Requisite=oma-memory.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/OMA-JAR/memory_core
+ExecStart=/usr/bin/python -EsB -m oma_memory.nim
+TimeoutStartSec=60
+UMask=0077
+NoNewPrivileges=yes
+LimitCORE=0
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

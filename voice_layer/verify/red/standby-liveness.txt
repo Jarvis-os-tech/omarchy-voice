@@ -1,0 +1,201 @@
+# made by 100x verify mutate
+# command: python3 -m pytest -q tests/test_controls.py -k spoken_standby
+# defect: omarchy_voice/runtime.py:229 edit: Break standby-liveness
+# exit: 1
+# digest: 738eadb59805c628
+FAIL  standby-liveness. a planted defect made the check fail at omarchy_voice/runtime.py:229: edit: Break standby-liveness (exit 1)
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_spoken_standby_disconnects_until_local_wake _______________
+
+fut = <coroutine object Event.wait at 0x7f91a3cc4ba0>, timeout = 2
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels fut and raises TimeoutError.  To prevent fut from being
+        cancelled, wrap it in shield().
+    
+        If the wait is cancelled, fut is also cancelled.
+    
+        If fut suppresses the cancellation and returns a value instead,
+        that value is returned.
+    
+        This function is a coroutine.
+        """
+        # The special case for timeout <= 0 is for the following case:
+        #
+        # async def test_waitfor():
+        #     func_started = False
+        #
+        #     async def func():
+        #         nonlocal func_started
+        #         func_started = True
+        #
+        #     try:
+        #         await asyncio.wait_for(func(), 0)
+        #     except asyncio.TimeoutError:
+        #         assert not func_started
+        #     else:
+        #         assert False
+        #
+        # asyncio.run(test_waitfor())
+    
+    
+        if timeout is not None and timeout <= 0:
+            fut = ensure_future(fut)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise TimeoutError from exc
+    
+        async with timeouts.timeout(timeout):
+>           return await fut
+                   ^^^^^^^^^
+
+/usr/lib/python3.14/asyncio/tasks.py:486: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <asyncio.locks.Event object at 0x7f91a3cac830 [unset]>
+
+    async def wait(self):
+        """Block until the internal flag is true.
+    
+        If the internal flag is true on entry, return True
+        immediately.  Otherwise, block until another task calls
+        set() to set the flag to true, then return True.
+        """
+        if self._value:
+            return True
+    
+        fut = self._get_loop().create_future()
+        self._waiters.append(fut)
+        try:
+>           await fut
+E           asyncio.exceptions.CancelledError
+
+/usr/lib/python3.14/asyncio/locks.py:213: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('<tmp>/pytest-of-gopi/pytest-41/test_spoken_standby_disconnect0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f91a3cd4b00>
+
+    async def test_spoken_standby_disconnects_until_local_wake(tmp_path, monkeypatch):
+        from contextlib import asynccontextmanager
+        from google.genai import types
+        from omarchy_voice.metrics import Metrics
+        from omarchy_voice.playback import Playback
+    
+        monkeypatch.setenv('XDG_RUNTIME_DIR', str(tmp_path))
+        for flag in ('OMA_VOICE_CONTROL', 'OMA_VOICE_MEMORY', 'OMA_VOICE_PROPOSALS'):
+            monkeypatch.delenv(flag, raising=False)
+        keys = tmp_path / 'keys'
+        keys.write_text('GEMINI_API_KEY=unused\n')
+        keys.chmod(0o600)
+        states, sessions, heard = [], [], []
+        waiting, wake, resumed = asyncio.Event(), asyncio.Event(), asyncio.Event()
+    
+        async def receive():
+            if len(sessions) > 1:
+                resumed.set()
+                await asyncio.Event().wait()
+            for text in ('Omar, go to ', 'stand by mode.'):
+                yield types.LiveServerMessage(server_content=types.LiveServerContent(
+                    input_transcription=types.Transcription(text=text),
+                    model_turn=types.Content(parts=[types.Part.from_text(text='reply')]) if text.endswith('.') else None))
+            await asyncio.Event().wait()
+    
+        @asynccontextmanager
+        async def connection(**kwargs):
+            sessions.append('open')
+            yield SimpleNamespace(setup_complete=True, receive=receive)
+            sessions.append('closed')
+            raise ConnectionError('connection closed while entering standby')
+    
+        @asynccontextmanager
+        async def client():
+            yield SimpleNamespace(live=SimpleNamespace(connect=connection))
+    
+        async def frames():
+            if states[-1] == 'wake':
+                for _ in range(5):
+                    yield b'echo'
+                yield b'ordinary speech'
+                waiting.set()
+                await wake.wait()
+                yield b'hey oma'
+            await asyncio.Event().wait()
+    
+        @asynccontextmanager
+        async def audio(*args):
+            yield SimpleNamespace(player=Playback('unused', Metrics()), frames=frames)
+    
+        def detect(frame):
+            heard.append(frame)
+            return frame in (b'echo', b'hey oma')
+    
+        monkeypatch.setattr(runtime.genai, 'Client', lambda **kw: SimpleNamespace(aio=client()))
+        monkeypatch.setattr(runtime, 'Audio', audio)
+        monkeypatch.setattr(runtime, 'Speech', lambda _: None)
+        for detector in ('StopDetector', 'SpeakerFocus', 'StandbyDetector'):
+            monkeypatch.setattr(runtime, detector, lambda: None)
+        monkeypatch.setattr(runtime, 'WakeDetector', lambda: SimpleNamespace(process=detect))
+        args = SimpleNamespace(mode='activate', env_file=keys, voice='Aoede', source=None, sink=None,
+                               on_state=states.append)
+        task = asyncio.create_task(run(args))
+        try:
+>           await asyncio.wait_for(waiting.wait(), 2)
+
+tests/test_controls.py:476: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/tasks.py:485: in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Timeout [expired]>
+exc_type = <class 'asyncio.exceptions.CancelledError'>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x7f91a1faeb40>
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> bool | None:
+        assert self._state in (_State.ENTERED, _State.EXPIRING)
+    
+        if self._timeout_handler is not None:
+            self._timeout_handler.cancel()
+            self._timeout_handler = None
+    
+        if self._state is _State.EXPIRING:
+            self._state = _State.EXPIRED
+    
+            if self._task.uncancel() <= self._cancelling and exc_type is not None:
+                # Since there are no new cancel requests, we're
+                # handling this.
+                if issubclass(exc_type, exceptions.CancelledError):
+>                   raise TimeoutError from exc_val
+E                   TimeoutError
+
+/usr/lib/python3.14/asyncio/timeouts.py:115: TimeoutError
+----------------------------- Captured stdout call -----------------------------
+Space: talk/mute · W: local wake · M: mute · Q: quit
+Connecting · mic off
+Opening microphone · Gemini only
+MIC LIVE · Gemini is listening. Disable to disconnect.
+MIC LOCAL · Say “hello OMA”, “hey OMA”, or “wake up OMA”. No upload.
+Connecting · mic off
+Opening microphone · Gemini only
+MIC LIVE · Gemini is listening. Disable to disconnect.
+=========================== short test summary info ============================
+FAILED tests/test_controls.py::test_spoken_standby_disconnects_until_local_wake - TimeoutError
+1 failed, 15 deselected in 3.11s

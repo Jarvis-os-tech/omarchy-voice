@@ -1,0 +1,23 @@
+# made by 100x verify mutate
+# command: python3 -m pytest -q tests/test_desktop.py -k "live_service or slow_native or explicit_current"
+# defect: omarchy_voice/providers.py:35 edit: Advertise the disconnected broker
+# exit: 1
+# digest: c0e00f26b610edb7
+FAIL  voice-router. a planted defect made the check fail at omarchy_voice/providers.py:35: edit: Advertise the disconnected broker (exit 1)
+F...........................                                             [100%]
+=================================== FAILURES ===================================
+_____ test_live_service_uses_only_the_direct_daemon_when_both_flags_are_on _____
+
+proposal_bridge = (<omarchy_voice.coordinator.Coordinator object at 0x7f2f62bc8d70>, <Queue at 0x7f2f62bc9010 maxsize=0>, <Queue at 0x7f2f62cbdbd0 maxsize=0>)
+
+    async def test_live_service_uses_only_the_direct_daemon_when_both_flags_are_on(proposal_bridge):
+        existing, requests, replies = proposal_bridge
+        config = live_config('Aoede', None, True, memory=True, control=True)
+        tools = [f.name for f in config.tools[0].function_declarations]
+>       assert 'os_control' not in tools and 'os_propose' in tools
+E       AssertionError: assert ('os_control' not in ['reason', 'recall', 'os_control', 'os_propose'])
+
+tests/test_desktop.py:120: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_desktop.py::test_live_service_uses_only_the_direct_daemon_when_both_flags_are_on - AssertionError: assert ('os_control' not in ['reason', 'recall', 'os_control', 'os_propose'])
+1 failed, 27 passed, 58 deselected in 1.30s

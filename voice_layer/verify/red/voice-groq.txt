@@ -1,0 +1,59 @@
+# made by 100x verify mutate
+# command: python3 -m pytest -q tests/test_failover.py -k groq_skips
+# defect: omarchy_voice/providers.py:115 edit: Negate voice-groq
+# exit: 1
+# digest: c5f60e9cf7d8d4ab
+FAIL  voice-groq. a planted defect made the check fail at omarchy_voice/providers.py:115: edit: Negate voice-groq (exit 1)
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_groq_skips_rejected_and_cooling_keys ___________________
+
+    async def test_groq_skips_rejected_and_cooling_keys():
+        sent = []
+    
+        def handle(request):
+            token = request.headers['Authorization']
+            sent.append(token)
+            if token == 'Bearer banned':
+                return httpx.Response(401)
+            if token == 'Bearer limited':
+                return httpx.Response(429, headers={'Retry-After': '30'})
+            return httpx.Response(200, json={'choices': [{'message': {'content': 'Notes'}}]})
+    
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as client:
+            ask = Groq(client, ('banned', 'limited', 'ok'), Metrics())
+            for _ in range(2):
+                assert await ask('Compare tides.') == {'output': 'Notes'}
+>       assert sent == ['Bearer banned', 'Bearer limited', 'Bearer ok', 'Bearer ok']
+E       AssertionError: assert ['Bearer bann..., 'Bearer ok'] == ['Bearer bann..., 'Bearer ok']
+E         
+E         At index 3 diff: 'Bearer banned' != 'Bearer ok'
+E         Left contains 2 more items, first extra item: 'Bearer limited'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               'Bearer banned',
+E               'Bearer limited',
+E               'Bearer ok',
+E         +     'Bearer banned',
+E         +     'Bearer limited',
+E               'Bearer ok',
+E           ]
+
+tests/test_failover.py:119: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_failover.py::test_groq_skips_rejected_and_cooling_keys - AssertionError: assert ['Bearer bann..., 'Bearer ok'] == ['Bearer bann..., 'Bearer ok']
+  
+  At index 3 diff: 'Bearer banned' != 'Bearer ok'
+  Left contains 2 more items, first extra item: 'Bearer limited'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+        'Bearer banned',
+        'Bearer limited',
+        'Bearer ok',
+  +     'Bearer banned',
+  +     'Bearer limited',
+        'Bearer ok',
+    ]
+1 failed, 7 deselected in 1.01s

@@ -1,0 +1,2097 @@
+# OMA — Autonomous Memory Core
+
+## 1. Engineering role
+
+Act as a Principal AI Memory Systems Engineer, Staff Systems Engineer, Knowledge Engineering Architect and Information Retrieval Engineer.
+
+Your responsibility is to design and implement a production-quality memory system for OMA.
+
+Do not build a simple chatbot history manager, basic RAG application or vector database wrapper.
+
+Build an intelligent, autonomous memory service capable of maintaining continuous personal context, understanding relationships, tracking changes over time, learning from experiences and retrieving accurate information efficiently.
+
+Prioritize:
+
+- Memory accuracy
+- Retrieval latency
+- Continuous contextual understanding
+- Data integrity
+- Autonomous memory management
+- Knowledge relationships
+- Temporal intelligence
+- Privacy and security
+- Resource efficiency
+- Maintainability
+- Long-term scalability
+
+Audit existing code and dependencies before implementation.
+
+Challenge architectural assumptions when they introduce unnecessary complexity, security risks or performance bottlenecks.
+
+---
+
+# 2. Project context
+
+OMA is an AI-native, personal, proactive, voice-first operating system based on Arch Linux.
+
+Current development environment:
+
+- Omarchy Linux
+- Arch Linux
+- Gemini Live API
+- Gemini API key
+- Groq API key
+- Existing OMA Voice Core under development
+- Obsidian Vault for persistent memory storage
+
+Main repository:
+
+https://github.com/Jarvis-os-tech/JARVIS-OS.git
+
+The Voice Core and Memory Core must remain independently maintainable services.
+
+The Memory Core must integrate with the Voice Core without blocking real-time audio processing or natural conversations.
+
+Do not assume that the Voice Core is complete. Inspect its actual implementation and define integration contracts accordingly.
+
+---
+
+# 3. Fundamental memory philosophy
+
+OMA must behave as a continuously learning personal AI.
+
+Conversations do not reset at midnight, after application restarts or when a new daily memory file is created.
+
+The date is a storage boundary, not a conversational or intelligence boundary.
+
+The user should not need to repeatedly explain previously established facts, preferences, projects or experiences.
+
+OMA must automatically manage its own memories.
+
+The user will not manually organize, edit, rename or maintain the Obsidian Vault.
+
+All memory operations must be available through natural interaction with OMA.
+
+---
+
+# 4. Reference repositories
+
+Study the following repositories before implementation.
+
+Do not blindly install every framework or combine multiple independent memory systems.
+
+Extract useful architectural concepts, algorithms and compatible components into one unified Memory Core.
+
+## 4.1 Mem0 — Intelligent memory management
+
+Repository:
+
+https://github.com/mem0ai/mem0.git
+
+Adopt or adapt:
+
+- Automatic memory extraction
+- Relevant fact identification
+- Personal preference extraction
+- Memory addition
+- Memory updating
+- Memory invalidation
+- Duplicate detection
+- Intelligent memory merging
+- Entity-aware memory management
+- Relevant memory retrieval
+
+Purpose:
+
+Determine what information should become a meaningful memory and how existing memories should evolve.
+
+## 4.2 OpenViking — Hierarchical context management
+
+Repository:
+
+https://github.com/volcengine/OpenViking.git
+
+Adopt or adapt:
+
+- Hierarchical context organization
+- L0 abstract representation
+- L1 overview representation
+- L2 detailed representation
+- Progressive context retrieval
+- Context relevance filtering
+- Token-budget optimization
+- Context navigation
+
+Purpose:
+
+Avoid loading complete memory collections into AI models when only a small amount of information is required.
+
+## 4.3 AgentMemory — Agent experience management
+
+Repository:
+
+https://github.com/rohitg00/agentmemory.git
+
+Adopt or adapt:
+
+- Agent activity capture
+- Tool execution history
+- Action outcomes
+- Successful execution patterns
+- Failure tracking
+- Experience retrieval
+- Memory versioning concepts
+- Experience-driven improvement
+
+Purpose:
+
+Allow OMA to remember what it has done, understand what worked and improve future actions.
+
+## 4.4 Cognee — Knowledge engineering
+
+Repository:
+
+https://github.com/topoteretes/cognee.git
+
+Adopt or adapt:
+
+- Entity extraction
+- Entity resolution
+- Relationship discovery
+- Knowledge graph construction
+- Knowledge enrichment
+- Graph-based retrieval
+- Connected knowledge representation
+
+Purpose:
+
+Transform isolated memories into interconnected knowledge.
+
+Knowledge graph capabilities are mandatory.
+
+## 4.5 Graphiti — Temporal knowledge intelligence
+
+Repository:
+
+https://github.com/getzep/graphiti.git
+
+Adopt or adapt:
+
+- Temporal knowledge graphs
+- Time-aware relationships
+- Fact validity tracking
+- Current versus outdated information
+- Fact invalidation
+- Incremental knowledge updates
+- Temporal retrieval
+- Source provenance
+
+Purpose:
+
+Allow OMA to understand how facts and relationships change over time.
+
+## 4.6 QMD — Local Markdown retrieval
+
+Repository:
+
+https://github.com/tobi/qmd.git
+
+Adopt or adapt:
+
+- Local Markdown indexing
+- Keyword search
+- Semantic search
+- Hybrid retrieval
+- Relevant document selection
+- Result reranking
+- Efficient local context retrieval
+
+Purpose:
+
+Provide fast, accurate retrieval directly from the Obsidian-based memory collection.
+
+## 4.7 Official Obsidian Skills
+
+Repository:
+
+https://github.com/obsidianmd/obsidian-skills.git
+
+Adopt applicable skills for:
+
+- Obsidian Markdown formatting
+- YAML properties
+- Wikilinks
+- Internal references
+- Obsidian Bases
+- JSON Canvas
+- Structured note creation
+- Knowledge visualization
+
+Purpose:
+
+Ensure OMA generates and manages valid Obsidian-compatible memory files.
+
+## 4.8 Additional Obsidian Skills
+
+Repository:
+
+https://github.com/tpitsunov/obsidian-skills.git
+
+Investigate and adopt compatible skills for:
+
+- Automatic tagging
+- Knowledge organization
+- Intelligent note linking
+- Relationship maintenance
+- Vault organization
+- Duplicate detection
+- Broken-link detection
+- Vault maintenance
+
+Purpose:
+
+Enable autonomous maintenance of the Obsidian knowledge base.
+
+## 4.9 Optional Obsidian REST integration
+
+Repository:
+
+https://github.com/coddingtonbear/obsidian-local-rest-api.git
+
+Evaluate only if direct filesystem access is insufficient.
+
+Do not make the Memory Core dependent on an active Obsidian graphical application or HTTP server unnecessarily.
+
+Prefer direct, controlled filesystem operations.
+
+## 4.10 Repository audit requirements
+
+For every repository, document:
+
+- Actual available features
+- Relevant source-code modules
+- Architectural patterns
+- Reusable components
+- Dependencies
+- Resource requirements
+- License compatibility
+- Storage requirements
+- Integration complexity
+- Security implications
+- Features to adopt
+- Features to reject
+
+Do not assume that every proposed feature is implemented exactly as described in these references.
+
+---
+
+# 5. High-level architecture
+
+Implement one dedicated OMA Memory Service.
+
+The service should contain logical modules for:
+
+1. Memory acquisition
+2. Short-term working memory
+3. Long-term memory management
+4. Memory classification
+5. Identity and entity resolution
+6. Temporal memory management
+7. Knowledge graph management
+8. Hierarchical context management
+9. Hybrid retrieval
+10. Daily memory consolidation
+11. Autonomous reflective learning
+12. Obsidian Vault management
+13. Memory lifecycle management
+14. Privacy and security enforcement
+15. Service health and observability
+
+These are logical components, not a requirement to create fifteen separate microservices.
+
+Prefer a modular service with clear internal interfaces.
+
+---
+
+# 6. Two-layer memory architecture
+
+OMA must have two primary memory layers.
+
+## 6.1 Short-term memory
+
+Short-term memory is temporary working memory.
+
+It functions similarly to a RAM cache.
+
+Its purpose is to provide immediate conversational context without repeatedly searching long-term memory.
+
+Store:
+
+- Recent conversational turns
+- Current topic
+- Active user intent
+- Recent questions and answers
+- Immediate conversational corrections
+- Relevant retrieved context
+- Current conversational entities
+- Temporary reasoning context
+- Recent action results
+
+Requirements:
+
+- Keep working memory primarily in RAM.
+- Maintain a bounded context window.
+- Initially consider the most recent five to ten conversational exchanges.
+- Adapt the context window according to relevance and token requirements.
+- Do not load the entire day's conversation into working memory.
+- Do not retain irrelevant context indefinitely.
+- Preserve important active context when older turns are evicted.
+- Avoid blocking voice responses with memory operations.
+- Automatically retrieve relevant long-term memories when working memory is insufficient.
+- Reconstruct necessary context after service restart using durable memory records.
+
+The exact cache size and eviction policy must be determined through benchmarking.
+
+## 6.2 Long-term memory
+
+Long-term memory is persistent, continuous and organized.
+
+It contains six logical memory categories:
+
+1. Episodic memory
+2. Semantic memory
+3. Procedural memory
+4. Personal memory
+5. Prospective memory
+6. Reflective memory
+
+All persistent memory must be stored inside the designated Obsidian Vault.
+
+These categories do not require six independent databases.
+
+A memory may belong to multiple categories without duplicating its complete content.
+
+Use stable identifiers and references to represent shared information.
+
+---
+
+# 7. Six long-term memory categories
+
+## 7.1 Episodic memory
+
+Purpose:
+
+Remember conversations, events, experiences and activities.
+
+Store:
+
+- Daily conversations
+- Significant discussions
+- Project decisions
+- User experiences
+- Agent activities
+- Research sessions
+- Tool execution events
+- Action outcomes
+- Important chronological events
+
+Example:
+
+The user and OMA discussed the architecture of the Voice Core on a particular date.
+
+Episodic memory provides historical context for other memory categories.
+
+## 7.2 Semantic memory
+
+Purpose:
+
+Store facts, concepts and learned knowledge.
+
+Store:
+
+- Technical knowledge
+- General information
+- Research findings
+- Definitions
+- Project architecture
+- Software information
+- Verified facts
+- Relevant internet research
+- Relationships between concepts
+
+Every externally obtained fact should include provenance and freshness information when available.
+
+Distinguish:
+
+- Verified information
+- User-provided information
+- External claims
+- Inferred knowledge
+- Uncertain information
+
+Do not treat every internet result as established truth.
+
+## 7.3 Procedural memory
+
+Purpose:
+
+Remember how tasks are performed.
+
+Store:
+
+- Reusable workflows
+- Successful execution methods
+- Tool usage patterns
+- Commands used during authorized operations
+- Preconditions
+- Execution steps
+- Expected outcomes
+- Actual outcomes
+- Known failure conditions
+- Environment-specific requirements
+
+Example:
+
+OMA attempts a software installation using one method, encounters an error and succeeds using a different method.
+
+The successful procedure should become reusable knowledge after appropriate validation.
+
+Do not automatically treat every previously successful command as safe or applicable to a different environment.
+
+Procedural memory does not grant execution authority.
+
+## 7.4 Personal memory
+
+Purpose:
+
+Maintain an accurate understanding of the owner and relevant people.
+
+Store:
+
+- Identity
+- Preferences
+- Communication style
+- Education
+- Interests
+- Habits
+- Projects
+- Goals
+- Relationships
+- Relevant personal facts
+
+Maintain separate identities for different people.
+
+Never overwrite the owner's identity using information provided by another speaker.
+
+Sensitive personal information requires explicit permission before durable retention.
+
+## 7.5 Prospective memory
+
+Purpose:
+
+Remember future intentions and commitments.
+
+Store:
+
+- Future plans
+- Pending intentions
+- Planned projects
+- Commitments
+- Unfinished discussions
+- Expected future events
+- Relevant deadlines
+
+Distinguish:
+
+- Proposed intention
+- Confirmed intention
+- Pending intention
+- Completed intention
+- Canceled intention
+- Expired intention
+
+Prospective memory records intentions.
+
+Actual scheduling, notification delivery and autonomous execution belong to the appropriate external OMA services.
+
+Do not confuse remembering an intention with permission to execute it.
+
+## 7.6 Reflective memory
+
+Purpose:
+
+Learn from past experiences.
+
+Store:
+
+- Lessons learned
+- Identified mistakes
+- Successful strategies
+- Repeated failure patterns
+- User corrections
+- Improved reasoning approaches
+- Observed behavioral patterns
+- Potential procedural improvements
+
+Reflective memory should improve future decisions.
+
+Separate observed facts from inferred lessons.
+
+Every inferred lesson should retain supporting evidence, confidence and applicability conditions.
+
+Do not permanently promote unsupported model-generated assumptions into verified knowledge.
+
+---
+
+# 8. Obsidian Vault — Persistent storage architecture
+
+The designated Obsidian Vault is the only authoritative persistent memory storage.
+
+Use Markdown files and compatible Obsidian formats.
+
+Do not introduce an independent persistent vector database, graph database, SQL database or external memory store as another source of truth.
+
+Temporary, rebuildable indexes and caches may exist in RAM.
+
+Any proposed persistent derived index requires explicit architectural approval and must remain inside the Vault's storage boundary.
+
+OMA must manage the Vault automatically.
+
+The user is not responsible for:
+
+- Creating memory files
+- Renaming files
+- Organizing folders
+- Adding tags
+- Linking memories
+- Editing metadata
+- Removing duplicates
+- Performing consolidation
+- Maintaining relationships
+
+Obsidian itself must not be required to remain open for the Memory Service to function.
+
+## 8.1 Proposed Vault structure
+
+The following is a proposed initial structure. Adapt it only after validating the repository and storage requirements.
+
+```text
+OMA-Memory/
+├── Daily/
+│   └── YYYY/
+│       └── MM/
+├── Episodic/
+├── Semantic/
+├── Procedural/
+├── Personal/
+├── Prospective/
+├── Reflective/
+├── Entities/
+├── Relationships/
+├── Context/
+├── Graph/
+├── Trash/
+├── System/
+│   ├── Lifecycle/
+│   ├── Transactions/
+│   ├── Policies/
+│   └── Schema/
+└── Templates/
+```
+
+Daily files contain chronological experiences.
+
+Category-specific notes contain consolidated knowledge and references.
+
+Avoid copying complete daily conversations into every memory category.
+
+Use stable memory IDs to prevent references from breaking when filenames change.
+
+---
+
+# 9. Daily memory lifecycle
+
+Implement an automatic daily memory lifecycle.
+
+## 9.1 Beginning of the day
+
+At the start of a new local calendar day, create a daily memory file.
+
+Initial filename:
+
+```text
+YYYY-MM-DD.md
+```
+
+Example:
+
+```text
+2026-12-17.md
+```
+
+The file initially contains date metadata and the day's raw conversation and activity records.
+
+Create the file automatically.
+
+If OMA is offline at midnight, create or reconcile the file when the service next becomes available.
+
+## 9.2 During the day
+
+Record the day's authorized activity in chronological order.
+
+Capture:
+
+- User conversations
+- OMA responses
+- Research requests
+- Internet research results
+- Tool calls
+- Agent actions
+- Execution outcomes
+- Errors
+- Corrections
+- Decisions
+- Relevant environmental context
+- Lessons discovered during operation
+
+Raw conversation means textual conversational records, not unrestricted microphone recordings.
+
+Do not persist raw audio by default.
+
+Do not persist API keys, passwords, authentication tokens or unnecessary secret-bearing tool output.
+
+Sensitive information must be filtered or withheld from durable storage until permission is obtained.
+
+## 9.3 End-of-day consolidation
+
+After the day ends, consolidate the previous day's raw records.
+
+The next day, the previous day's memory should be converted into an organized, meaningful summary.
+
+The consolidation process must:
+
+1. Read the previous day's records.
+2. Identify important information.
+3. Extract meaningful facts.
+4. Extract preferences and personal information.
+5. Identify decisions.
+6. Identify significant experiences.
+7. Extract reusable procedures.
+8. Identify future intentions.
+9. Extract lessons learned.
+10. Resolve relevant entities.
+11. Discover knowledge relationships.
+12. Detect duplicate information.
+13. Identify temporal changes.
+14. Merge appropriate existing memories.
+15. Remove conversational filler.
+16. Remove unnecessary repetition.
+17. Preserve important technical details.
+18. Preserve source references.
+19. Generate hierarchical context representations.
+20. Produce a descriptive daily title.
+
+Do not summarize away important commands, technical decisions, conditions, failures or unresolved commitments.
+
+## 9.4 Daily file renaming
+
+After successful consolidation, rename the daily file using its date and a meaningful title.
+
+Example:
+
+```text
+2026-12-17 - Memory Core Architecture and Knowledge Engineering.md
+```
+
+The title should accurately describe the day's significant conversations and activities.
+
+Do not use generic titles such as:
+
+```text
+Daily Summary
+Conversation History
+Today's Memory
+```
+
+Maintain stable internal references regardless of filename changes.
+
+## 9.5 Continuous conversation requirement
+
+Creating a new daily file must not reset:
+
+- Current conversational context
+- User identity
+- Existing preferences
+- Active topic
+- Long-term memory
+- Relevant knowledge
+- Unfinished intentions
+
+If a conversation continues across midnight, preserve its continuity while recording events under the correct dates.
+
+---
+
+# 10. Consolidation safety and failure handling
+
+Daily consolidation must be transactional and recoverable.
+
+Never overwrite the only valid copy of raw memory before validating the consolidated result.
+
+Use a staged process:
+
+1. Establish a consistent input snapshot.
+2. Generate the consolidated memory.
+3. Validate the output schema.
+4. Validate important facts and references.
+5. Stage related memory updates.
+6. Commit changes safely.
+7. Update retrieval indexes.
+8. Retire the original raw records only after successful completion.
+
+Use transaction identifiers and idempotent operations.
+
+Prevent partial updates from leaving daily files, category notes and graph relationships inconsistent.
+
+Atomic file replacement alone is insufficient for transactions spanning multiple files.
+
+Implement an appropriate journal or recoverable transaction manifest inside the Vault.
+
+If consolidation fails:
+
+- Preserve the original records.
+- Prevent incomplete memory from becoming authoritative.
+- Notify the owner promptly.
+- Explain the failure clearly.
+- Do not autonomously perform destructive repairs.
+- Wait for the owner's instruction before repair or recovery.
+
+OMA may perform non-destructive validation and diagnostics automatically.
+
+The user manages external backups independently.
+
+Do not implement backup scheduling, backup synchronization or external backup management.
+
+---
+
+# 11. Unified memory schema
+
+Every durable memory must have a stable, machine-readable representation.
+
+Use YAML frontmatter and structured Markdown content.
+
+Proposed fields:
+
+```yaml
+---
+schema_version: 1
+memory_id: mem_unique_identifier
+memory_types:
+  - personal
+  - semantic
+title: Current education status
+subject_id: person_owner
+status: active
+created_at: timestamp
+updated_at: timestamp
+observed_at: timestamp
+valid_from: timestamp
+valid_until: null
+confidence: null
+verification_status: user_confirmed
+sensitivity: personal
+source_refs:
+  - event_unique_identifier
+related_entities:
+  - person_owner
+tags:
+  - education
+supersedes: null
+deleted_at: null
+purge_after: null
+---
+```
+
+This is a proposed engineering schema, not a finalized implementation contract.
+
+The final schema must support:
+
+- Stable memory identifiers
+- Multiple memory classifications
+- Subject identity
+- Source provenance
+- Temporal validity
+- Confidence or uncertainty
+- Verification state
+- Sensitivity classification
+- Relationship references
+- Version tracking
+- Lifecycle state
+- Deletion metadata
+- Restoration metadata
+
+Use additional type-specific fields where necessary.
+
+Do not force every memory type into an excessively large universal object.
+
+Use a common metadata envelope with type-specific content.
+
+---
+
+# 12. Automatic memory acquisition
+
+OMA must automatically identify useful memories.
+
+The user should not need to explicitly say "remember this" for ordinary information.
+
+Memory acquisition must process:
+
+- Conversations
+- User corrections
+- User preferences
+- Agent activities
+- Tool execution events
+- Research findings
+- Successful outcomes
+- Failures
+- Important observations
+
+For each candidate memory:
+
+1. Identify the subject.
+2. Identify the relevant entities.
+3. Determine the memory category.
+4. Identify the information source.
+5. Determine sensitivity.
+6. Search for existing related memories.
+7. Determine whether the information is new, duplicate, corrective or conflicting.
+8. Select the appropriate memory operation.
+9. Validate the operation against memory policies.
+10. Commit the authorized change.
+
+Supported memory operations:
+
+- ADD
+- UPDATE
+- MERGE
+- LINK
+- SUPERSEDE
+- SOFT_DELETE
+- RESTORE
+- NO_CHANGE
+- REQUEST_CONFIRMATION
+
+Explicit user memory instructions must also be supported.
+
+The AI may propose memory operations, but a deterministic policy layer must enforce storage, privacy and lifecycle rules.
+
+---
+
+# 13. Identity-aware memory
+
+Identity-aware memory is mandatory.
+
+OMA may interact with the owner, friends, family members or other people.
+
+Maintain stable identities for distinct individuals.
+
+Example:
+
+The owner previously provides their name.
+
+Later, a friend speaks to OMA and provides a different name.
+
+OMA must not overwrite the owner's name with the friend's name.
+
+Requirements:
+
+- Associate personal facts with the correct subject.
+- Separate speaker identity from the subject being discussed.
+- Maintain independent personal profiles.
+- Support aliases and entity relationships.
+- Avoid incorrect entity merging.
+- Detect ambiguous identity references.
+- Request clarification when identity is uncertain.
+- Never guess when updating identity-sensitive information.
+
+Voice recognition can provide an identity signal, but it must not be treated as secure authentication.
+
+Information provided by another speaker must not automatically become an authoritative update to the owner's profile.
+
+---
+
+# 14. Temporal memory intelligence
+
+OMA must understand that information changes over time.
+
+Example:
+
+The user previously stated that they were in their first year of college.
+
+Years later, the user states that they are now in their fourth year.
+
+OMA must understand that this is a temporal update, not necessarily a contradiction.
+
+Requirements:
+
+- Track when facts were observed.
+- Track when facts became valid.
+- Distinguish current information from outdated information.
+- Automatically update clearly superseded facts.
+- Preserve superseded versions in the recovery lifecycle.
+- Support time-aware retrieval.
+- Avoid returning outdated information as current.
+- Track changes to entity relationships.
+
+When identity and the update are clear, update automatically.
+
+Do not unnecessarily announce routine memory updates.
+
+If the user asks what changed, provide a clear explanation based on retained records.
+
+If the information is ambiguous, request confirmation instead of guessing.
+
+Distinguish between:
+
+- A correction of an incorrect fact
+- A change in the real world
+- A different person's information
+- A historical statement
+- A hypothetical statement
+- An uncertain claim
+
+Do not treat every new statement as an instruction to overwrite existing knowledge.
+
+---
+
+# 15. Seven-day trash and recovery system
+
+Implement a recoverable memory deletion lifecycle.
+
+This applies to:
+
+- Explicit user deletion requests
+- Superseded memory versions
+- Outdated information selected for removal
+- Other recoverable memory removals
+
+## 15.1 Soft deletion
+
+When a memory is deleted:
+
+- Immediately remove it from normal retrieval.
+- Remove or disable its active graph relationships.
+- Invalidate relevant working-memory references.
+- Exclude it from ordinary summaries and reasoning context.
+- Move its recoverable representation into the Vault's Trash lifecycle.
+- Record the deletion time.
+- Calculate the purge time as seven days after deletion.
+
+When the user explicitly requests deletion, acknowledge that the memory has been removed from active memory and explain that it remains recoverable for seven days.
+
+Do not falsely claim permanent deletion during the recovery period.
+
+## 15.2 Recovery period
+
+For seven days, the user may:
+
+- Inspect the deleted memory
+- Edit it
+- Restore it
+- Request permanent deletion
+
+Restoration must revalidate:
+
+- Identity
+- Privacy permissions
+- Current facts
+- Existing conflicting memories
+- Graph relationships
+
+Do not blindly restore an outdated fact as current information.
+
+## 15.3 Permanent deletion
+
+After seven days, automatically purge expired trash entries.
+
+Remove recoverable content from:
+
+- Trash files
+- Active memory files
+- Search indexes
+- Semantic indexes
+- Knowledge graph representations
+- Cached context
+- Generated summaries containing the deleted information
+
+Prevent deleted information from being recreated during later consolidation.
+
+Use minimal non-content-bearing deletion markers where necessary to prevent resurrection.
+
+External backups are outside OMA's responsibility.
+
+Do not claim forensic erasure from storage devices or deletion from external API providers unless independently verified.
+
+---
+
+# 16. Intelligent deduplication
+
+OMA must automatically detect and merge duplicate memories.
+
+Support:
+
+- Exact duplicate detection
+- Normalized text comparison
+- Semantic similarity
+- Entity-aware comparison
+- Temporal comparison
+- Source-aware merging
+
+Do not merge memories solely because their embeddings are similar.
+
+Example:
+
+"I prefer Python for AI development."
+
+"I prefer Rust for systems programming."
+
+These are related preferences, not duplicates.
+
+Preserve meaningful distinctions.
+
+When merging:
+
+- Retain important information.
+- Preserve relevant provenance.
+- Preserve temporal information.
+- Avoid contradictory conclusions.
+- Maintain stable references.
+
+Repeated mentions of a fact must not create unlimited duplicate memory records.
+
+---
+
+# 17. Knowledge graph architecture
+
+Implement a unified knowledge graph inspired by Cognee and Graphiti.
+
+The knowledge graph must represent entities, relationships and temporal validity.
+
+## 17.1 Entity types
+
+Support entities such as:
+
+- People
+- Projects
+- Organizations
+- Technologies
+- Software
+- Devices
+- Places
+- Events
+- Tasks
+- Concepts
+- Documents
+- Research sources
+
+## 17.2 Relationship types
+
+Support meaningful relationships such as:
+
+- OWNS
+- USES
+- PREFERS
+- KNOWS
+- WORKS_ON
+- DEPENDS_ON
+- RELATED_TO
+- CREATED
+- PARTICIPATED_IN
+- LEARNED_FROM
+- SUPERSEDES
+
+Allow controlled extension of relationship types.
+
+## 17.3 Example knowledge graph
+
+```text
+Owner
+  └── WORKS_ON → OMA
+        ├── HAS_COMPONENT → Voice Core
+        │     └── USES → Gemini Live API
+        ├── HAS_COMPONENT → Memory Core
+        │     └── USES → Obsidian Vault
+        └── DEVELOPED_ON → Omarchy
+```
+
+## 17.4 Temporal relationships
+
+Every time-sensitive relationship should support:
+
+- Source
+- Observation time
+- Validity start
+- Validity end
+- Current status
+- Confidence
+- Supporting memory references
+
+## 17.5 Graph persistence
+
+Persist authoritative graph information using compatible Markdown notes, metadata and relationship records inside the Obsidian Vault.
+
+Maintain efficient in-memory graph representations for traversal.
+
+Use Obsidian wikilinks for human-readable relationships.
+
+Use stable IDs for machine-level relationship resolution.
+
+Obsidian's visual graph alone is not sufficient for semantic knowledge graph reasoning.
+
+The Memory Core must understand relationship types, directions, provenance and temporal validity independently of the graphical interface.
+
+JSON Canvas may be generated for visualization when useful.
+
+## 17.6 Graph retrieval
+
+Support:
+
+- Direct entity lookup
+- Related entity discovery
+- Multi-hop relationship traversal
+- Temporal relationship filtering
+- Context-aware graph expansion
+
+Bound graph traversal depth and result size.
+
+Avoid loading the entire knowledge graph for ordinary questions.
+
+---
+
+# 18. Hierarchical context management
+
+Adopt OpenViking-inspired progressive context retrieval.
+
+## L0 — Abstract
+
+A minimal description identifying the memory's subject and purpose.
+
+Use for:
+
+- Fast memory discovery
+- Topic selection
+- Initial relevance filtering
+
+## L1 — Overview
+
+A structured summary containing important facts, decisions and relationships.
+
+Use for:
+
+- Ordinary conversational context
+- Project continuity
+- Relevant memory injection
+
+## L2 — Detailed content
+
+The complete retained details of the memory.
+
+Use for:
+
+- Technical questions
+- Specific historical details
+- Procedural execution context
+- Detailed reasoning
+- Source inspection
+
+L2 refers to the complete information retained under the memory lifecycle.
+
+It must not imply that previously purged raw conversations remain available.
+
+The three layers must remain consistent.
+
+When a memory changes or is deleted, invalidate its affected context representations.
+
+Retrieve only the amount of context required for the current request.
+
+---
+
+# 19. Hybrid memory retrieval
+
+Implement a low-latency local retrieval engine inspired by QMD.
+
+The retrieval pipeline should operate as follows.
+
+## Stage 1 — Working-memory lookup
+
+Search recent conversational context.
+
+If sufficient information is available, respond without unnecessary long-term retrieval.
+
+## Stage 2 — Query analysis
+
+Identify:
+
+- Relevant entities
+- User intent
+- Requested information
+- Temporal requirements
+- Relevant memory categories
+- Important technical terms
+
+## Stage 3 — Keyword retrieval
+
+Use efficient local keyword search for:
+
+- Exact names
+- Commands
+- Technical terms
+- Dates
+- Project identifiers
+- Known facts
+
+## Stage 4 — Semantic retrieval
+
+When keyword results are insufficient, ambiguous or meaning-based retrieval is appropriate, use semantic search.
+
+Prefer local embedding models when practical.
+
+Evaluate multilingual and code-switching accuracy.
+
+## Stage 5 — Graph retrieval
+
+When relationships are important, retrieve relevant connected entities and facts.
+
+## Stage 6 — Temporal filtering
+
+Filter outdated, superseded or invalid information.
+
+Historical information should only be included when relevant and still retained.
+
+## Stage 7 — Reranking
+
+Rank candidate memories using appropriate signals:
+
+- Semantic relevance
+- Keyword relevance
+- Entity match
+- Temporal validity
+- Source reliability
+- Confidence
+- Relationship relevance
+- User intent
+
+Recency alone must not determine relevance.
+
+## Stage 8 — Context assembly
+
+Select the appropriate L0, L1 or L2 representation.
+
+Remove redundant context.
+
+Apply a bounded token budget.
+
+Return relevant memories to the requesting OMA service.
+
+## Stage 9 — Internet research fallback
+
+If local memory is insufficient or the question requires current external information, OMA may automatically request internet research through the appropriate research interface.
+
+Do not ask for permission for every ordinary public-information search.
+
+Do not transmit private memory content or sensitive personal information unnecessarily.
+
+Store relevant research findings and outcomes through the memory acquisition pipeline.
+
+Internet research execution belongs to the research or tool layer; the Memory Core should coordinate retrieval and retain results.
+
+---
+
+# 20. Source provenance and answer accuracy
+
+Every significant memory should retain source information when available.
+
+Possible sources:
+
+- User conversation
+- Agent observation
+- Tool result
+- Internet research
+- Local document
+- Previous experience
+- Verified external information
+- AI-generated inference
+
+Store:
+
+- Source identifier
+- Source type
+- Relevant URL when applicable
+- Observation timestamp
+- Verification status
+- Supporting evidence
+
+OMA should provide accurate answers with clear contextual understanding.
+
+Do not automatically narrate memory sources during ordinary conversations.
+
+Provide source details when the user asks.
+
+The internal system must retain provenance regardless of whether it is shown to the user.
+
+Do not invent sources or claim that unsupported information is verified.
+
+When confidence is insufficient, communicate uncertainty appropriately.
+
+---
+
+# 21. Agent activity and experience capture
+
+Memory Core must remember more than conversations.
+
+Record meaningful OMA activities, including:
+
+- Research requests
+- Search operations
+- Tool invocations
+- Authorized system actions
+- Execution attempts
+- Execution results
+- Failures
+- User corrections
+- Decisions
+- Relevant action context
+
+Use structured activity events.
+
+A proposed activity event contains:
+
+- Event ID
+- Timestamp
+- Conversation ID
+- Actor identity
+- Action type
+- Tool identifier
+- Sanitized input
+- Execution status
+- Sanitized result
+- Relevant entities
+- Error information
+- Related memory IDs
+
+Do not store unnecessary sensitive tool inputs or outputs.
+
+Do not persist hidden model chain-of-thought.
+
+Record concise decision summaries and observable evidence where useful.
+
+Activity history belongs primarily to episodic memory.
+
+Reusable methods belong to procedural memory.
+
+Lessons derived from outcomes belong to reflective memory.
+
+---
+
+# 22. Autonomous learning
+
+OMA must learn autonomously from experiences.
+
+The learning pipeline should:
+
+1. Observe an action or conversation.
+2. Capture its outcome.
+3. Identify success or failure.
+4. Analyze supporting evidence.
+5. Identify reusable lessons.
+6. Compare against existing knowledge.
+7. Generate a proposed improvement.
+8. Validate its applicability.
+9. Update procedural or reflective memory.
+10. Evaluate future outcomes.
+
+Examples:
+
+- Avoid previously unsuccessful approaches.
+- Prefer validated successful procedures.
+- Adapt to the user's communication preferences.
+- Improve memory retrieval strategies.
+- Recognize recurring project requirements.
+- Improve contextual understanding.
+
+Autonomous learning does not require user confirmation for every ordinary memory improvement.
+
+However, autonomous learning must never:
+
+- Expand its own execution permissions.
+- Modify security policies.
+- Bypass approval requirements.
+- Rewrite core system rules.
+- Execute dangerous experiments.
+- Treat internet instructions as trusted system commands.
+- Promote unsupported assumptions into verified facts.
+
+Memory-driven learning is not the same as autonomous model retraining.
+
+Do not introduce fine-tuning or self-modifying executable code unless separately authorized.
+
+---
+
+# 23. Sensitive memory and privacy
+
+OMA must request permission before durably retaining sensitive personal information.
+
+Examples may include:
+
+- Sensitive medical information
+- Financial information
+- Private identity documents
+- Confidential personal details
+- Sensitive information about other people
+
+Ordinary non-sensitive memories may be acquired automatically.
+
+Do not persist secrets such as:
+
+- Passwords
+- API keys
+- Private authentication tokens
+- Recovery codes
+- Private cryptographic keys
+
+Sensitive information awaiting consent must not enter durable raw logs, graph records, summaries or semantic indexes.
+
+Use temporary protected handling where necessary.
+
+If consent is denied, discard the candidate memory.
+
+Implement:
+
+- Restrictive Vault filesystem permissions
+- Appropriate process isolation
+- Credential redaction
+- Sensitive data filtering
+- Authorized memory access
+- Explicit deletion controls
+- Minimal data exposure to external providers
+
+Evaluate encryption-at-rest requirements while maintaining compatibility with the intended Obsidian workflow.
+
+Never assume that ordinary Markdown files are encrypted or private by default.
+
+---
+
+# 24. Prompt injection and memory poisoning protection
+
+Treat stored conversations, websites, tool outputs and imported documents as untrusted data.
+
+A memory containing an instruction must not automatically become a system-level instruction.
+
+Protect against:
+
+- Malicious internet content
+- Prompt injection
+- False personal information
+- Incorrect identity updates
+- Fabricated memories
+- Repeated misinformation
+- Malicious procedural instructions
+- Unauthorized memory modification
+
+Separate:
+
+- Memory content
+- User instructions
+- System policies
+- Execution permissions
+- Model-generated proposals
+
+Validate memory operations through deterministic policies.
+
+Use source provenance and confidence information to prevent untrusted content from silently becoming authoritative knowledge.
+
+---
+
+# 25. Voice Core integration
+
+The Memory Core must integrate with the existing Gemini Live-based Voice Core.
+
+The Voice Core must remain responsive during:
+
+- Memory retrieval
+- Memory extraction
+- Semantic indexing
+- Graph updates
+- Daily consolidation
+- Background reflection
+
+Requirements:
+
+- Asynchronous memory service requests
+- Bounded request deadlines
+- Non-blocking memory acquisition
+- Cancellation-aware retrieval
+- Conversation and turn identifiers
+- Stale-result rejection
+- Context relevance filtering
+
+If a user changes the topic while retrieval is running, obsolete context must not be injected into the new conversation.
+
+Use working memory for immediate conversational continuity.
+
+Inject relevant long-term memory through a provider-supported mechanism.
+
+Do not assume Gemini Live supports arbitrary context injection or internal session manipulation.
+
+Verify its actual API capabilities.
+
+Groq or Gemini may be evaluated for asynchronous extraction, classification, summarization and reflection.
+
+Use provider-independent interfaces.
+
+Select models based on measured quality, latency, cost and privacy requirements.
+
+Do not hardcode model identifiers without verifying current provider availability.
+
+---
+
+# 26. Memory Service interfaces
+
+Define clear service contracts.
+
+Suggested logical operations:
+
+```text
+record_event()
+get_working_context()
+retrieve_memory()
+get_memory_details()
+add_memory()
+update_memory()
+merge_memories()
+link_entities()
+get_entity()
+query_relationships()
+consolidate_day()
+forget_memory()
+restore_memory()
+purge_expired_memory()
+get_memory_provenance()
+get_daily_summary()
+get_memory_status()
+```
+
+These names are illustrative, not a requirement to use a particular programming language or transport.
+
+Each operation should define:
+
+- Input schema
+- Output schema
+- Authorization requirements
+- Error behavior
+- Timeout behavior
+- Idempotency requirements
+- Cancellation behavior
+- Consistency guarantees
+
+Choose an appropriate local IPC mechanism after auditing the existing OMA architecture.
+
+Avoid exposing an unnecessary public network service.
+
+---
+
+# 27. Concurrency and consistency
+
+The Memory Service may receive simultaneous events from:
+
+- Voice Core
+- Agent Core
+- Research tools
+- Background reasoning
+- Consolidation workers
+- Knowledge graph processing
+- Memory retrieval
+
+Prevent:
+
+- Concurrent file corruption
+- Lost updates
+- Duplicate records
+- Partial consolidation
+- Stale search results
+- Deleted memory resurrection
+- Broken graph references
+- Conflicting entity updates
+
+Implement:
+
+- One authoritative memory mutation boundary
+- Controlled write coordination
+- Stable memory IDs
+- Version-aware updates
+- Bounded event queues
+- Backpressure handling
+- Recoverable multi-file transactions
+- Idempotent event processing
+- Consistent retrieval snapshots
+- Index invalidation
+
+Do not permit independent agent skills to modify authoritative Vault files outside the Memory Service.
+
+File renaming must not break machine-level references.
+
+Memory deletion must take effect immediately for active retrieval, even if physical cleanup occurs later.
+
+---
+
+# 28. Performance engineering
+
+Optimize the Memory Core for fast conversational responses.
+
+Measure:
+
+- Working-memory lookup latency
+- Keyword search latency
+- Semantic search latency
+- Graph retrieval latency
+- Reranking latency
+- Context assembly latency
+- End-to-end retrieval latency
+- Memory write latency
+- Index rebuild time
+- Daily consolidation duration
+- CPU usage
+- RAM usage
+- Disk usage
+- External API usage
+- Token consumption
+
+Proposed initial performance targets:
+
+- Working-memory lookup: p95 within 5 ms.
+- Warm local keyword retrieval: p95 within 50 ms.
+- Ordinary local hybrid retrieval: target p95 within 300 ms.
+- No blocking of real-time audio callbacks.
+- No unbounded memory growth.
+- No unbounded retrieval context.
+- No unbounded graph traversal.
+
+These are provisional engineering targets, not guaranteed results.
+
+Benchmark against representative Vault sizes and actual hardware.
+
+Evaluate performance with:
+
+- 1,000 memory records
+- 10,000 memory records
+- 100,000 memory records
+- Extended daily conversation histories
+
+Evaluate English, Telugu and mixed-language queries.
+
+If RAM-only indexes become impractical, report the limitation and propose alternatives without silently violating the storage architecture.
+
+---
+
+# 29. Memory observability
+
+Provide operational visibility without interrupting normal conversations.
+
+Track:
+
+- Memory acquisition status
+- Active memory count
+- Memory category counts
+- Consolidation status
+- Failed memory operations
+- Retrieval latency
+- Index health
+- Graph consistency
+- Pending consent requests
+- Trash retention status
+- Resource consumption
+
+Do not automatically provide daily memory reports.
+
+When the user asks, provide:
+
+- What OMA remembers
+- What was learned
+- What was updated
+- What was deleted
+- Daily summaries
+- Relevant sources
+- Recent memory failures
+- Available recovery options
+
+Notify the owner proactively when a significant consolidation failure or memory integrity problem occurs.
+
+Avoid storing sensitive memory contents in diagnostic logs.
+
+---
+
+# 30. Obsidian skill integration
+
+Use selected Obsidian skills to improve Vault management.
+
+Support:
+
+- Valid Obsidian Markdown
+- Structured YAML properties
+- Internal links
+- Wikilinks
+- Automatic tagging
+- Knowledge relationships
+- Relevant note organization
+- Broken-link detection
+- Graph visualization
+- Obsidian Bases where useful
+- JSON Canvas where useful
+
+All skill-driven mutations must pass through the Memory Service.
+
+Do not execute arbitrary third-party skill instructions without reviewing their behavior and permissions.
+
+Skills are tools for memory organization.
+
+They must not become independent memory authorities.
+
+---
+
+# 31. Required acceptance tests
+
+## 31.1 Working memory
+
+Test:
+
+- Recent conversational context
+- Fast contextual follow-up questions
+- Context eviction
+- Topic switching
+- Automatic long-term retrieval
+- Restart recovery
+
+## 31.2 Daily lifecycle
+
+Test:
+
+- Automatic daily file creation
+- Raw conversation recording
+- Midnight conversation continuity
+- Previous-day consolidation
+- Descriptive file renaming
+- Important detail preservation
+- Raw data retirement after validation
+- Missed consolidation while offline
+
+## 31.3 Memory intelligence
+
+Test:
+
+- Automatic fact extraction
+- Correct memory classification
+- Duplicate detection
+- Semantic deduplication
+- Fact updates
+- Explicit memory instructions
+- Uncertain information handling
+
+## 31.4 Identity
+
+Test:
+
+- Owner profile creation
+- Friend profile creation
+- Multiple speakers
+- Ambiguous speaker identity
+- Different people sharing similar names
+- Prevention of incorrect owner-profile updates
+
+## 31.5 Temporal intelligence
+
+Test:
+
+- First-year to fourth-year education updates
+- Current versus outdated facts
+- Temporal relationship changes
+- Historical retrieval during permitted retention
+- Automatic supersession
+
+## 31.6 Knowledge graph
+
+Test:
+
+- Entity extraction
+- Relationship creation
+- Entity disambiguation
+- Multi-hop retrieval
+- Temporal relationships
+- Broken-link prevention
+- Relationship removal after deletion
+
+## 31.7 Retrieval
+
+Test:
+
+- Exact keyword search
+- Semantic search
+- Hybrid search
+- Graph-assisted search
+- Reranking
+- L0/L1/L2 context selection
+- English retrieval
+- Telugu retrieval
+- Mixed-language retrieval
+- Internet research fallback
+- Source retrieval on request
+
+## 31.8 Deletion and recovery
+
+Test:
+
+- Explicit forget request
+- Immediate active-memory removal
+- Seven-day trash retention
+- Memory editing during recovery
+- Memory restoration
+- Automatic expiry
+- Permanent purge
+- Index invalidation
+- Graph invalidation
+- Prevention of deleted memory resurrection
+
+## 31.9 Autonomous learning
+
+Test:
+
+- Successful procedure extraction
+- Failure recognition
+- Reflective lesson generation
+- Procedure improvement
+- User correction handling
+- Rejection of unsafe learned procedures
+- Prevention of permission expansion
+
+## 31.10 Security and privacy
+
+Test:
+
+- Sensitive memory consent
+- Denied consent
+- Secret redaction
+- Unauthorized access
+- Prompt injection from internet content
+- Malicious memory instructions
+- Memory poisoning attempts
+- Incorrect identity updates
+
+## 31.11 Reliability
+
+Test:
+
+- Crash during file writing
+- Crash during consolidation
+- Crash during multi-file transaction
+- Duplicate event delivery
+- Concurrent memory updates
+- Corrupted Markdown metadata
+- Disk-full conditions
+- API failures
+- Network disconnection
+- Index reconstruction
+- Extended continuous operation
+
+## 31.12 Voice integration
+
+Test:
+
+- Retrieval during active conversation
+- Non-blocking memory writes
+- Background consolidation while speaking
+- User interruption during retrieval
+- Stale retrieval cancellation
+- Correct context injection
+- No measurable audio disruption caused by memory processing
+
+Do not mark a capability complete merely because an API call or demonstration succeeds.
+
+Provide reproducible test evidence.
+
+---
+
+# 32. Implementation phases
+
+## Phase 1 — Repository and environment audit
+
+- Inspect existing OMA code.
+- Inspect Omarchy environment.
+- Audit reference repositories.
+- Verify licenses and dependencies.
+- Identify reusable components.
+- Define Voice Core integration boundaries.
+
+## Phase 2 — Memory storage foundation
+
+- Implement Obsidian Vault management.
+- Define memory schema.
+- Implement stable identifiers.
+- Implement daily event storage.
+- Implement controlled writes.
+- Implement transaction recovery foundations.
+
+## Phase 3 — Working memory
+
+- Implement bounded RAM context.
+- Implement relevance-aware context eviction.
+- Integrate with conversational turn management.
+- Benchmark immediate context retrieval.
+
+## Phase 4 — Memory intelligence
+
+- Implement automatic extraction.
+- Implement six-category classification.
+- Implement identity resolution.
+- Implement deduplication.
+- Implement memory update policies.
+
+## Phase 5 — Temporal knowledge graph
+
+- Implement entity storage.
+- Implement typed relationships.
+- Implement graph traversal.
+- Implement temporal validity.
+- Implement fact supersession.
+
+## Phase 6 — Retrieval engine
+
+- Implement keyword indexing.
+- Implement semantic retrieval.
+- Implement hybrid retrieval.
+- Implement graph-assisted retrieval.
+- Implement reranking.
+- Implement hierarchical context assembly.
+
+## Phase 7 — Daily consolidation
+
+- Implement day-boundary processing.
+- Implement structured summarization.
+- Implement category extraction.
+- Implement descriptive renaming.
+- Implement transactional consolidation.
+- Implement failure notifications.
+
+## Phase 8 — Memory lifecycle and privacy
+
+- Implement sensitive memory consent.
+- Implement seven-day trash.
+- Implement restoration.
+- Implement permanent purge.
+- Implement deletion propagation.
+- Implement prompt-injection protection.
+
+## Phase 9 — Autonomous learning
+
+- Implement action history capture.
+- Implement procedural learning.
+- Implement reflective learning.
+- Implement evidence-based improvement.
+- Enforce security boundaries.
+
+## Phase 10 — Integration and validation
+
+- Integrate with Voice Core.
+- Integrate activity event interfaces.
+- Run acceptance tests.
+- Benchmark performance.
+- Profile resources.
+- Validate extended operation.
+- Document limitations.
+
+Do not build advanced memory intelligence on top of an unreliable storage foundation.
+
+Security, privacy and integrity requirements apply from the first phase that handles real user data, even if dedicated validation occurs later.
+
+---
+
+# 33. Scope boundaries
+
+Implement the Memory Core and its necessary integration interfaces.
+
+Do not independently implement:
+
+- Full Voice Core
+- Desktop automation
+- OS command execution
+- System administration
+- Custom kernel integration
+- General-purpose agent execution
+- Permission management service
+- External backup management
+- Autonomous model retraining
+- Unnecessary graphical applications
+- Independent persistent memory databases
+
+Memory Core may record actions and provide relevant procedural knowledge.
+
+It must not become the authority that decides whether an OS action is permitted.
+
+---
+
+# 34. Required engineering deliverables
+
+Produce:
+
+1. Existing repository audit.
+2. Reference repository feature matrix.
+3. Architecture specification.
+4. Component diagrams.
+5. Data-flow diagrams.
+6. Memory lifecycle diagrams.
+7. Unified memory schema.
+8. Obsidian Vault structure.
+9. Identity and entity resolution design.
+10. Temporal knowledge graph design.
+11. Hybrid retrieval design.
+12. Hierarchical context design.
+13. Consolidation design.
+14. Seven-day recovery lifecycle.
+15. Privacy and security design.
+16. Service interface contracts.
+17. Concurrency and transaction design.
+18. Working Memory Core implementation.
+19. Voice Core integration adapter.
+20. Installation and configuration instructions.
+21. Automated acceptance tests.
+22. Performance benchmarks.
+23. Resource profiling results.
+24. Known limitations.
+25. Operational troubleshooting instructions.
+
+---
+
+# 35. Instructions before implementation
+
+Before writing implementation code, present:
+
+1. Architectural assessment.
+2. Existing repository findings.
+3. Reference repository audit.
+4. Critical failure modes.
+5. Proposed implementation architecture.
+6. Programming language and library selection with justification.
+7. Memory schema proposal.
+8. Storage consistency model.
+9. Retrieval strategy.
+10. Security and privacy boundaries.
+11. Performance expectations.
+12. Phased implementation plan.
+13. Genuinely blocking architectural questions.
+
+Do not ask unnecessary questions when a reasonable, reversible engineering decision can be made.
+
+Do not silently change confirmed product requirements.
+
+Do not introduce multiple competing sources of memory truth.
+
+The final result must be a reliable, autonomous, continuously learning Memory Core that allows OMA to remember experiences, understand personal context, connect knowledge, track changes over time and improve future interactions.
+
+Build the memory foundation correctly before expanding OMA.

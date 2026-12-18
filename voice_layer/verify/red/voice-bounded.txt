@@ -1,0 +1,206 @@
+# made by 100x verify mutate
+# command: python3 -m pytest -q tests/test_failover.py -k setup_switches
+# defect: omarchy_voice/runtime.py:414 edit: Negate voice-bounded
+# exit: 1
+# digest: 695cbe55ed3ea755
+FAIL  voice-bounded. a planted defect made the check fail at omarchy_voice/runtime.py:414: edit: Negate voice-bounded (exit 1)
+    
+        @asynccontextmanager
+        async def client(api_key):
+            def connect(model, config):
+                assert 'diarization' not in config.input_audio_transcription.model_dump(exclude_none=True)
+                attempts.append(api_key)
+                raise failure if len(attempts) == 1 else APIError(429, 'backup rejected')
+            yield SimpleNamespace(live=SimpleNamespace(connect=connect))
+    
+        monkeypatch.setattr(runtime.genai, 'Client', lambda api_key, **kw: SimpleNamespace(aio=client(api_key)))
+        args = SimpleNamespace(voice='Aoede', on_state=lambda _: None)
+        with pytest.raises((APIError, ConnectionClosedError)):
+>           await asyncio.wait_for(runtime.active(args, Metrics(), *credentials()), 0.9)
+
+tests/test_failover.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/tasks.py:486: in wait_for
+    return await fut
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = namespace(voice='Aoede', on_state=<function test_setup_switches_without_backoff_then_stops.<locals>.<lambda> at 0x7fafef6609e0>)
+metrics = <omarchy_voice.metrics.Metrics object at 0x7fafef65c980>
+gemini_keys = ('primary', 'backup'), groq_keys = ('reason',), greet = True
+
+    async def active(args, metrics, gemini_keys, groq_keys, greet=True):
+        args.on_state('connecting')
+        core = None
+        retries = 0
+        memory = os.getenv('OMA_VOICE_MEMORY') == '1'
+        control = os.getenv('OMA_VOICE_CONTROL') == '1'
+        key_index = 0
+        async with httpx.AsyncClient(timeout=20, trust_env=False) as http, AsyncExitStack() as lifetime:
+            reason = Groq(http, groq_keys, metrics) if groq_keys else None
+            while True:
+                start = monotonic()
+                print('Connecting · mic off', flush=True)
+                handle = core.handle if core else None
+                connected = False
+                try:
+                    async with AsyncExitStack() as stack:
+                        async with asyncio.timeout(12):
+                            client = await stack.enter_async_context(genai.Client(
+>                               api_key=gemini_keys[key_index], http_options={'api_version': 'v1beta'}).aio)
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+E                               IndexError: tuple index out of range
+
+omarchy_voice/runtime.py:359: IndexError
+----------------------------- Captured stdout call -----------------------------
+Connecting · mic off
+Gemini credential or quota rejected · switching key, mic off.
+Connecting · mic off
+Gemini credential or quota rejected · switching key, mic off.
+Connecting · mic off
+________ test_setup_switches_without_backoff_then_stops[failure1-True] _________
+
+project = PosixPath('<tmp>/pytest-of-gopi/pytest-32/test_setup_switches_without_ba1/.env')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fafed8504d0>
+failure = ConnectionClosedError(Close(code=1008, reason='API key not valid.'), None)
+switches = True
+capsys = <_pytest.capture.CaptureFixture object at 0x7fafed93d810>
+
+    @pytest.mark.parametrize('failure, switches', [
+        (APIError(429, 'quota'), True),
+        (ConnectionClosedError(Close(1008, 'API key not valid.'), None), True),
+        (APIError(1008, 'Resource exhausted'), True),
+        (APIError(1007, 'diarization is not supported in BidiGenerateContent.'), False),
+        (ConnectionClosedError(Close(1008, 'policy violation'), None), False),
+    ])
+    async def test_setup_switches_without_backoff_then_stops(project, monkeypatch, failure, switches, capsys):
+        attempts = []
+    
+        @asynccontextmanager
+        async def client(api_key):
+            def connect(model, config):
+                assert 'diarization' not in config.input_audio_transcription.model_dump(exclude_none=True)
+                attempts.append(api_key)
+                raise failure if len(attempts) == 1 else APIError(429, 'backup rejected')
+            yield SimpleNamespace(live=SimpleNamespace(connect=connect))
+    
+        monkeypatch.setattr(runtime.genai, 'Client', lambda api_key, **kw: SimpleNamespace(aio=client(api_key)))
+        args = SimpleNamespace(voice='Aoede', on_state=lambda _: None)
+        with pytest.raises((APIError, ConnectionClosedError)):
+>           await asyncio.wait_for(runtime.active(args, Metrics(), *credentials()), 0.9)
+
+tests/test_failover.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/tasks.py:486: in wait_for
+    return await fut
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = namespace(voice='Aoede', on_state=<function test_setup_switches_without_backoff_then_stops.<locals>.<lambda> at 0x7fafed9d4d50>)
+metrics = <omarchy_voice.metrics.Metrics object at 0x7fafed93e0d0>
+gemini_keys = ('primary', 'backup'), groq_keys = ('reason',), greet = True
+
+    async def active(args, metrics, gemini_keys, groq_keys, greet=True):
+        args.on_state('connecting')
+        core = None
+        retries = 0
+        memory = os.getenv('OMA_VOICE_MEMORY') == '1'
+        control = os.getenv('OMA_VOICE_CONTROL') == '1'
+        key_index = 0
+        async with httpx.AsyncClient(timeout=20, trust_env=False) as http, AsyncExitStack() as lifetime:
+            reason = Groq(http, groq_keys, metrics) if groq_keys else None
+            while True:
+                start = monotonic()
+                print('Connecting · mic off', flush=True)
+                handle = core.handle if core else None
+                connected = False
+                try:
+                    async with AsyncExitStack() as stack:
+                        async with asyncio.timeout(12):
+                            client = await stack.enter_async_context(genai.Client(
+>                               api_key=gemini_keys[key_index], http_options={'api_version': 'v1beta'}).aio)
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+E                               IndexError: tuple index out of range
+
+omarchy_voice/runtime.py:359: IndexError
+----------------------------- Captured stdout call -----------------------------
+Connecting · mic off
+Gemini credential or quota rejected · switching key, mic off.
+Connecting · mic off
+Gemini credential or quota rejected · switching key, mic off.
+Connecting · mic off
+________ test_setup_switches_without_backoff_then_stops[failure2-True] _________
+
+project = PosixPath('<tmp>/pytest-of-gopi/pytest-32/test_setup_switches_without_ba2/.env')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fafed959ae0>
+failure = APIError('1008 None. Resource exhausted'), switches = True
+capsys = <_pytest.capture.CaptureFixture object at 0x7fafed93dd10>
+
+    @pytest.mark.parametrize('failure, switches', [
+        (APIError(429, 'quota'), True),
+        (ConnectionClosedError(Close(1008, 'API key not valid.'), None), True),
+        (APIError(1008, 'Resource exhausted'), True),
+        (APIError(1007, 'diarization is not supported in BidiGenerateContent.'), False),
+        (ConnectionClosedError(Close(1008, 'policy violation'), None), False),
+    ])
+    async def test_setup_switches_without_backoff_then_stops(project, monkeypatch, failure, switches, capsys):
+        attempts = []
+    
+        @asynccontextmanager
+        async def client(api_key):
+            def connect(model, config):
+                assert 'diarization' not in config.input_audio_transcription.model_dump(exclude_none=True)
+                attempts.append(api_key)
+                raise failure if len(attempts) == 1 else APIError(429, 'backup rejected')
+            yield SimpleNamespace(live=SimpleNamespace(connect=connect))
+    
+        monkeypatch.setattr(runtime.genai, 'Client', lambda api_key, **kw: SimpleNamespace(aio=client(api_key)))
+        args = SimpleNamespace(voice='Aoede', on_state=lambda _: None)
+        with pytest.raises((APIError, ConnectionClosedError)):
+>           await asyncio.wait_for(runtime.active(args, Metrics(), *credentials()), 0.9)
+
+tests/test_failover.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/tasks.py:486: in wait_for
+    return await fut
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = namespace(voice='Aoede', on_state=<function test_setup_switches_without_backoff_then_stops.<locals>.<lambda> at 0x7fafed9d5850>)
+metrics = <omarchy_voice.metrics.Metrics object at 0x7fafed93fd90>
+gemini_keys = ('primary', 'backup'), groq_keys = ('reason',), greet = True
+
+    async def active(args, metrics, gemini_keys, groq_keys, greet=True):
+        args.on_state('connecting')
+        core = None
+        retries = 0
+        memory = os.getenv('OMA_VOICE_MEMORY') == '1'
+        control = os.getenv('OMA_VOICE_CONTROL') == '1'
+        key_index = 0
+        async with httpx.AsyncClient(timeout=20, trust_env=False) as http, AsyncExitStack() as lifetime:
+            reason = Groq(http, groq_keys, metrics) if groq_keys else None
+            while True:
+                start = monotonic()
+                print('Connecting · mic off', flush=True)
+                handle = core.handle if core else None
+                connected = False
+                try:
+                    async with AsyncExitStack() as stack:
+                        async with asyncio.timeout(12):
+                            client = await stack.enter_async_context(genai.Client(
+>                               api_key=gemini_keys[key_index], http_options={'api_version': 'v1beta'}).aio)
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+E                               IndexError: tuple index out of range
+
+omarchy_voice/runtime.py:359: IndexError
+----------------------------- Captured stdout call -----------------------------
+Connecting · mic off
+Gemini credential or quota rejected · switching key, mic off.
+Connecting · mic off
+Gemini credential or quota rejected · switching key, mic off.
+Connecting · mic off
+=========================== short test summary info ============================
+FAILED tests/test_failover.py::test_setup_switches_without_backoff_then_stops[failure0-True] - IndexError: tuple index out of range
+FAILED tests/test_failover.py::test_setup_switches_without_backoff_then_stops[failure1-True] - IndexError: tuple index out of range
+FAILED tests/test_failover.py::test_setup_switches_without_backoff_then_stops[failure2-True] - IndexError: tuple index out of range
+3 failed, 2 passed, 3 deselected in 1.09s
