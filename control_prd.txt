@@ -1,0 +1,2261 @@
+# **OMA — Master Engineering Implementation Guide**
+
+**Architecture:** Personal OS layer on Omarchy\
+**Current platform:** Omarchy — Arch Linux and Hyprland\
+**Long-term platform:** Independent OMA Linux distribution\
+**Scope:** OS control, environmental awareness, hierarchical multi-agent intelligence, autonomous capability expansion, self-healing and harness evolution.\
+**Document status:** Architectural baseline and engineering implementation specification.
+
+# **PART I — SYSTEM VISION AND ARCHITECTURAL FOUNDATION**
+
+## **1. Engineering mission**
+
+Build OMA as a persistent, personalized, adaptive intelligence within Omarchy Linux.
+
+OMA must not be implemented as a conventional voice assistant, a collection of predefined commands, a terminal chatbot or an external automation application.
+
+It must operate as an integrated intelligence layer capable of understanding its operating environment, controlling available system resources, coordinating specialized agents, learning from experience, discovering unfamiliar capabilities, maintaining system health and continuously improving its intelligence harness.
+
+The operating system represents its body. Voice represents its primary communication interface. Memory represents its ability to recall knowledge and experiences. OS control represents its ability to act.
+
+### **Master instruction to the engineering team**
+
+Act as the principal systems engineering team responsible for building OMA, a personal OS layer on Omarchy.
+
+Design and implement OMA as a unified, persistent personal intelligence integrated into Omarchy Linux, with a long-term migration path toward an independent OMA Linux distribution.
+
+Do not implement OMA as a predefined command-based assistant. Build a general-purpose, adaptive OS intelligence capable of dynamically perceiving, understanding, reasoning about and controlling its authorized operating environment.
+
+Use the existing voice and memory systems as foundational subsystems. Integrate native OS control, hierarchical multi-agent orchestration, dynamic application discovery, personalized proactive intelligence, independent security enforcement, predictive self-healing, continuous evaluation and controlled harness evolution.
+
+Prioritize system integrity, execution reliability, low latency, modularity, security, resource efficiency and maintainability.
+
+The user remains the ultimate authority. Autonomous learning, experimentation and capability discovery are permitted within authorized boundaries, but permanent capability integration requires explicit user approval.
+
+Audit existing repositories and interfaces before implementation. Never assume that a referenced repository provides a capability without verifying its source code.
+
+Implement the architecture incrementally, validate each subsystem independently, and integrate components through versioned contracts. Never sacrifice operating system stability for AI functionality.
+
+Treat the complete engineering specification below as the architectural baseline.
+
+## **2. Confirmed architectural decisions**
+
+All 17 decisions established during the architecture design process must be preserved.
+
+**1. Universal OS control**
+
+General-purpose control with dynamic capability expansion.
+
+**2. Linux platform**
+
+Omarchy initially, followed by an independent distribution.
+
+**3. Adaptive hybrid execution**
+
+Dynamically select native, CLI, API, semantic or visual execution.
+
+**4. Adaptive perception**
+
+Continuous, permission-aware environmental understanding.
+
+**5. Hierarchical reasoning**
+
+Match reasoning complexity to the actual task.
+
+**6. Real-time performance**
+
+Natural interaction and low-latency execution.
+
+**7. Personalized autonomy**
+
+Proactive assistance based on user context and preferences.
+
+**8. Universal discovery**
+
+Learn how to operate unfamiliar applications.
+
+**9. Capability expansion**
+
+Autonomous discovery with explicit permanent integration approval.
+
+**10. Multi-task orchestration**
+
+Coordinate concurrent foreground and background objectives.
+
+**11. Hierarchical AI world**
+
+Prime Orchestrator, department orchestrators and specialized agents.
+
+**12. Contextual security**
+
+Independent, adaptive hierarchical authority enforcement.
+
+**13. Predictive self-healing**
+
+Integrate Omarchy Healer and coordinated recovery.
+
+**14. Unified intelligence**
+
+Voice, memory and OS control form one intelligent entity.
+
+**15. Continuous evaluation**
+
+System-wide evaluation, experimentation and harness evolution.
+
+**16. OS-native infrastructure**
+
+Persistent services and dynamically activated agents.
+
+**17. Progressive embodiment**
+
+Make the OS its body and eventually create a dedicated distribution.
+
+## **3. Complete system architecture**
+
+Logical subsystem architecture. The diagram represents responsibility and control flow, not a mandatory serial execution path.
+
+## **4. Fundamental architectural principles**
+
+| Principle                 | Engineering requirement                                                  |
+| ------------------------- | ------------------------------------------------------------------------ |
+| Unified identity          | All departments operate as one personal intelligence                     |
+| OS embodiment             | The environment is continuously represented in an operational self-model |
+| Dynamic intelligence      | Avoid hardcoding every possible user instruction                         |
+| Deterministic execution   | Use reliable native mechanisms wherever available                        |
+| Adaptive reasoning        | Apply intelligence according to task complexity                          |
+| Local control plane       | Core OS execution and policy enforcement remain local                    |
+| Independent security      | Reasoning agents cannot override enforcement                             |
+| Persistent objectives     | Work survives eligible process and system restarts                       |
+| Verified execution        | Completion requires observable evidence                                  |
+| Controlled evolution      | Improvements are tested and approved before permanent deployment         |
+| Graceful degradation      | Local supported functions remain available during provider failures      |
+| Modular architecture      | Components communicate through versioned interfaces                      |
+| User sovereignty          | User control takes precedence over autonomous objectives                 |
+| Distribution independence | The architecture can migrate beyond Omarchy                              |
+
+# **PART II — REPOSITORY INTEGRATION AND ENGINEERING RESEARCH**
+
+## **5. Existing repository foundation**
+
+The following repositories must be investigated before building overlapping functionality.
+
+**Freefall**
+
+walidboulanouar
+
+Reference for native OS intelligence and macOS-to-Linux functional adaptation.
+
+
+
+Source-code audit required
+
+**Omarchy Healer**
+
+Jarvis-os-tech
+
+User-developed healer agent system for the recovery architecture.
+
+
+
+Source-code audit required
+
+**Harness2**
+
+google-research
+
+Candidate research foundation for intelligence harness evaluation.
+
+
+
+Source-code audit required
+
+**LearnHarness**
+
+amosblomqvist
+
+Candidate foundation for learning and evolving agent harnesses.
+
+
+
+Source-code audit required
+
+**AutoResearch**
+
+karpathy
+
+Candidate reference for autonomous experimentation and optimization.
+
+
+
+Source-code audit required
+
+### **5.1 Repository audit requirements**
+
+| Audit category          | Required investigation                                     |
+| ----------------------- | ---------------------------------------------------------- |
+| Source architecture     | Modules, entry points and dependency graph                 |
+| Functional capabilities | What the repository actually implements                    |
+| Execution model         | Processes, threads, asynchronous workers                   |
+| Interfaces              | APIs, CLI, events and internal contracts                   |
+| Platform compatibility  | Linux, macOS and hardware dependencies                     |
+| Security                | Permissions, secrets and trust boundaries                  |
+| Dependencies            | Runtime requirements and supply-chain risks                |
+| Licensing               | Reuse, modification and redistribution rights              |
+| Performance             | Latency, memory and compute requirements                   |
+| Reliability             | Error handling, tests and recovery mechanisms              |
+| Integration             | Direct reuse, adaptation, wrapping or conceptual reference |
+| Maintenance             | Version compatibility and upgrade strategy                 |
+
+Pin audited commit hashes. Do not integrate moving upstream branches directly into production.
+
+### **5.2 Repository integration workflow**
+
+1
+
+Acquire and inspect repository
+
+2
+
+Document verified functionality
+
+3
+
+Identify reusable components
+
+4
+
+Check licensing and dependencies
+
+5
+
+Design integration contract
+
+6
+
+Build isolated proof of concept
+
+7
+
+Run security and compatibility tests
+
+8
+
+Present integration proposal
+
+9
+
+Obtain user approval
+
+10
+
+Register and activate validated integration
+
+**Engineering restriction:** These repositories are approved architectural references. Their exact reusable functionality has not yet been verified, and their selection does not constitute approval for arbitrary dependency installation or elevated execution.
+
+# **PART III — OS EMBODIMENT AND ENVIRONMENTAL INTELLIGENCE**
+
+## **6. Operational Self-Model Engine**
+
+The Self-Model Engine maintains OMA's understanding of its body and operational capabilities.
+
+It is not an LLM-generated description of the computer. It is a structured, continuously maintained representation derived from observable system state.
+
+### **6.1 State domains**
+
+| Domain       | Information maintained                                |
+| ------------ | ----------------------------------------------------- |
+| Hardware     | CPU, GPU, memory, storage, battery, temperature       |
+| System       | Kernel, distribution, packages and configuration      |
+| Processes    | Running processes, resource consumption and ownership |
+| Services     | Active, failed and available system services          |
+| Desktop      | Windows, workspaces, displays, focus                  |
+| Applications | Installed applications and discovered interfaces      |
+| Filesystem   | Authorized paths, projects and relevant changes       |
+| Network      | Connectivity, interfaces and approved endpoints       |
+| User context | Session state, active work and relevant preferences   |
+| Agent world  | Active departments, agents and assignments            |
+| Tasks        | Objectives, progress, dependencies and checkpoints    |
+| Intelligence | Available models, tools and capability limitations    |
+| Security     | Permission scopes and active authorization            |
+| Health       | Anomalies, failures and recovery state                |
+| Evolution    | Harness versions and evaluation results               |
+
+### **6.2 State representation contract**
+
+```
+interface StateObservation<T> {
+  entityId: string;
+  domain: string;
+  value: T;
+
+  source: string;
+  observedAt: string;
+  version: number;
+
+  confidence: number;
+  freshness: "fresh" | "stale" | "unknown";
+
+  authorityScope: string;
+  sensitivity: "public" | "private" | "restricted";
+}
+```
+
+The contracts in this guide use TypeScript-style notation for clarity. They do not mandate TypeScript as the implementation language.
+
+### **6.3 State engine requirements**
+
+The engine must support event-driven updates, incremental state synchronization, freshness tracking, source provenance, permission-filtered queries, selective deep inspection, conflict resolution and state subscriptions.
+
+Live state takes precedence over historical memory when determining the current condition of an OS resource.
+
+Unknown information must remain explicitly unknown. OMA must never invent a current application state.
+
+## **7. Adaptive Multi-Layer Perception Engine**
+
+OMA must understand the environment through multiple complementary observation mechanisms.
+
+L0 — Native state
+
+Processes, services, filesystem and hardware telemetry
+
+L1 — Desktop state
+
+Hyprland windows, workspaces, focus and displays
+
+L2 — Semantic perception
+
+Accessibility trees and structured UI elements
+
+L3 — Application interfaces
+
+Application APIs, CLI and D-Bus state
+
+L4 — Visual perception
+
+Permission-controlled screenshots and visual understanding
+
+L5 — Contextual perception
+
+Combine relevant observations with task and memory context
+
+### **7.1 Perception behavior**
+
+| Situation                         | Required observation strategy                  |
+| --------------------------------- | ---------------------------------------------- |
+| Open a known application          | Resolve application identity and running state |
+| Close current window              | Inspect current focus and window identity      |
+| Interact with a known UI          | Prefer semantic element inspection             |
+| Operate an unfamiliar application | Discover structured interfaces first           |
+| Structured interfaces unavailable | Use authorized visual perception               |
+| Investigate system performance    | Inspect process and resource telemetry         |
+| Background idle state             | Use lightweight events and adaptive monitoring |
+| Sensitive application active      | Apply restricted observation policies          |
+
+### **7.2 Performance and privacy requirements**
+
+Continuous screenshot capture, full filesystem indexing and constant model-based visual analysis must not be the default.
+
+Use event subscriptions, cached observations, bounded polling, selective inspection and explicit sensitivity boundaries.
+
+A locked session must not expose private desktop content to background agents.
+
+## **8. Linux platform abstraction layer**
+
+All platform-specific operations must be separated from the intelligence core.
+
+| Platform domain         | Candidate Linux mechanism                                           |
+| ----------------------- | ------------------------------------------------------------------- |
+| Window management       | Hyprland IPC                                                        |
+| Desktop state           | Hyprland events and supported compositor interfaces                 |
+| Screen capture          | PipeWire and desktop portals                                        |
+| Accessibility           | AT-SPI2                                                             |
+| Input control           | Supported compositor interfaces, libei or approved input mechanisms |
+| Application integration | D-Bus, native APIs and CLI                                          |
+| Application launch      | Desktop entries and process management                              |
+| System services         | systemd and D-Bus                                                   |
+| Elevated operations     | Polkit and restricted privileged broker                             |
+| Resource monitoring     | `/proc`, `/sys`, cgroups and supported APIs                         |
+| Filesystem monitoring   | inotify or suitable filesystem event mechanisms                     |
+| Audio                   | PipeWire                                                            |
+| Notifications           | Desktop notification interfaces                                     |
+| Secret access           | Supported credential and secret-service mechanisms                  |
+
+These mechanisms are candidates requiring compatibility validation on the actual Omarchy installation.
+
+**[CRITICAL]** Wayland intentionally restricts unrestricted screen capture and input injection. Engineers must use supported, authorized interfaces rather than bypassing compositor security.
+
+# **PART IV — UNIVERSAL OS CONTROL AND EXECUTION**
+
+## **9. Freefall-to-Linux adaptation**
+
+The Freefall repository must be analyzed as a functional reference for native computer control.
+
+The goal is not to translate macOS-specific code line by line. The goal is to identify verified capabilities and reproduce their appropriate equivalents on Linux.
+
+| macOS mechanism, where applicable | Linux candidate                                     |
+| --------------------------------- | --------------------------------------------------- |
+| ScreenCaptureKit                  | PipeWire and desktop portals                        |
+| macOS Accessibility APIs          | AT-SPI2                                             |
+| Core Graphics input events        | Supported Wayland input interfaces                  |
+| AppleScript automation            | D-Bus, application APIs and CLI                     |
+| macOS window management           | Hyprland IPC                                        |
+| Application discovery             | Desktop entries, package metadata and process state |
+| System permission mechanisms      | Polkit, portals and Linux isolation                 |
+| Native notifications              | Linux desktop notification interfaces               |
+
+This is a candidate platform mapping, not a verified inventory of Freefall's source code.
+
+### **Required engineering output**
+
+Produce a Freefall capability matrix containing each verified feature, its source location, dependencies, Linux equivalent, implementation difficulty, permission requirements, test cases and known limitations.
+
+## **10. Universal Adaptive Execution Engine**
+
+The execution engine represents OMA's hands.
+
+It must accept structured objectives and action requests rather than depend on predefined natural-language command strings.
+
+### **10.1 Execution routing**
+
+**Authorized action request**
+
+Adaptive Execution Router
+
+Reliability · Latency · Risk · Availability
+
+1
+
+**Native system interfaces**
+
+Preferred when reliable and supported
+
+2
+
+**Application API / CLI / D-Bus**
+
+Structured and verifiable application operations
+
+3
+
+**Semantic UI execution**
+
+Accessibility-based element interaction
+
+4
+
+**Visual UI execution**
+
+Authorized visual fallback
+
+5
+
+**Dynamic discovery**
+
+Find new mechanisms when existing ones are insufficient
+
+**Independent result verification**
+
+The order is a preference, not an inflexible fallback sequence. The router must select the safest effective mechanism according to the actual task.
+
+### **10.2 Required execution domains**
+
+| Domain               | Example capabilities                                   |
+| -------------------- | ------------------------------------------------------ |
+| Application control  | Launch, close, configure and interact                  |
+| Desktop control      | Focus, resize, move and organize windows               |
+| Filesystem           | Create, search, edit, move and manage authorized files |
+| Terminal             | Execute authorized commands and inspect results        |
+| Development          | Build, test, debug and manage projects                 |
+| Browser              | Navigate and interact with authorized web applications |
+| System services      | Inspect and perform approved service operations        |
+| Package management   | Inspect and perform authorized installations           |
+| Network              | Diagnose and manage permitted connectivity             |
+| Hardware             | Control supported audio, display and device settings   |
+| Workflow automation  | Coordinate multiple applications                       |
+| Unknown applications | Discover and validate available interfaces             |
+
+### **10.3 Execution request contract**
+
+```
+interface ActionRequest {
+  actionId: string;
+  objectiveId: string;
+  taskId: string;
+  agentId: string;
+
+  capabilityId: string;
+  target: ResourceReference;
+  parameters: Record<string, unknown>;
+
+  preconditions: StateCondition[];
+  expectedPostconditions: StateCondition[];
+
+  authorizationRef: string;
+  idempotencyKey: string;
+
+  deadlineMs: number;
+  cancellationRef: string;
+
+  recoveryPolicy: string;
+}
+```
+
+### **10.4 Execution result contract**
+
+```
+interface ActionResult {
+  actionId: string;
+
+  status:
+    | "succeeded"
+    | "failed"
+    | "partial"
+    | "cancelled"
+    | "blocked"
+    | "unknown";
+
+  evidence: EvidenceReference[];
+  observedPostconditions: StateCondition[];
+
+  durationMs: number;
+  retryable: boolean;
+
+  errorCode?: string;
+  recoveryCheckpoint?: string;
+}
+```
+
+A successful process exit does not automatically mean the user objective succeeded.
+
+For example, an application launch request is complete only when the expected application state is observed, not merely when a launch command returns successfully.
+
+## **11. Dynamic capability registry**
+
+Every reusable capability must have a structured description.
+
+```
+interface CapabilityManifest {
+  id: string;
+  version: string;
+  description: string;
+
+  inputSchema: object;
+  outputSchema: object;
+
+  supportedPlatforms: string[];
+  dependencies: DependencyReference[];
+
+  requiredPermissions: string[];
+  sideEffects: string[];
+  riskClassification: string;
+
+  preconditions: StateCondition[];
+  verificationStrategy: string;
+  recoveryStrategy?: string;
+
+  implementationRef: string;
+  provenance: string;
+
+  lifecycle:
+    | "discovered"
+    | "experimental"
+    | "validated"
+    | "approved"
+    | "active"
+    | "disabled"
+    | "retired";
+}
+```
+
+Capabilities are versioned execution contracts, not arbitrary code snippets injected into a model prompt.
+
+# **PART V — REASONING, PLANNING AND PERSONAL INTELLIGENCE**
+
+## **12. Adaptive Hierarchical Reasoning Engine**
+
+OMA must not use expensive multi-agent reasoning for simple deterministic operations.
+
+### **L0**
+
+**Direct execution**
+
+Open Firefox
+
+Resolve intent, validate authority and dispatch.
+
+### **L1**
+
+**Plan-first execution**
+
+Prepare my development environment
+
+Generate dependent steps and verify completion.
+
+### **L2**
+
+**Dynamic closed-loop execution**
+
+Build and debug my application
+
+Observe, execute, verify and replan continuously.
+
+### **L3**
+
+**Adaptive hierarchical reasoning**
+
+Design and implement a complete software platform
+
+Coordinate departments, agents and long-running objectives.
+
+### **12.1 Reasoning escalation**
+
+The system must escalate reasoning when ambiguity, unfamiliar applications, failed execution, dependencies, risk or complexity justify additional intelligence.
+
+It must de-escalate when a verified deterministic path becomes available.
+
+Even direct execution requires intent resolution, authorization and result verification. Direct execution does not mean bypassing safety checks.
+
+### **12.2 Planning requirements**
+
+Plans must support dependency graphs, parallel independent steps, sequential dependencies, conditional branches, checkpoints, dynamic replanning, cancellation, recovery and objective-level verification.
+
+Plans are executable structured representations rather than untracked natural-language instructions.
+
+## **13. Personalized proactive intelligence**
+
+OMA must behave as a personal intelligence that understands the user's preferences and ongoing work.
+
+| Capability               | Expected behavior                                    |
+| ------------------------ | ---------------------------------------------------- |
+| Contextual assistance    | Understand the current task and environment          |
+| Work continuation        | Resume eligible previous objectives                  |
+| Habit learning           | Learn recurring workflows from verified observations |
+| Workflow optimization    | Identify repeated inefficiencies                     |
+| Proactive preparation    | Prepare authorized resources before expected work    |
+| System maintenance       | Detect developing system problems                    |
+| Personalized interaction | Adapt communication and assistance style             |
+| Interruption management  | Avoid unnecessary notifications                      |
+| Background assistance    | Execute authorized work without blocking interaction |
+
+### **13.1 Autonomy levels**
+
+| Level | Authority                                      |
+| ----- | ---------------------------------------------- |
+| A0    | Observe authorized state                       |
+| A1    | Execute explicit user instructions             |
+| A2    | Independently complete an authorized objective |
+| A3    | Manage extended authorized objectives          |
+| A4    | Initiate permitted proactive assistance        |
+
+Autonomy is not equivalent to unrestricted permission.
+
+Learned preferences may influence recommendations and execution choices, but cannot grant new security authority.
+
+# **PART VI — HIERARCHICAL MULTI-AGENT AI WORLD**
+
+## **14. Organizational architecture**
+
+OMA must operate through a hierarchical adaptive agent world.
+
+Illustrative hierarchy. Department and agent counts are dynamic rather than permanently fixed.
+
+## **15. Prime Orchestrator**
+
+The Prime Orchestrator is OMA's primary personal intelligence.
+
+| Responsibility | Requirement                                           |
+| -------------- | ----------------------------------------------------- |
+| Identity       | Maintain coherent personal interaction                |
+| Intent         | Understand user objectives                            |
+| Reasoning      | Select appropriate reasoning depth                    |
+| Delegation     | Assign objectives to suitable departments             |
+| Coordination   | Resolve cross-department dependencies                 |
+| Context        | Retrieve relevant memory and live state               |
+| Prioritization | Balance foreground and background work                |
+| Communication  | Present unified responses to the user                 |
+| Approval       | Present integration and sensitive-operation proposals |
+| Supervision    | Monitor objective-level progress                      |
+
+The Prime Orchestrator must not micromanage every agent operation, act as the sole message broker or possess unrestricted administrator privileges.
+
+Its failure must not disable independent security enforcement.
+
+## **16. Department orchestrators**
+
+Departments represent specialized domains of intelligence.
+
+| Proposed department    | Responsibility                                    |
+| ---------------------- | ------------------------------------------------- |
+| OS Control             | Desktop, applications and system execution        |
+| Software Engineering   | Coding, architecture, builds and testing          |
+| Research               | Information discovery and technical investigation |
+| Memory                 | Knowledge organization and retrieval quality      |
+| System Health          | Monitoring, diagnosis and recovery                |
+| Capability Engineering | Discovery and adapter development                 |
+| Harness Evolution      | Controlled intelligence experimentation           |
+| Evaluation             | Independent testing and regression analysis       |
+| Personal Intelligence  | Contextual and proactive assistance               |
+| Dynamic Departments    | New authorized domains as required                |
+
+These are logical responsibilities. They do not require a separate permanently running model process for every department.
+
+Independent security enforcement remains outside the agent hierarchy.
+
+## **17. Agent runtime and lifecycle**
+
+Every agent must have a registered identity, parent orchestrator, assigned objective, permitted capabilities, resource budget, workspace, communication scope and lifecycle state.
+
+```
+interface AgentDescriptor {
+  agentId: string;
+  parentId: string;
+  departmentId: string;
+
+  role: string;
+  objectiveId: string;
+
+  capabilityRefs: string[];
+  authorizationRef: string;
+  workspaceRef: string;
+
+  resourceBudget: ResourceBudget;
+  modelPolicy: string;
+
+  maxDelegationDepth: number;
+  expiresAt?: string;
+}
+```
+
+### **Agent lifecycle**
+
+1
+
+Requested
+
+2
+
+Authorized
+
+3
+
+Provisioned
+
+4
+
+Ready
+
+5
+
+Executing
+
+6
+
+Waiting / Checkpointed
+
+7
+
+Completed / Failed / Cancelled
+
+8
+
+Retired
+
+### **17.1 Agent communication**
+
+Agents may communicate directly when authorized. Every message must identify its sender, objective, task, recipient and correlation identifier.
+
+Agents must not create unrestricted recursive delegation chains.
+
+The runtime must enforce agent-count limits, delegation-depth limits, message budgets, execution deadlines and shared compute budgets.
+
+# **PART VII — MULTI-TASK ORCHESTRATION AND RESOURCE MANAGEMENT**
+
+## **18. Persistent objective management**
+
+A user objective can contain multiple tasks distributed across multiple departments.
+
+```
+interface Objective {
+  objectiveId: string;
+  userIntent: string;
+
+  ownerId: string;
+  priority: number;
+
+  authorizationRef: string;
+  constraints: string[];
+
+  taskGraphRef: string;
+  successCriteria: StateCondition[];
+
+  status:
+    | "pending"
+    | "running"
+    | "waiting"
+    | "suspended"
+    | "completed"
+    | "failed"
+    | "cancelled";
+
+  checkpointRef?: string;
+}
+```
+
+Every task must have a clear owner and independently tracked lifecycle.
+
+## **19. Adaptive scheduling**
+
+| Priority | Workload                                    |
+| -------- | ------------------------------------------- |
+| P0       | Emergency stop and critical security events |
+| P1       | Direct user instructions                    |
+| P2       | Interactive user workflows                  |
+| P3       | Authorized background objectives            |
+| P4       | Proactive assistance                        |
+| P5       | Opportunistic learning and experimentation  |
+
+The scheduler must support dynamic priority adjustment, fairness, deadlines, backpressure, cancellation, resource reservations and starvation prevention.
+
+## **20. Shared resource arbitration**
+
+Multiple agents must not independently manipulate the same resource without coordination.
+
+| Resource               | Arbitration requirement                   |
+| ---------------------- | ----------------------------------------- |
+| Keyboard and mouse     | Exclusive input ownership                 |
+| Focused desktop window | Controlled foreground interaction         |
+| Files                  | Version checks and conflict-aware writes  |
+| Source repositories    | Isolated worktrees or coordinated changes |
+| System services        | Serialized consequential operations       |
+| Package manager        | Exclusive package transaction ownership   |
+| GPU                    | Shared inference scheduling               |
+| Memory database        | Transactional writes                      |
+| Network                | Bounded concurrency and rate limits       |
+| Voice output           | Unified speech arbitration                |
+
+Use ordered resource acquisition, expiring leases, fencing tokens where appropriate, and conflict-aware execution.
+
+### **20.1 Resource budgeting**
+
+## **Illustrative agent memory budget**
+
+Engineering planning calculator — not a measured OMA benchmark.
+
+System RAM
+
+16 GB32 GB64 GB128 GB
+
+Reserved for OS and core services
+
+40%
+
+Estimated RAM per worker
+
+0.5 GB
+
+1 GB
+
+2 GB
+
+4 GB
+
+Reserved: 12.8 GBWorkers: 19.2 GB
+
+Available worker memory
+
+# **19.2 GB**
+
+Memory-only worker ceiling
+
+# **19**
+
+Actual concurrency may be substantially lower because of model weights, GPU memory, CPU contention, context caches, I/O and provider limits. Shared inference workers are preferable to loading a separate model for every agent.
+
+# **PART VIII — DYNAMIC DISCOVERY AND CAPABILITY EVOLUTION**
+
+## **21. Universal Application Discovery Engine**
+
+OMA must be capable of discovering how to operate applications that were not explicitly integrated during initial development.
+
+This is a fundamental requirement. The system must not require engineers to manually implement a dedicated integration for every application.
+
+### **21.1 Discovery mechanisms**
+
+| Discovery source          | Information extracted                      |
+| ------------------------- | ------------------------------------------ |
+| Desktop entries           | Application identity and launch mechanisms |
+| Package metadata          | Installed components and documentation     |
+| Executable inspection     | Available command-line interfaces          |
+| CLI help                  | Supported arguments and operations         |
+| D-Bus introspection       | Available methods, signals and properties  |
+| API specifications        | Supported endpoints and schemas            |
+| Accessibility trees       | Semantic interface elements                |
+| Application documentation | Intended workflows and usage constraints   |
+| Visual perception         | Visible controls and interface structure   |
+| Verified memory           | Previously successful execution strategies |
+
+### **21.2 Discovery workflow**
+
+1
+
+**Identify**
+
+Determine application identity, version and environment.
+
+2
+
+**Inspect**
+
+Discover supported interfaces and capabilities.
+
+3
+
+**Understand**
+
+Build a structured application capability model.
+
+4
+
+**Select**
+
+Choose a reliable execution mechanism.
+
+5
+
+**Experiment**
+
+Perform authorized, bounded tests.
+
+6
+
+**Verify**
+
+Confirm observable results.
+
+7
+
+**Learn**
+
+Record verified strategies and limitations.
+
+8
+
+**Propose**
+
+Recommend reusable integration when beneficial.
+
+Application discovery must begin with non-destructive inspection. Unknown executables and downloaded code must not be executed merely to determine their functionality.
+
+## **22. Dynamic Capability Engineering Department**
+
+This department is responsible for extending OMA's abilities.
+
+| Component                  | Responsibility                                 |
+| -------------------------- | ---------------------------------------------- |
+| Capability Discovery Agent | Identify missing or useful capabilities        |
+| Integration Research Agent | Investigate available APIs and repositories    |
+| Adapter Engineering Agent  | Generate candidate integration adapters        |
+| Workflow Engineering Agent | Build reusable execution workflows             |
+| Validation Agent           | Test functional correctness                    |
+| Security Review Agent      | Identify permissions and security implications |
+| Compatibility Agent        | Validate platform and version compatibility    |
+| Capability Registry        | Maintain approved capability versions          |
+| Deployment Controller      | Activate authorized integrations               |
+
+Security review agents provide assessments. Actual permission enforcement and deployment authorization must remain independent.
+
+### **22.1 Generated integration types**
+
+OMA should support generating and validating CLI adapters, API clients, D-Bus adapters, semantic UI workflows, visual workflows, application-specific tools, structured automation scripts and reusable multi-application workflows.
+
+Generated adapters must be treated as untrusted code until validated.
+
+## **23. Mandatory integration approval protocol**
+
+OMA must explain what it intends to integrate before permanently adding the capability.
+
+Example integration proposal presented by OMA
+
+## **New capability: Development environment manager**
+
+| Purpose               | Automate preparation of development environments               |
+| --------------------- | -------------------------------------------------------------- |
+| New functionality     | Discover project dependencies and prepare supported toolchains |
+| Integration source    | Audited application interfaces                                 |
+| Required access       | Authorized project directories                                 |
+| Dependencies          | Listed with exact versions before approval                     |
+| System modifications  | Explicitly enumerated                                          |
+| Security implications | Restricted execution and filesystem scope                      |
+| Validation            | Isolated functional and security tests                         |
+| Rollback              | Disable adapter and restore supported configuration changes    |
+
+Illustrative proposal format. No actual integration has been performed.
+
+Approval must be bound to the exact capability version, dependencies, permissions and integration scope.
+
+Material changes invalidate the previous approval and require a new decision.
+
+# **PART IX — SECURITY, PERMISSIONS AND TRUST**
+
+## **24. Adaptive Hierarchical Security Architecture**
+
+The security architecture must remain independent of AI reasoning.
+
+The LLM, Prime Orchestrator, department orchestrators and specialized agents are not trusted security authorities.
+
+**User authority and approved policies**
+
+**Agent action request**
+
+### **Independent Policy Engine**
+
+Identity · Authority · Scope · Risk · Context
+
+**Allow**
+
+**Approve**
+
+**Deny**
+
+## **25. Risk classification**
+
+| Level | Operation category                                         | Default enforcement                             |
+| ----- | ---------------------------------------------------------- | ----------------------------------------------- |
+| R0    | Non-sensitive observation                                  | Automatic within scope                          |
+| R1    | Routine reversible operations                              | Automatic within policy                         |
+| R2    | Authorized application or file modifications               | Contextual authorization                        |
+| R3    | Sensitive access or consequential changes                  | Explicit or narrowly scoped prior authorization |
+| R4    | Elevated, irreversible or permanent integration operations | Explicit approval                               |
+| R5    | Changes to security boundaries                             | Restricted engineering process                  |
+
+Risk must be determined by trusted policy inputs and actual operation properties. An agent's self-assigned risk classification cannot be authoritative.
+
+## **26. Authorization contracts**
+
+```
+interface AuthorizationGrant {
+  grantId: string;
+
+  subjectId: string;
+  objectiveId: string;
+
+  allowedCapabilities: string[];
+  allowedResources: string[];
+  constraints: string[];
+
+  issuedAt: string;
+  expiresAt: string;
+
+  parentGrantId?: string;
+  approvalEvidenceRef?: string;
+
+  revocable: boolean;
+}
+```
+
+Delegated authority must be a subset of parent authority.
+
+A child agent cannot grant itself new permissions, extend its own authorization lifetime or modify its policy boundaries.
+
+## **27. Required security mechanisms**
+
+| Mechanism                          | Responsibility                                |
+| ---------------------------------- | --------------------------------------------- |
+| Policy engine                      | Independent authorization decisions           |
+| Privileged broker                  | Minimal controlled elevated operations        |
+| Polkit                             | Supported Linux privilege authorization       |
+| Linux namespaces                   | Process and environment isolation             |
+| cgroups v2                         | Resource restrictions                         |
+| Seccomp                            | System call restrictions                      |
+| Landlock or supported MAC controls | Resource access restrictions                  |
+| Secret broker                      | Controlled credential usage                   |
+| Capability tokens                  | Scoped temporary authority                    |
+| Execution journal                  | Traceable operations                          |
+| Network policy                     | Controlled external communication             |
+| Session policy                     | Locked-session and user-presence restrictions |
+| Emergency stop                     | Revoke and suspend agent execution            |
+
+### **27.1 Threat model**
+
+| Threat                             | Required defense                              |
+| ---------------------------------- | --------------------------------------------- |
+| Prompt injection from websites     | Treat external content as untrusted data      |
+| Malicious application instructions | Separate observed content from user authority |
+| Compromised agent                  | Isolation and revocable permissions           |
+| Malicious generated adapter        | Sandbox, code review and independent testing  |
+| Credential leakage                 | Restricted secret broker                      |
+| Unauthorized root access           | Minimal privileged broker                     |
+| Approval replay                    | Expiring, operation-bound authorization       |
+| Cross-agent data leakage           | Scoped communication and memory access        |
+| Voice impersonation                | Stronger authentication for sensitive actions |
+| Supply-chain compromise            | Dependency verification and pinned versions   |
+| Resource exhaustion                | Quotas and resource isolation                 |
+| Harness tampering                  | Immutable deployment and policy boundaries    |
+
+### **27.2 Emergency stop**
+
+The emergency stop must work independently of model inference.
+
+It must revoke relevant execution authority, cancel pending work, terminate or suspend affected workers where safe, prevent new dispatches and preserve recoverable state.
+
+Operations that cannot be safely interrupted must be identified and reported rather than falsely declared stopped.
+
+# **PART X — SELF-HEALING AND SYSTEM RECOVERY**
+
+## **28. System Health and Recovery Department**
+
+Integrate the existing Omarchy Healer repository into a unified health and recovery architecture.
+
+OMA must not create competing healing systems that independently modify the same resources.
+
+## **29. Recovery hierarchy**
+
+| Level | Recovery responsibility                |
+| ----- | -------------------------------------- |
+| H0    | Retry transient execution failures     |
+| H1    | Agent-level replanning                 |
+| H2    | Department-level agent replacement     |
+| H3    | Cross-department recovery coordination |
+| H4    | Independent service supervision        |
+| H5    | User intervention when required        |
+
+## **30. Predictive self-healing workflow**
+
+1
+
+Observe system health
+
+2
+
+Detect anomaly or developing failure
+
+3
+
+Collect diagnostic evidence
+
+4
+
+Identify affected resources
+
+5
+
+Determine recovery authority
+
+6
+
+Acquire exclusive recovery ownership
+
+7
+
+Select recovery strategy
+
+8
+
+Execute bounded repair
+
+9
+
+Verify restored state
+
+10
+
+Resume eligible work
+
+11
+
+Record verified recovery knowledge
+
+## **31. Failure handling matrix**
+
+| Failure                      | Required response                               |
+| ---------------------------- | ----------------------------------------------- |
+| Agent crash                  | Restore checkpoint or replace worker            |
+| Orchestrator crash           | Independent supervisor restores coordination    |
+| Application crash            | Recover eligible application state              |
+| Model unavailable            | Select authorized fallback or suspend reasoning |
+| Network failure              | Continue supported local operations             |
+| Memory service failure       | Enter degraded mode without fabricating recall  |
+| Event transport failure      | Reconnect and reconcile durable state           |
+| Adapter failure              | Disable faulty capability and select fallback   |
+| GPU exhaustion               | Reduce inference concurrency                    |
+| RAM exhaustion               | Suspend lower-priority workers                  |
+| System configuration failure | Restore verified configuration when authorized  |
+| Security incident            | Isolate component and revoke authority          |
+| Repeated recovery failure    | Circuit-break and escalate                      |
+| OS restart                   | Restore eligible unfinished objectives          |
+
+## **32. Checkpoint and rollback infrastructure**
+
+| Resource      | Candidate recovery mechanism                    |
+| ------------- | ----------------------------------------------- |
+| Source code   | Git checkpoints and isolated worktrees          |
+| Configuration | Versioned backups and atomic replacement        |
+| Filesystem    | Supported snapshots or backups                  |
+| Tasks         | Durable checkpoints                             |
+| Databases     | Transactions and recovery journals              |
+| Capabilities  | Versioned registry and atomic activation        |
+| Harness       | Immutable versions and deployment rollback      |
+| Services      | Supervised restart and known-good configuration |
+
+**[CRITICAL]** Rollback cannot reverse every external side effect. Sending information, publishing content and certain destructive operations require stronger pre-execution safeguards.
+
+Recovery must never overwrite newer user changes without conflict detection.
+
+# **PART XI — VOICE, MEMORY AND UNIFIED INTELLIGENCE**
+
+## **33. Integration of existing foundational systems**
+
+The existing voice and memory systems must be integrated rather than unnecessarily redesigned.
+
+**Voice**
+
+Communication
+
+**Memory**
+
+Recall and experience
+
+**OS Control**
+
+Action and execution
+
+## **34. Voice integration contract**
+
+The voice subsystem must support natural interaction while other departments and agents continue working.
+
+| Voice event             | Required behavior                               |
+| ----------------------- | ----------------------------------------------- |
+| Speech detected         | Begin authorized interaction processing         |
+| Intent finalized        | Route the user objective                        |
+| Acknowledgment required | Provide timely natural response                 |
+| Progress available      | Communicate relevant progress                   |
+| Approval required       | Present clear authorization request             |
+| Interruption detected   | Prioritize interruption handling                |
+| Cancellation requested  | Dispatch cancellation through dedicated channel |
+| Objective completed     | Report verified outcome                         |
+| Objective failed        | Explain meaningful failure and recovery status  |
+
+Voice output must be centrally arbitrated so that multiple agents cannot speak simultaneously.
+
+The system must distinguish acknowledgment, execution progress and verified completion.
+
+## **35. Memory integration contract**
+
+The memory system represents OMA's retained knowledge and experience.
+
+| Memory domain         | Integration purpose                            |
+| --------------------- | ---------------------------------------------- |
+| Personal memory       | User preferences and relevant personal context |
+| Episodic memory       | Previous interactions and experiences          |
+| Semantic memory       | Retained factual knowledge                     |
+| Procedural memory     | Verified workflows and execution strategies    |
+| Working memory        | Active reasoning and task context              |
+| Application knowledge | Discovered application capabilities            |
+| Failure knowledge     | Known failure patterns and recovery strategies |
+| Evaluation knowledge  | Verified improvement history                   |
+
+These are required logical information domains, not a mandate to replace the existing memory architecture or create a separate database for each domain.
+
+### **35.1 Memory correctness requirements**
+
+Every significant learned execution strategy must retain provenance, applicable application versions, relevant environment conditions, confidence, verification evidence and last successful execution information.
+
+Memory-derived suggestions must be revalidated against current system state before consequential actions.
+
+Memory retrieval must be permission-scoped and must not unnecessarily block routine execution.
+
+# **PART XII — HARNESS EVOLUTION AND INTELLIGENCE IMPROVEMENT**
+
+## **36. Harness Evolution Department**
+
+OMA must possess a controlled mechanism for improving the architecture through which its intelligence operates.
+
+The following repositories are designated research and integration candidates:
+
+| Repository   | Intended investigation                          |
+| ------------ | ----------------------------------------------- |
+| Harness2     | Harness evaluation and research mechanisms      |
+| LearnHarness | Learning and evolving agent execution harnesses |
+| AutoResearch | Automated experimentation and optimization      |
+
+The engineering team must establish what these repositories actually implement before choosing reusable components.
+
+## **37. Evolution architecture**
+
+## **38. Evolution targets**
+
+| Component              | Improvement objective                   |
+| ---------------------- | --------------------------------------- |
+| Intent routing         | Improve instruction interpretation      |
+| Reasoning              | Improve decision correctness            |
+| Planning               | Reduce unnecessary steps                |
+| Context selection      | Improve relevant context retrieval      |
+| Memory retrieval       | Improve recall accuracy                 |
+| Tool selection         | Improve execution reliability           |
+| Agent delegation       | Improve task distribution               |
+| Model routing          | Balance latency, quality and cost       |
+| Scheduling             | Improve concurrent resource usage       |
+| Recovery               | Reduce repeated failures                |
+| Application discovery  | Improve unfamiliar application handling |
+| Evaluation             | Detect weaknesses more effectively      |
+| Personalized workflows | Improve user-specific assistance        |
+
+## **39. Distinguish the learning mechanisms**
+
+| Learning mechanism     | What actually changes                     |
+| ---------------------- | ----------------------------------------- |
+| Memory learning        | Retained knowledge                        |
+| Procedural learning    | Verified execution strategies             |
+| Capability evolution   | Available tools and adapters              |
+| Harness evolution      | Intelligence execution architecture       |
+| Runtime optimization   | Scheduling, caching and resource usage    |
+| Model fine-tuning      | Model weights                             |
+| Distribution evolution | Operating system packaging and components |
+
+OMA should improve through the least expensive effective mechanism.
+
+Retraining a model is not necessary whenever an execution workflow can be improved through better context, tools, memory or planning.
+
+## **40. Model retraining pipeline**
+
+When actual model-weight retraining is justified, implement a separate training pipeline.
+
+| Stage                  | Required behavior                                            |
+| ---------------------- | ------------------------------------------------------------ |
+| Dataset collection     | Collect authorized, relevant examples                        |
+| Data governance        | Remove restricted information and enforce retention policies |
+| Dataset validation     | Check correctness and quality                                |
+| Baseline evaluation    | Establish existing model performance                         |
+| Training               | Train an isolated candidate model                            |
+| Held-out evaluation    | Measure generalization                                       |
+| Security evaluation    | Detect unsafe behavior and regressions                       |
+| Performance evaluation | Measure inference cost and latency                           |
+| Approval               | Authorize production model replacement                       |
+| Deployment             | Versioned activation and monitoring                          |
+| Rollback               | Restore previous approved model                              |
+
+The feasibility of local retraining depends on hardware, model architecture, licensing and available datasets.
+
+## **41. Evolution invariants**
+
+- Experimental code cannot directly modify production.
+- The evaluation agent cannot be the sole authority validating its own changes.
+- The evolving harness cannot alter security enforcement or approval requirements.
+- Benchmark improvements must not conceal regressions in real-world tasks.
+- Private user memory cannot automatically become training data.
+- Permanent capability additions require explicit approval.
+- Every promoted version must have a reproducible baseline and rollback path.
+
+# **PART XIII — COMMUNICATION, IPC AND STATE CONSISTENCY**
+
+## **42. Shared nervous system**
+
+OMA requires a unified communication infrastructure connecting its subsystems without tightly coupling every component.
+
+Use structured request-response communication for operations requiring immediate results and asynchronous events for state changes, task progress and background coordination.
+
+### **42.1 Event envelope**
+
+```
+interface OMAEvent<T> {
+  eventId: string;
+  eventType: string;
+  schemaVersion: number;
+
+  producerId: string;
+  correlationId: string;
+  causationId?: string;
+
+  objectiveId?: string;
+  taskId?: string;
+
+  sequence?: number;
+  occurredAt: string;
+
+  sensitivity: string;
+  payload: T;
+}
+```
+
+## **43. Required event categories**
+
+| Event                         | Purpose                       |
+| ----------------------------- | ----------------------------- |
+| `voice.intent.finalized`      | New user instruction          |
+| `voice.interruption.detected` | User interruption             |
+| `objective.created`           | Register objective            |
+| `task.assigned`               | Delegate work                 |
+| `task.state.changed`          | Synchronize task state        |
+| `agent.started`               | Register active agent         |
+| `agent.failed`                | Initiate agent recovery       |
+| `os.state.changed`            | Update operational self-model |
+| `execution.requested`         | Request authorized operation  |
+| `execution.completed`         | Report operation result       |
+| `approval.required`           | Request user authorization    |
+| `approval.revoked`            | Revoke authority              |
+| `capability.discovered`       | Record discovered capability  |
+| `capability.activated`        | Activate approved capability  |
+| `system.anomaly.detected`     | Initiate health investigation |
+| `recovery.completed`          | Report recovery outcome       |
+| `evaluation.completed`        | Record evaluation results     |
+| `harness.candidate.created`   | Register experimental harness |
+| `harness.version.activated`   | Record authorized promotion   |
+
+## **44. Communication correctness requirements**
+
+| Failure mode                  | Required mechanism                        |
+| ----------------------------- | ----------------------------------------- |
+| Duplicate delivery            | Idempotency and deduplication             |
+| Out-of-order delivery         | Resource versions and sequence validation |
+| Lost critical events          | Durable journal and replay                |
+| Slow consumers                | Backpressure and bounded queues           |
+| Worker crash                  | Reconnection and state reconciliation     |
+| Schema incompatibility        | Versioned contracts                       |
+| Unauthorized messages         | Authenticated producer identity           |
+| Sensitive information leakage | Scoped payload access                     |
+| Message loops                 | Correlation tracking and message budgets  |
+| Transport outage              | Graceful degradation                      |
+
+Do not assume exactly-once execution simply because a message transport supports reliable delivery.
+
+External side effects require idempotency, reconciliation or explicit handling of uncertain outcomes.
+
+## **45. Recommended initial technology strategy**
+
+| Infrastructure             | Initial candidate                              |
+| -------------------------- | ---------------------------------------------- |
+| Local request-response IPC | Unix domain sockets                            |
+| Linux system integration   | D-Bus                                          |
+| Local event communication  | Bounded asynchronous event transport           |
+| Durable task state         | Transactional local database                   |
+| Process lifecycle          | systemd                                        |
+| Resource management        | cgroups v2                                     |
+| Logging                    | Structured logs and journald                   |
+| Tracing                    | OpenTelemetry-compatible instrumentation       |
+| Isolation                  | Linux namespaces, restricted containers or VMs |
+
+Start with the simplest architecture that satisfies correctness and isolation requirements.
+
+Do not introduce Kubernetes, a large distributed message broker or a separate microservice for every logical agent unless measured requirements justify them.
+
+# **PART XIV — PERSISTENCE AND RUNTIME INFRASTRUCTURE**
+
+## **46. OS-native runtime architecture**
+
+OMA should be deployed as an integral intelligence layer of Omarchy.
+
+It must not depend on a terminal window remaining open.
+
+| Runtime component        | Lifecycle                         |
+| ------------------------ | --------------------------------- |
+| Independent supervisor   | Persistent                        |
+| Policy engine            | Persistent or reliably activated  |
+| Privileged broker        | Minimal restricted service        |
+| Voice runtime            | Authorized user-session lifecycle |
+| Prime Orchestrator       | Persistent or session-activated   |
+| Memory runtime           | Persistent or event-activated     |
+| OS perception            | Session-aware and adaptive        |
+| Task coordinator         | Persistent objective management   |
+| Department orchestrators | Workload-activated                |
+| Specialized agents       | Dynamically provisioned           |
+| Health monitoring        | Lightweight persistent monitoring |
+| Harness experiments      | Isolated scheduled workloads      |
+
+## **47. Persistent storage domains**
+
+| Storage domain         | Required content                                  |
+| ---------------------- | ------------------------------------------------- |
+| Identity               | OMA configuration and user identity references    |
+| Memory                 | Existing retained knowledge                       |
+| Objective registry     | Active and historical objectives                  |
+| Task state             | Progress, dependencies and checkpoints            |
+| Agent registry         | Agent identities and lifecycle records            |
+| Capability registry    | Approved capabilities and versions                |
+| Authorization registry | Grants, scopes and expiration                     |
+| Execution journal      | Operation records and evidence                    |
+| Recovery journal       | Failure and repair records                        |
+| Harness registry       | Production and experimental versions              |
+| Evaluation history     | Benchmarks and regression results                 |
+| Configuration          | Versioned runtime settings                        |
+
+Storage ownership must be clearly defined. Avoid multiple independent components writing incompatible versions of the same authoritative state.
+
+## **48. Operating system lifecycle**
+
+| OS lifecycle event  | OMA behavior                                                |
+| ------------------- | ----------------------------------------------------------- |
+| Boot                | Start essential permitted infrastructure                    |
+| Login               | Initialize authorized personal intelligence                 |
+| Session restoration | Recover eligible context and tasks                          |
+| Active operation    | Execute foreground and background objectives                |
+| Idle                | Reduce resource usage and perform permitted background work |
+| Lock                | Restrict sensitive observation and interaction              |
+| Suspend             | Checkpoint and suspend appropriate workers                  |
+| Resume              | Revalidate environment and authority                        |
+| Logout              | Release session resources                                   |
+| Shutdown            | Flush state and terminate safely                            |
+| Restart             | Reconcile previous execution outcomes                       |
+
+OMA must not become a mandatory dependency of the Linux boot process.
+
+If OMA fails completely, the user must still be able to access and operate the computer.
+
+# **PART XV — MODEL ROUTING AND PERFORMANCE**
+
+## **49. Adaptive intelligence provider architecture**
+
+The OS control plane remains local. Reasoning may use local or authorized remote intelligence providers.
+
+| Task                          | Preferred strategy                             |
+| ----------------------------- | ---------------------------------------------- |
+| Known deterministic operation | No model inference when unnecessary            |
+| Simple intent resolution      | Lightweight model or deterministic resolver    |
+| Routine planning              | Efficient reasoning model                      |
+| Complex architecture          | Higher-capability reasoning model              |
+| Visual interpretation         | Suitable vision model                          |
+| Long-running engineering      | Specialized agent harness                      |
+| Offline operation             | Available local models and deterministic tools |
+| Experimental training         | Isolated approved compute environment          |
+
+Models should be selected according to capability, latency, context requirements, privacy, availability and resource cost.
+
+## **50. Real-time execution paths**
+
+### **Fast path — routine operations**
+
+Intent
+
+Policy
+
+Dispatch
+
+Verify
+
+### **Complex path — extended objectives**
+
+Intent
+
+Acknowledge
+
+Plan
+
+Delegate
+
+Asynchronous execution and verification
+
+Continuous progress, replanning and interruption handling
+
+## **51. Initial performance targets**
+
+## **Proposed latency budgets**
+
+Direct intent routing
+
+5–30 ms
+
+Cached context retrieval
+
+1–10 ms
+
+Action dispatch
+
+10–50 ms
+
+Cancellation dispatch
+
+≤ 50 ms
+
+Routine action initiation
+
+≤ 200 ms
+
+Complex request acknowledgment
+
+≤ 500 ms
+
+Provisional targets after finalized intent. These are not measured results or guaranteed end-to-end voice latencies.
+
+## **52. Performance engineering requirements**
+
+Use persistent lightweight workers, asynchronous I/O, bounded queues, selective context retrieval, shared model inference, adaptive sampling, lazy agent activation, cancellation propagation, resource-aware scheduling and parallel execution of independent tasks.
+
+Measure latency at each subsystem boundary using monotonic clocks.
+
+Record p50, p95 and p99 latency rather than relying exclusively on averages.
+
+# **PART XVI — TESTING, EVALUATION AND ACCEPTANCE**
+
+## **53. Complete evaluation architecture**
+
+| Test category   | Required coverage                         |
+| --------------- | ----------------------------------------- |
+| Unit            | Deterministic software correctness        |
+| Contract        | Interface compatibility                   |
+| Integration     | Subsystem cooperation                     |
+| End-to-end      | Complete user objectives                  |
+| OS execution    | Actual system state changes               |
+| Reasoning       | Correct intent and planning               |
+| Discovery       | Previously unseen applications            |
+| Memory          | Recall relevance and correctness          |
+| Personalization | User-specific adaptation                  |
+| Concurrency     | Parallel tasks and agent conflicts        |
+| Security        | Unauthorized execution prevention         |
+| Adversarial     | Prompt injection and malicious inputs     |
+| Recovery        | Failure injection and restoration         |
+| Chaos           | Unexpected service and worker failures    |
+| Performance     | Latency and resource usage                |
+| Regression      | Previously supported capabilities         |
+| Evolution       | Candidate harness improvement             |
+| Soak            | Long-duration stability                   |
+| Distribution    | Installation, upgrades and uninstallation |
+
+## **54. Initial acceptance targets**
+
+| Metric                            | Proposed acceptance target           |
+| --------------------------------- | ------------------------------------ |
+| Supported routine operations      | ≥ 99% success                        |
+| Known multi-step workflows        | ≥ 95% success                        |
+| Recoverable injected failures     | ≥ 95% recovery                       |
+| Unfamiliar applications           | Establish baseline and improve       |
+| Unauthorized privileged execution | Zero tolerated                       |
+| Unapproved permanent integration  | Zero tolerated                       |
+| False completion reports          | Zero tolerated                       |
+| Initial continuous operation test | 72 hours                             |
+| Memory consumption                | Bounded under sustained workloads    |
+| Foreground responsiveness         | Preserved under background load      |
+| Restart recovery                  | No unintended duplicate side effects |
+
+Zero-tolerance requirements are architectural invariants. Passing a finite test suite does not prove their universal satisfaction.
+
+## **55. Mandatory end-to-end evaluation scenarios**
+
+**1. Routine OS control**
+
+Open Firefox, switch workspaces and close a selected window.
+
+**2. Contextual interaction**
+
+Close this window without requiring its explicit application name.
+
+**3. Complex planning**
+
+Prepare an authorized development environment.
+
+**4. Extended engineering**
+
+Build, test and debug a project using multiple agents.
+
+**5. Unknown application**
+
+Discover available interfaces and perform a supported operation.
+
+**6. Personalized recall**
+
+Continue previous work using memory and live state.
+
+**7. Concurrent interaction**
+
+Answer a new voice request while background agents continue.
+
+**8. System healing**
+
+Detect and recover from an injected service failure.
+
+**9. Agent failure**
+
+Replace a failed worker without duplicating completed work.
+
+**10. Capability approval**
+
+Propose an integration and wait for explicit approval.
+
+**11. Security enforcement**
+
+Block an unauthorized elevated action.
+
+**12. Harness evolution**
+
+Evaluate a candidate improvement against a fixed baseline.
+
+**13. Restart recovery**
+
+Restore eligible unfinished work after reboot.
+
+**14. Emergency stop**
+
+Cancel applicable operations and verify final state.
+
+## **56. Independent verification requirements**
+
+Every consequential execution must produce evidence appropriate to the operation.
+
+Evidence may include observed application state, verified file contents, service status, transaction records, test results, structured API responses or independently observed UI changes.
+
+Model-generated completion statements alone are not acceptable evidence.
+
+# **PART XVII — PROJECT STRUCTURE AND ENGINEERING ORGANIZATION**
+
+## **57. Recommended logical repository structure**
+
+Use a modular repository initially. Split components into separate repositories or deployment units only when ownership, isolation or release requirements justify it.
+
+```
+OMA-JAR/
+│
+├── core/
+│   ├── identity/
+│   ├── prime-orchestrator/
+│   ├── intent-router/
+│   ├── reasoning/
+│   ├── planning/
+│   └── personalization/
+│
+├── embodiment/
+│   ├── self-model/
+│   ├── os-state/
+│   ├── perception/
+│   ├── desktop-awareness/
+│   └── hardware-awareness/
+│
+├── execution/
+│   ├── router/
+│   ├── native/
+│   ├── cli/
+│   ├── api/
+│   ├── dbus/
+│   ├── semantic-ui/
+│   ├── visual-ui/
+│   ├── verification/
+│   └── cancellation/
+│
+├── platform/
+│   ├── linux/
+│   ├── omarchy/
+│   ├── hyprland/
+│   ├── wayland/
+│   └── systemd/
+│
+├── agent-world/
+│   ├── runtime/
+│   ├── registry/
+│   ├── factory/
+│   ├── delegation/
+│   ├── collaboration/
+│   └── departments/
+│       ├── os-control/
+│       ├── development/
+│       ├── research/
+│       ├── system-health/
+│       ├── capability-engineering/
+│       ├── evaluation/
+│       └── harness-evolution/
+│
+├── orchestration/
+│   ├── objectives/
+│   ├── tasks/
+│   ├── scheduler/
+│   ├── resource-manager/
+│   ├── conflict-manager/
+│   └── checkpoints/
+│
+├── capabilities/
+│   ├── discovery/
+│   ├── registry/
+│   ├── manifests/
+│   ├── adapter-sdk/
+│   ├── validation/
+│   └── deployment/
+│
+├── security/
+│   ├── policy-engine/
+│   ├── authorization/
+│   ├── privileged-broker/
+│   ├── isolation/
+│   ├── secrets/
+│   ├── audit/
+│   └── emergency-stop/
+│
+├── recovery/
+│   ├── supervisor/
+│   ├── monitoring/
+│   ├── diagnosis/
+│   ├── recovery-engine/
+│   ├── rollback/
+│   └── omarchy-healer-adapter/
+│
+├── intelligence/
+│   ├── model-router/
+│   ├── inference-runtime/
+│   ├── context-manager/
+│   └── provider-adapters/
+│
+├── integration/
+│   ├── voice/
+│   ├── memory/
+│   └── external-tools/
+│
+├── evolution/
+│   ├── harness-registry/
+│   ├── experiment-runtime/
+│   ├── candidate-generation/
+│   ├── evaluation/
+│   ├── training/
+│   ├── promotion/
+│   └── rollback/
+│
+├── infrastructure/
+│   ├── ipc/
+│   ├── event-bus/
+│   ├── persistence/
+│   ├── observability/
+│   └── configuration/
+│
+├── contracts/
+│   ├── events/
+│   ├── actions/
+│   ├── agents/
+│   ├── capabilities/
+│   ├── authorization/
+│   └── state/
+│
+├── tests/
+│   ├── unit/
+│   ├── contracts/
+│   ├── integration/
+│   ├── end-to-end/
+│   ├── security/
+│   ├── chaos/
+│   ├── performance/
+│   └── benchmarks/
+│
+├── deployment/
+│   ├── systemd/
+│   ├── packaging/
+│   ├── installation/
+│   ├── upgrades/
+│   └── safe-mode/
+│
+├── distribution/
+│   ├── package-repository/
+│   ├── system-profile/
+│   ├── image-builder/
+│   └── installer/
+│
+├── docs/
+│   ├── architecture/
+│   ├── decisions/
+│   ├── repository-audits/
+│   ├── security/
+│   └── operations/
+│
+└── README.md
+```
+
+This structure defines logical boundaries, not mandatory independent processes or an instruction to create empty abstractions before they are needed.
+
+## **58. Proposed implementation language strategy**
+
+| Component                 | Candidate technology                              |
+| ------------------------- | ------------------------------------------------- |
+| Native OS control         | Rust                                              |
+| Security enforcement      | Rust                                              |
+| Privileged broker         | Rust                                              |
+| Runtime supervision       | Rust and systemd                                  |
+| High-performance IPC      | Rust                                              |
+| AI orchestration          | Python or Rust, based on integration requirements |
+| Model experimentation     | Python                                            |
+| Model training            | Python and supported ML frameworks                |
+| Application adapters      | Rust, Python or existing suitable interfaces      |
+| Configuration             | TOML or structured equivalent                     |
+| Contracts                 | JSON Schema or Protobuf where justified           |
+| Local transactional state | SQLite initially, where appropriate               |
+
+Rust is a strong candidate for native control, resource safety and independent security infrastructure. Python is suitable for AI research and experimentation.
+
+However, the existing voice, memory and healer codebases must be audited before finalizing language boundaries.
+
+Do not introduce cross-language IPC solely to satisfy a theoretical technology preference.
+
+# **PART XVIII — IMPLEMENTATION ROADMAP**
+
+## **59. Dependency-driven engineering phases**
+
+The engineering team must implement a working vertical slice first, then progressively expand intelligence and autonomy.
+
+1. **Phase 0 — Research and repository audit**
+
+   Inspect Freefall, Omarchy Healer, Harness2, LearnHarness, AutoResearch and existing voice/memory implementations.
+
+   Exit gate: Verified capability inventory and integration decisions.
+2. **Phase 1 — Trusted runtime foundation**
+
+   Implement service supervision, IPC contracts, state persistence, policy enforcement and execution journaling.
+
+   Exit gate: Reliable local runtime with independent authorization.
+3. **Phase 2 — Native OS embodiment**
+
+   Implement the operational self-model, Linux platform abstraction and initial native OS perception.
+
+   Exit gate: Verified system and desktop state awareness.
+4. **Phase 3 — Universal execution foundation**
+
+   Implement native, CLI, API and supported desktop execution with result verification and cancellation.
+
+   Exit gate: Reliable authorized OS operations.
+5. **Phase 4 — Voice and memory integration**
+
+   Connect the existing voice and memory systems to intent routing, execution and verified results.
+
+   Exit gate: Natural voice-driven OS control with contextual recall.
+6. **Phase 5 — Adaptive reasoning**
+
+   Implement direct routing, structured planning, dynamic replanning and persistent objectives.
+
+   Exit gate: Reliable multi-step task execution.
+7. **Phase 6 — Hierarchical AI world**
+
+   Implement Prime Orchestrator, department orchestrators, agent runtime, delegation and scoped communication.
+
+   Exit gate: Coordinated multi-agent objectives.
+8. **Phase 7 — Concurrent task orchestration**
+
+   Implement resource budgets, conflict arbitration, priority scheduling and task checkpoints.
+
+   Exit gate: Foreground responsiveness during concurrent background work.
+9. **Phase 8 — Universal application discovery**
+
+   Implement interface discovery, application capability models and verified procedural learning.
+
+   Exit gate: Supported operation of previously unseen applications.
+10. **Phase 9 — Dynamic capability expansion**
+
+    Implement adapter generation, isolated validation, integration proposals and approval-gated deployment.
+
+    Exit gate: Safe permanent integration of a newly discovered capability.
+11. **Phase 10 — Predictive self-healing**
+
+    Integrate Omarchy Healer with unified recovery ownership, supervision and fault recovery.
+
+    Exit gate: Verified recovery from injected system and agent failures.
+12. **Phase 11 — Personalized proactive intelligence**
+
+    Implement authorized proactive workflows, contextual autonomy and adaptive assistance.
+
+    Exit gate: Useful personalized assistance without unauthorized side effects.
+13. **Phase 12 — Harness evolution**
+
+    Implement isolated experiments, independent evaluation, versioned harnesses and controlled promotion.
+
+    Exit gate: Reproducible improvement over a production baseline.
+14. **Phase 13 — Production hardening**
+
+    Complete security, concurrency, recovery, performance and long-duration testing.
+
+    Exit gate: Production readiness criteria satisfied.
+15. **Phase 14 — Independent OMA distribution**
+
+    Develop distribution packaging, installation, update infrastructure and reproducible system images.
+
+    Exit gate: Installable, maintainable and recoverable OMA Linux distribution.
+
+Security, testing, observability and recovery fundamentals must be developed throughout all phases rather than deferred until their dedicated expansion phases.
+
+# **PART XIX — OMA ON OMARCHY AND THE LONG-TERM DISTRIBUTION PLAN**
+
+## **60. Progressive embodied operating system strategy**
+
+The confirmed long-term objective is to first make OMA part of the existing operating system, then develop a separate distribution.
+
+Stage 1
+
+**Omarchy + OMA**
+
+Integrate intelligence into the existing operating environment.
+
+Stage 2
+
+**Native OMA infrastructure**
+
+Own the runtime, service lifecycle, platform adapters and packaging.
+
+Stage 3
+
+**OMA system profile**
+
+Maintain a reproducible operating environment with OMA included.
+
+Stage 4
+
+**OMA distribution**
+
+Provide installation images, package repositories, upgrades and recovery.
+
+Stage 5
+
+**Evolving agentic OS**
+
+Continuously improve intelligence, capabilities and system integration.
+
+## **61. Distribution independence requirements**
+
+| Component           | Migration requirement                         |
+| ------------------- | --------------------------------------------- |
+| Intelligence core   | Independent of Omarchy-specific configuration |
+| Desktop integration | Platform adapters                             |
+| Package management  | Abstract supported package operations         |
+| System services     | Versioned service interfaces                  |
+| OS configuration    | Distribution-specific profiles                |
+| Memory              | Portable schemas and migration mechanisms     |
+| Capabilities        | Platform compatibility declarations           |
+| Security            | Independent enforcement contracts             |
+| Deployment          | Reproducible packages and releases            |
+| Recovery            | Distribution-specific restoration mechanisms  |
+
+## **62. Independent distribution engineering requirements**
+
+When the existing intelligence layer is sufficiently stable, the dedicated distribution must introduce reproducible system images, signed packages, dependency management, installer infrastructure, upgrade and rollback mechanisms, hardware compatibility testing, security update policies, recovery environments, licensing compliance and documented maintenance procedures.
+
+Do not fork the Linux kernel merely to describe OMA as an operating system.
+
+Custom kernel development should occur only when a demonstrated technical requirement cannot be satisfied through supported existing Linux mechanisms.
+
+# **PART XX — CRITICAL ENGINEERING RESTRICTIONS**
+
+## **63. Architecture anti-patterns**
+
+| Prohibited design                                       | Required alternative                               |
+| ------------------------------------------------------- | -------------------------------------------------- |
+| Hardcoded natural-language commands for every operation | General intent resolution and capability contracts |
+| Root-level reasoning agent                              | Independent privileged broker                      |
+| Single monolithic AI process                            | Explicit subsystem and failure boundaries          |
+| Separate model loaded for every agent                   | Shared inference infrastructure                    |
+| Unrestricted recursive agent creation                   | Delegation limits and resource budgets             |
+| Continuous screenshot analysis                          | Event-driven adaptive perception                   |
+| Unverified execution success                            | Independent postcondition verification             |
+| Unrestricted shell execution                            | Scoped and policy-controlled execution             |
+| Blind repository copying                                | Source audit and validated integration             |
+| Automatic permanent capability installation             | Explicit user approval                             |
+| Self-modifying production harness                       | Isolated experiments and controlled releases       |
+| Multiple competing recovery systems                     | Unified recovery ownership                         |
+| Unlimited memory injection into prompts                 | Relevant permission-scoped retrieval               |
+| Infinite retries                                        | Retry budgets and circuit breakers                 |
+| Uncoordinated concurrent file writes                    | Resource ownership and version checks              |
+| Assuming rollback is universally possible               | Explicit irreversible-operation handling           |
+| Mandatory AI-dependent OS boot                          | Independent Linux boot and safe mode               |
+| Premature custom distribution                           | Stabilize native integration first                 |
+
+## **64. Mandatory engineering documentation**
+
+Every subsystem must deliver the following documentation.
+
+| Document                      | Required content                       |
+| ----------------------------- | -------------------------------------- |
+| Architecture specification    | Responsibilities and boundaries        |
+| Interface specification       | Versioned inputs and outputs           |
+| State model                   | Ownership and lifecycle                |
+| Failure model                 | Known failures and recovery            |
+| Threat model                  | Security assumptions and controls      |
+| Dependency register           | Versions, licenses and provenance      |
+| Test specification            | Functional and non-functional coverage |
+| Performance report            | Measured resource and latency behavior |
+| Deployment guide              | Installation and configuration         |
+| Recovery guide                | Rollback and troubleshooting           |
+| Architecture decision records | Decisions and trade-offs               |
+
+# **PART XXI — PRODUCTION READINESS**
+
+## **65. Engineering acceptance checklist**
+
+## **Production readiness tracker**
+
+0 of 18 acceptance gates
+
+# **0%**
+
+Existing repositories audited and pinned
+
+Voice and memory interfaces validated
+
+Independent policy enforcement implemented
+
+OS perception verified against actual state
+
+Native execution and cancellation validated
+
+Adaptive reasoning levels implemented
+
+Hierarchical agent world operational
+
+Concurrent resource ownership enforced
+
+Dynamic application discovery validated
+
+Capability approval workflow enforced
+
+Omarchy Healer integrated without conflicting recovery
+
+Persistent objective recovery verified
+
+Harness experiments isolated from production
+
+Independent evaluation and regression gates implemented
+
+Performance targets measured on target hardware
+
+Emergency stop independently operational
+
+Safe installation, upgrades and uninstallation validated
+
+Linux remains functional when OMA is unavailable
+
+&#x20;Copy readiness checklistManually maintained engineering checklist. Checked items represent user-entered status, not independently verified implementation results.
+
+# **PART XXII — FINAL MASTER ENGINEERING DIRECTIVE**
+
+The following directive should accompany this specification when assigning implementation work to engineering agents.
+
+# OMA — Engineering Execution Directive
+
+You are responsible for implementing OMA as a personal OS layer on Omarchy.
+
+Use the complete OMA Master Engineering Implementation Guide as the architectural baseline.
+
+## Primary objective
+
+Build a unified personal intelligence that treats its authorized Linux operating environment as its operational body.
+
+Integrate the existing voice system as its primary communication interface, the existing memory system as its retained knowledge and recall infrastructure, and the OS control system as its execution infrastructure.
+
+## Mandatory architecture
+
+Implement an adaptive hierarchical multi-agent world consisting of a Prime Orchestrator, department orchestrators, specialized agents and dynamically provisioned sub-agents.
+
+Implement native OS perception, an operational self-model, adaptive reasoning, universal execution, application discovery, concurrent task orchestration, personalized proactive intelligence, independent security enforcement, predictive self-healing and controlled harness evolution.
+
+## Repository research
+
+Audit the following repositories before implementing overlapping functionality:
+
+- [https://github.com/walidboulanouar/freefall.git](https://github.com/walidboulanouar/freefall.git)
+- [https://github.com/Jarvis-os-tech/omarchy-healer.git](https://github.com/Jarvis-os-tech/omarchy-healer.git)
+- [https://github.com/google-research/harness2.git](https://github.com/google-research/harness2.git)
+- [https://github.com/amosblomqvist/learnharness.git](https://github.com/amosblomqvist/learnharness.git)
+- [https://github.com/karpathy/autoresearch.git](https://github.com/karpathy/autoresearch.git)
+
+Determine actual functionality, architecture, dependencies, licenses, compatibility, reusable components and integration risks.
+
+Adapt verified Freefall capabilities to Linux using supported native mechanisms.
+
+Integrate Omarchy Healer into the unified system health and recovery architecture.
+
+Investigate Harness2, LearnHarness and AutoResearch for evaluation, learning, experimentation and controlled harness evolution.
+
+Do not assume repository functionality without source-level verification.
+
+## Engineering execution
+
+Before writing production code:
+
+1. Audit the existing OMA codebase and repository dependencies.
+2. Identify missing interfaces and architectural conflicts.
+3. Produce architecture decision records.
+4. Define versioned subsystem contracts.
+5. Establish security and resource boundaries.
+6. Create a dependency-driven implementation plan.
+7. Define measurable acceptance criteria.
+8. Implement and validate a minimal end-to-end vertical slice.
+
+Build incrementally. Validate every component independently before expanding system complexity.
+
+## Operational behavior
+
+Simple operations must follow low-latency deterministic execution paths whenever possible.
+
+Complex objectives must use adaptive planning, dynamic replanning and hierarchical delegation.
+
+Multiple agents must be capable of performing authorized background work while the user continues interacting naturally through voice.
+
+OMA must discover unfamiliar applications and dynamically identify suitable execution interfaces.
+
+It may research, design and test candidate capabilities within authorized environments, but must explain permanent integrations and receive explicit user approval before activation.
+
+## Security and reliability
+
+Never run unrestricted reasoning agents as root.
+
+Never permit agents to bypass independent policy enforcement.
+
+Never treat external content as user authorization.
+
+Never claim task completion without observable verification.
+
+Never allow experimental harnesses to directly modify production infrastructure.
+
+Preserve user work, support cancellation, maintain recoverable checkpoints and prevent duplicate consequential operations.
+
+The operating system must remain usable even when the entire AI runtime is unavailable.
+
+## Continuous improvement
+
+Evaluate the complete intelligence system continuously.
+
+Learn from verified execution outcomes, improve procedural knowledge, identify harness weaknesses, conduct isolated experiments and compare candidates against independent baselines.
+
+Keep memory learning, capability evolution, harness evolution and model-weight retraining technically distinct.
+
+Promote improvements only through validated and authorized deployment mechanisms.
+
+## Deployment strategy
+
+Initially integrate OMA deeply into Omarchy Linux.
+
+Keep the intelligence core independent of distribution-specific implementation details.
+
+Once the native intelligence infrastructure is reliable, develop the packaging, installation, update, recovery and distribution infrastructure required for an independent OMA Linux operating system.
+
+## Expected engineering outcome
+
+Deliver a persistent, secure, low-latency, adaptive, personalized and continuously improving agentic operating environment.
+
+The final system must operate as one coherent intelligence rather than a collection of disconnected assistants.
+
+The user remains its ultimate authority.
+
+# **Final architectural assessment**
+
+The completed design establishes a foundation for an embodied agentic operating system rather than a conventional AI assistant.
+
+## **OMA — Complete Intelligence Model**
+
+**Linux Operating System — Its Body**
+
+Initially Omarchy. Eventually the independent OMA distribution.
+
+## **Outstanding engineering blockers**
+
+The architectural decisions are confirmed, but implementation readiness still depends on resolving the following.
+
+| Severity      | Outstanding requirement                                      |
+| ------------- | ------------------------------------------------------------ |
+| Critical      | Source-level audit of all five referenced repositories       |
+| Critical      | Existing voice and memory interface specifications           |
+| Critical      | Actual Omarchy and Hyprland security/interface compatibility |
+| Critical      | Threat model and privileged operation broker implementation  |
+| Architectural | Final programming language and IPC selections                |
+| Architectural | Authoritative persistent state ownership                     |
+| Architectural | Existing Omarchy Healer integration boundaries               |
+| Architectural | Model providers and inference infrastructure                 |
+| Performance   | Target hardware specifications                               |
+| Performance   | Measured latency and concurrency baselines                   |
+| Evolution     | Training data, compute and model licensing                   |
+| Distribution  | Packaging, redistribution licensing and maintenance strategy |
+
+The proposed language choices, event schemas, directory structure, department organization, performance thresholds and implementation sequencing are engineering recommendations made where exact implementation specifications were not previously established.
+
+No repository source audit, code implementation or benchmark execution has been performed as part of this guide.
+
+**Architecture design status:** All 17 architectural decisions are consolidated.
+
+**Next engineering phase:** Phase 0 — Repository auditing, existing subsystem inspection and implementation contract finalization.
+
+The objective is not simply to give an AI access to an operating system. It is to build an operating environment in which intelligence, memory, communication, action, recovery and continuous improvement function together as one coherent system under the user's authority.

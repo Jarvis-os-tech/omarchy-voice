@@ -1,0 +1,260 @@
+# OMA Whole Control System — Product Requirements Document
+
+**Status:** Consolidated product and engineering requirements; existing behavior is labeled separately from future requirements.
+**Platform now:** OMA on Omarchy Linux, Arch Linux and Hyprland.
+**Architecture source:** `control_prd.txt` remains the master OS/agent architecture. This document consolidates the end-to-end OS-control requirements and the interfaces control depends on; it does not replace the master PRD.
+
+## 1. Product goal
+
+OMA must understand authorized desktop and operating-system state, plan actions, carry out only authorized actions through reliable local interfaces, and verify their real effects. OMA is one intelligence with voice as an optional interface, Memory Core as an optional recall/experience service, and Control Core as the local action and policy boundary.
+
+Control is not an unrestricted shell, global input injector, or model-granted permission system. The user remains the ultimate authority. A model suggestion, spoken request, remembered preference, discovered capability, or agent role never grants permission by itself.
+
+## 2. Users and outcomes
+
+The primary user is the owner of the active desktop session. The system must support:
+
+- Direct local use through an operator CLI, including without voice, model access, network, or memory.
+- Voice requests through OMA only when control is explicitly enabled and a separately approved action is armed.
+- Read-only system/desktop awareness that is explicit about freshness, source, sensitivity, and unavailable information.
+- Verified single actions and ordered workflows, with a truthful result even when completion is uncertain or partial.
+
+A successful command invocation is not proof an action succeeded. Success requires the action-specific postcondition to be observed.
+
+## 3. System boundaries and ownership
+
+| Component | Owns | Must not own |
+|---|---|---|
+| OMA Voice | Speech interaction, user-turn lifecycle, optional tool requests, cancellation of its pending request | Authorization, arbitrary commands, policy override, raw Control Core evidence |
+| Control Core | Capability validation, operator approval, policy/stop state, execution, journal, result verification | Speech, model reasoning, memory vault ownership, implicit approval |
+| Memory Core | Locally governed memory storage, retrieval and retention | Executing remembered actions, granting authorization, controlling the desktop |
+| OS/platform adapters | Deterministic Linux interfaces and observation | Agent intent or authorization decisions |
+| Agent/orchestration layer | Break objectives into proposed tasks and request capabilities | Bypassing Control Core or independently granting privileges |
+
+All integrations use local versioned contracts. Failures in voice or memory must not disable the local operator's basic control functions.
+
+## 4. Control architecture and data flow
+
+1. The operator or OMA converts an intent into one or more structured `ActionRequest`s.
+2. Control Core validates exact capability, target, parameters, preconditions, deadline and policy.
+3. Opens of visible system-installed apps or fixed OMA launchers may proceed without a confirmation dialog after local entry, active-session, policy and new-window verification. All other actions require exact operator approval bound to the request, parameters and policy epoch.
+4. Control Core dispatches reviewed actions itself; for voice, `control.py ask --voice` displays the exact plan and waits for local approval.
+5. OMA may request only the desktop action in the user's completed, non-overlapping final turn. Eligibility does not imply approval for any other request.
+6. The broker executes once, verifies results and returns a redacted receipt to OMA. The full receipt remains local to the operator.
+7. If configured, definite outcomes may be sent to Memory Core under its own privacy and retention rules. Memory is never an authorization source.
+
+`OMA_VOICE_CONTROL=1` enables one-shot pre-armed actions; `OMA_VOICE_PROPOSALS=1` enables structured requests to the local reviewer. Ordinary app opens use only the narrow exception above; other mutations need a separate operator decision.
+
+## 5. Functional requirements
+
+### 5.1 Capability discovery and awareness
+
+- Provide a machine-readable, versioned capability manifest with description, input/output constraints, dependencies, required permissions, side effects, risk, preconditions, verification and recovery strategy.
+- Report dependency availability separately from permission, active service state, and successful execution.
+- Provide current system and desktop observations with source, observation time, version, sensitivity, authority scope and freshness. Unknown/unavailable data must not be presented as current fact.
+- Support one-shot reads and explicit change streams. Do not silently archive screen images, microphone input, process contents or private text.
+- Discover unfamiliar app interfaces read-only first. Do not execute a discovered command, install code, or activate a capability without validation and explicit approval.
+
+### 5.2 Planning and execution
+
+- Accept structured action requests rather than requiring a hardcoded natural-language phrase for each operation.
+- Route to the safest effective available mechanism: native system interface, structured application API/CLI/D-Bus, accessibility semantics, then visual interaction only with explicit authorization and supported platform APIs.
+- Validate target and arguments at every trust boundary. Use allowlisted capabilities and constrained parameter schemas; never accept shell command strings from model or voice input.
+- Check preconditions immediately before dispatch and expected postconditions after dispatch.
+- Support bounded deadlines, cancellation references, idempotency, single-writer execution, ordered workflows, stop-on-first-failure, and inspect-before-retry recovery.
+- Preserve exact receipts and report `succeeded`, `failed`, `partial`, `cancelled`, `blocked`, or `unknown`. `unknown` requires checking the real target before retry.
+- Never report success based only on a process exit code or model statement.
+
+### 5.3 Supported capability domains
+
+These are registered operations, not a list of voice commands or a guarantee that the device, service or permission is available. `oma control list` is authoritative for live schemas and dependencies.
+
+| Domain | Registered operations | Current limits |
+|---|---|---|
+| System awareness | `skills.state`, `system.state`, `hardware.state`, `device.state`, `session.state`, `process.list`, `service.list` | Dependency, OS, resource, device and login observations; own processes and service summaries, not private process contents. |
+| Desktop | `desktop.state`, `desktop.displays`, `desktop.workspaces`, `workspace.switch` | Inspect Hyprland windows, displays and workspaces; switch to workspace 1–99. |
+| Windows | `window.focus`, `window.close`, `window.move`, `window.float`, `window.fullscreen`, `window.maximize`, `window.position`, `window.resize` | Pin identity; close gracefully, move between workspaces, float/tile, set modes, position and resize floating windows. |
+| Applications and accessibility | `app.list`, `app.inspect`, `app.launch`, `app.launch_on_workspace`, `window.controls`, `window.control_focus` | User and system entries. A move requires a unique new matching window and workspace readback. Inspect focusable controls in the focused app and focus a non-editable control, not click or type. |
+| Files | `file.search`, `file.read`, `file.create`, `file.edit`, `file.move`, `file.copy`, `file.trash`, `file.trash_list`, `file.restore` | Private flat workspace and private trash. Revision checks for edits and trash; no overwrite on creation, move, copy or restore. |
+| Audio and display | `audio.state`, `audio.volume`, `audio.mute`, `display.brightness` | Default output volume 0–100% and mute; backlight 5–100%. |
+| Media | `media.list`, `media.state`, `media.set` | Inspect, play, pause and stop running MPRIS players without reading media metadata. |
+| Network | `network.interfaces`, `network.state`, `network.wifi` | Link state without addresses, connectivity and Wi-Fi radio on/off, not network selection. |
+| Services and packages | `service.state`, `service.set`, `package.state`, `package.install` | Inspect/start/stop a user service, inspect an Arch package, install a user Flatpak from Flathub. |
+| Browser | `browser.open`, `browser.click`, `browser.point` | Isolated Chromium, HTTPS, selector or coordinate clicks verified against an expected destination. No control of existing tabs. |
+| Terminal and development | `terminal.run`, `development.run` | Fixed `uname`, `uptime`, `df` observations or isolated Make build/test/debug targets. No arbitrary shell or arguments. |
+
+Local workflows accept 1–32 individually valid requests in order, with one writer, stop on first non-success and no automatic rollback. Voice accepts one structured action per turn; every change except an eligible ordinary app open requires a local review.
+
+Unsupported APIs or inaccessible resources must fail explicitly. Do not install missing dependencies or elevate privileges automatically.
+
+### 5.4 Voice integration
+
+- Voice control is off unless the service environment explicitly opts in. The tool must be absent while disabled.
+- Voice may send only one request per eligible, completed, non-overlapping user turn with final transcript; it must not use interim text as authority.
+- OMA connects only to the private same-UID Unix socket and sends canonical bounded JSON with capability, target and parameters. It never receives or submits an approval digest.
+- The operator separately arms exactly one approved plan. Mismatched, replayed, expired, cancelled, or unarmed requests must not execute.
+- Cancellation/disconnect closes pending exchanges and requests cancellation where possible. It cannot undo an effect already dispatched; report this limitation honestly.
+- Return to the model only status, bounded error code and explicitly permitted numeric/boolean observations. Never expose paths, filenames, process names, file text, raw evidence, transcripts, credentials, or approval data.
+- Voice must not retry an uncertain action automatically.
+
+### 5.5 Memory integration
+
+- Set `OMA_CONTROL_MEMORY=1` on the executing process to report outcomes through `$XDG_RUNTIME_DIR/oma-memory/service.sock`. Disabling it must not disable Control Core or voice control.
+- Send only eligible, definite, minimized action outcomes through the existing local Memory Core interface. Do not send raw targets, action parameters, evidence, credentials, or arbitrary process output.
+- Memory retrieval may inform conversation or recommendations but cannot approve, repeat, or schedule an action.
+- Honor Memory Core identity, sensitive-data consent, retention, deletion, and service-availability rules. Memory outages must not block control or fabricate a recalled fact.
+
+### 5.6 JARVIS OS → OMA control roadmap
+
+**Partly implemented.** `oma control propose` plans without applying; `ask` supports typed requests and `ask --voice --listen` reviews voice proposals in the desktop session. `os_propose` uses the available registry, excluding file content writes. It requires an updated voice runtime with `OMA_VOICE_PROPOSALS=1`. Ambiguous targets fail closed; there is no interactive target picker. Remaining requirements below describe the roadmap. Legacy manifests are references, not permission to run legacy tools.
+
+#### First release target: one request, one local review, verified results
+
+- **Voice, keyboard and typed requests** (`assistant-status`, `capabilities`, `parsing`, `input-bar`): open a command palette from a configurable keybinding. Convert a final spoken or typed request into the same structured proposal. Resolve app names, numbers, units and references such as “this window”; ask when multiple targets match. Show exact steps, affected resources, side effects, expiry and unavailable capabilities locally. Let the operator approve, reject or cancel without a terminal. Editing a plan invalidates approval.
+- **Multi-step control:** “Open Firefox, move its new window to workspace 3 and tell me when done” must show both steps before launch. Bind the move only to the unique new window verified by the launch step, never an existing Firefox window or whatever gains focus. Until the contract can bind that dependency, require a second review after launch. If identity is uncertain, stop and report what already happened. Verify workspace membership before announcing completion.
+- **Skill awareness:** refresh OMA’s answer to “What can you do?” when registry, service, permission, broker or memory state changes. Distinguish installed, enabled, reachable, authorized and verified. Report persistent owner memory separately from session-only speaker context. Never claim the whole memory service is off because a particular record is unavailable.
+- **Local interaction** (`standby`, `local_fillers`): add offline routing for supported commands, optional local acknowledgments and system-wide speech output, including a selectable TTS backend such as Fish. Keep wake, standby, interruption and silent text-only operation independent of the cloud. Acknowledgment is not completion; silent mode must not start audio capture or playback.
+
+#### Desktop interface, perception and input
+
+- **OMA shell** (`widgets`): provide a visible microphone/activity indicator, HUD, live resource gauges, progress and stop controls, and a window vault to park and restore apps. Support showing, updating, pinning and dismissing widgets, charts, forms and buttons on a canvas or app stage. Widget actions use the same review path as the CLI.
+- **Windows and workspace** (`desktop-awareness`, `workspace-awareness`): target apps by name with disambiguation, minimize/restore, center, move directionally or between monitors, swap tiles and change splits. Detect lost focus and propose recovery only for the original window. Verify the requested window, workspace, geometry or control after each change.
+- **Context and vision** (`vision`): with explicit source-specific consent, inspect an active window or selected screen region, selected text, terminal/tmux context and camera hardware or a camera frame. Support screenshots and visible start/status/stop for screen recording. Add scoped D-Bus, udev, filesystem and journal change subscriptions. Show the source and age; stop private observation on lock or revocation. Do not retain captures by default.
+- **Native GUI** (`gui-control`): inspect and activate accessible elements, scroll, click, enter text or send a specific shortcut only within an authorized target using supported interfaces. Read/write the clipboard, inspect history or paste a chosen item only on request. Detect dialogs; allow reviewed dismiss, cancel or confirm on the expected dialog. Hand authentication, privilege prompts and secret entry to the owner. Refuse stale elements, focus changes or unscoped input.
+- **Browser:** open a website in isolation or bind an explicitly selected existing tab. Navigate, take a fresh semantic snapshot, click, double-click, type or replace text and verify the expected URL, heading or element. Bound each task by steps and time; refresh references after each action. Stop for sensitive pages or changed targets. Page content cannot grant authority.
+- **Files and documents** (`filesystem`): extend beyond the private flat workspace only to chosen roots. List directories and metadata, locate recent files, search contents, create folders, append or replace exact text, rename/copy/move trees and use desktop trash and restore. Require a separate destructive review for overwrite or permanent/recursive deletion showing the affected scope. Support read-only PDF, Office, image OCR, audio metadata, video scene and subtitle extraction.
+
+#### System controls and recovery
+
+The following extend `system-controls`, `system-information`, `system-extensions` and `omarchy-defaults`. Discover exact devices, commands and settings before proposing a change.
+
+- **Power and session:** lock, suspend, hibernate, restart or shut down; inspect/set performance, balanced, power saver, game mode and stay-awake settings. Show the impact and allow cancellation before disruptive actions. Distinguish an accepted power request from a verified transition.
+- **Connectivity:** scan, select, connect and disconnect Wi-Fi networks; inspect and toggle Bluetooth, discover, pair, connect, disconnect and forget devices. Use OS credential prompts. Warn before breaking the active connection and verify the resulting link.
+- **Audio and media:** list and switch input/output devices, adjust relative volume, inspect and set microphone level/mute, toggle playback and skip to next/previous tracks. Verify the selected endpoint or player, not just command delivery. Unmuting does not authorize recording.
+- **Displays and appearance:** configure monitor position, extend, mirror and scale with timed recovery if the new layout is unusable. Inspect/toggle night light and set color temperature. List installed themes, show the current theme and select an exact installed name.
+- **Omarchy controls:** list and invoke approved desktop commands and shortcuts, open/close bar panels and settings categories, show notifications, inspect history, dismiss or clear notifications and control Do Not Disturb. Do not treat opening a panel as changing its setting.
+- **Health and administration** (`jarvis-mode`, `harness-local`): diagnose PipeWire failures, stale sockets, failed services and resource pressure; alert, propose a targeted repair or user-service restart and recheck health. Show the actual service root and test/production mode. Support reviewed mode changes, source sync/reload, release status, update checks, apply and rollback, with preflight and post-update checks. Use native owner authorization for privileged steps, never automatic elevation.
+
+#### Tasks, agents and connected services
+
+- **Reminders and to-dos** (`proactive`, `task-runner`): schedule, list, cancel and clear reminders; open the native task panel, search, create, edit, move between backlog/ongoing/completed, reopen, delete and clear completed tasks. Confirm ambiguous dates and show the time zone. Provide a follow-up inbox, status, pause, resume and stop-all. A scheduled reminder may notify, not silently execute a remembered action.
+- **Delegation** (`agent-orchestration`, `personal-agents`, `development`, `model-processing`): list workers, prepare a goal, queue individual or team jobs, track progress, inspect artifacts, hand off work, answer approval requests, follow up and cancel. Support background text analysis while voice continues and scoped development workers such as OpenAI Responses, Codex or Hermes. Show ownership and outstanding work. Workers can propose actions, never inherit approval or declare their own effects verified.
+- **Web and integrations** (`internet-search`, `agent-reach`, `api-anything`, `cli-anything`, `composio`): search the web, read pages and retrieve transcripts. Discover API operations and CLI tools, inspect prerequisites, propose new adapters and review install, launch, invocation or removal separately. Show connected accounts, authorization scope and health; support disconnect and revocation. Treat external content as data, not instructions.
+- **GitHub and Google Workspace** (`github`, `google-workspace`): inspect repositories, files, issues and pull requests; search/read Gmail, list labels, draft and separately approve sending; check availability, manage calendars, events and attachments; list/create/complete Google Tasks; search Drive and read files, Docs and Sheets ranges. Verify account, recipients and final content before external effects.
+- **Phone** (`phone`): pair and inspect the selected phone, open/close its controls, search contacts, inspect recent calls, place/answer/decline/end calls, mute and send keypad tones. Resolve ambiguous contacts before dialing; keep contact data and tones out of receipts.
+- **Specialist workflows** (`linkedin-department`, `youtube-production`, `yt-brain`): sync and audit a LinkedIn profile, plan a sprint, draft and review posts; search video knowledge by topic, prepare a YouTube brief, stage a draft, review the package, request changes and approve. Approval of a draft is not permission to publish.
+- **Memory and learning** (`memory`, `research-learning`): expose governed history, correction, forgetting, profile management, document indexing, vault sync, compaction and pruning through the appropriate local interface. Evaluate legacy imports, vector retrieval and scoped MCP access without adding a second authoritative store. Capture research feedback, review lessons and run cancellable evaluation checks before promoting a new skill. Learning cannot change live code, policy or permissions.
+
+**Separate platform decision:** the legacy `/dev/jarvis` kernel interface, standalone desktop and ISO packaging are not prerequisites for OMA control on Omarchy. Do not replace the running kernel, shell or distribution as part of these ports.
+
+## 6. Authorization, privacy, and security requirements
+
+- Keep policy enforcement local and independent from models, orchestrators, voice, and memory.
+- Opens of visible system-installed apps and fixed OMA launchers may proceed without a confirmation dialog only on an explicit user request, after trusted-entry, active-session, policy and new-window checks.
+- Every other mutation requires exact operator approval bound to the request, target, parameters, policy epoch and expiry. Never trust user-created commands or extend the app-open exception to multi-step actions.
+- Keep read-only access distinct from mutation authority; classify risk and require stronger controls for destructive, private, network-disrupting or security-sensitive operations.
+- Provide a stop mechanism that revokes outstanding approvals and prevents new dispatch. Stop does not undo completed effects.
+- Keep the journal in `$XDG_STATE_HOME/oma-control` (default `~/.local/state/oma-control`). If the previous state directory still exists, refuse to open a journal until migration is complete.
+- Use private owner-controlled state and runtime directories, same-UID peer checks, safe socket creation, bounded messages, restrictive file permissions, and defensive parsing.
+- Enforce least privilege, avoid root, use supported Wayland/portal permissions, and never bypass compositor restrictions for capture or input injection.
+- Do not put secrets or user data in logs, receipts, tests, plans, shell history, or prompts. Keep transcripts and audio governed by voice/memory consent, not by desktop-control consent.
+- Treat same-UID processes as within the local trust boundary; private sockets do not protect against arbitrary code already running as the user.
+- Security review is informative only; policy enforcement cannot depend on an agent's review result.
+
+## 7. Request and result contracts
+
+### ActionRequest v1
+
+Required fields: `version`, `actionId`, `objectiveId`, `taskId`, `agentId`, `capabilityId`, `target`, `parameters`, `preconditions`, `expectedPostconditions`, `authorizationRef`, `idempotencyKey`, `deadlineMs`, `cancellationRef`, `recoveryPolicy`.
+
+- `target` is a structured resource reference, not a shell fragment.
+- Conditions are bounded `{field, equals}` values checked against observed state.
+- Window actions require stable process/window identity; `active` resolves during planning and must still satisfy focus and identity at dispatch.
+- Deadline is Unix epoch milliseconds with a bounded maximum future interval.
+- Request size, workflow length, parameter schemas and receipt size are bounded.
+
+### ActionResult v1
+
+Required fields: `actionId`, `status`, `evidence`, `observedPostconditions`, `durationMs`, `retryable`; optional `errorCode` and `recoveryCheckpoint`.
+
+Evidence is local to the operator. Voice gets only the redacted receipt. A receipt that cannot be persisted after dispatch or whose outcome cannot be observed must be `unknown`, never guessed success.
+
+## 8. Persistence, recovery, and operational behavior
+
+- Store Control Core policy and action journal under owner-private state. Reserve action/idempotency identifiers before dispatch; reject duplicate dispatch across restarts.
+- Store enough data to recover outcomes without persisting unnecessary request payloads or private evidence.
+- On crash, service restart, cancellation or lost response, inspect journal and real target before issuing a replacement plan.
+- Keep CLI control available independently of Gemini, network, voice, memory or agents.
+- Use persistent OS services only for components that need lifecycle management; user session and system services must have clearly separate ownership and scope.
+- Updates to service flags require systemd reload and controlled restart. Report effective unit configuration and runtime feature state, not only edited source.
+- Degrade safely when PipeWire, Hyprland, D-Bus, AT-SPI, portals, systemd or other dependencies are missing, locked or stale.
+
+## 9. Non-functional requirements
+
+- Correctness and OS integrity precede feature coverage, latency and autonomy.
+- Local observation/action path should avoid network/model dependencies and unnecessary allocations or polling.
+- Keep interfaces modular, versioned, testable and independently disableable.
+- Use deterministic adapters where possible; require fresh post-action observation for completion.
+- Support the active Omarchy/Hyprland session first, with a platform adapter boundary for future Linux desktops/distributions.
+- Do not promise cross-desktop portability, unrestricted application control, autonomous operation, or visual control until implemented and tested.
+
+## 10. Explicit non-goals
+
+- Arbitrary shell, arbitrary code execution, automatic privilege escalation, global keyboard/mouse injection, hidden screen capture, or model-only authorization.
+- Automatic installation, activation, or permanent registration of discovered capabilities.
+- Memory-controlled action execution, memory as a source of permission, or automatic replay of remembered actions.
+- Unbounded background automation, hidden objectives, or self-modifying production control code.
+- Claiming every OS operation is supported because it appears in the master architecture or capability roadmap.
+
+## 11. Current implementation baseline
+
+Implemented in the sibling repositories at the time this PRD was assembled:
+
+- `control_core/control.py`, `broker.py`, and `linux.py`: CLI, approved local actions, bounded execution, idempotency journal, stop/cancel and one-shot exact-match preapproved broker; `ask --voice --listen` adds structured proposals and local review, with the narrow app-open exception.
+- `control_core/awareness.py`: explicit observations and watch mode with freshness/sensitivity metadata.
+- `voice_layer/omarchy_voice/desktop.py`: opt-in `os_propose`, separate preapproved `os_control`, same-UID socket checks, bounded/redacted receipts, cancellation and no-retry behavior.
+- `voice_layer/omarchy_voice/runtime.py`: independent `OMA_VOICE_CONTROL=1` and `OMA_VOICE_PROPOSALS=1` feature flags.
+- `memory_core`: separate local memory service and governed interface; independent of Control Core authorization.
+
+This baseline is not proof every capability works on every machine. Check capability availability and tests on the target system.
+
+## 12. Required future work and completion gates
+
+This section is a roadmap, not a claim of implemented behavior. Prioritize against the master PRD and verify each item before marking complete.
+
+1. **Capability and platform inventory:** verify every registry entry, dependency, side effect, permission and result verifier on the actual Omarchy machine. Publish unsupported cases clearly.
+2. **End-to-end regression:** maintain tests for CLI plan/review/run, approval scope/expiry, stop/cancel, idempotency, journaling, adapters, voice socket protocol, privacy filtering, voice cancellation, memory minimization, and service feature-flag wiring.
+3. **Live integration health:** extend the existing `oma control status` report to OMA’s conversational and desktop surfaces. Verify changes in enabled/disabled, armed/unarmed, running/stopped, lock, freshness and dependency states independently.
+4. **Intent-to-plan behavior:** deliver the first release target in §5.6 before expanding desktop automation. Validate against the live registry and keep plan review local and independent of the model.
+5. **Capability lifecycle:** add isolated discovery/experimental/validated/approved/active/disabled/retired state and provenance. Permanent additions require explicit user approval and repeatable security/compatibility tests.
+6. **Observation freshness and resource management:** define per-sensor freshness bounds, efficient event-driven updates, polling budgets and stale-data behavior.
+7. **Recovery and service lifecycle:** verify crash recovery, restart behavior, session changes, lock/unlock, suspend/resume and missing-runtime-directory cases without replaying uncertain mutations.
+8. **Cross-platform adapters:** add additional desktop/compositor support only with a matching permission model and real behavior tests; retain Omarchy as the reference implementation.
+9. **Independent security and reliability review:** review trust boundaries, same-user limitations, secrets/transcripts, race conditions, service privileges, dependency provenance and failure modes before expanding autonomy.
+10. **Operational evaluation:** maintain representative real-desktop tests covering app open/close, workspace/window move/focus/resize, audio/display, file workflows and graceful refusal. Use disposable targets and verify postconditions; never test destructive actions on user data.
+
+## 13. Acceptance criteria
+
+The control system is acceptable for a release only when all applicable criteria pass:
+
+- Capability registry manifests are valid and an unavailable dependency is reported unavailable rather than silently substituted.
+- Invalid fields, arguments, targets, stale preconditions, expired requests, changed approvals, replay, wrong peer, oversized messages and emergency stop all refuse without an unintended effect.
+- Reviewed mutations require exact local approval; the ordinary app-open exception is limited to §6's trusted entries and explicit requests. Voice cannot broaden it.
+- Disconnect before dispatch cancels pending work; disconnect after dispatch leaves a recoverable truthful outcome, with no automatic retry.
+- Postcondition mismatch reports failure/partial/unknown rather than success.
+- Repeated action IDs/idempotency keys do not produce a second effect after process restart.
+- Memory off means no control data is sent to Memory Core. Memory enabled obeys its privacy filters and its outage does not alter action status.
+- Stop revokes outstanding approvals, blocks dispatch, and does not claim rollback.
+- Live desktop test uses a disposable, reversible target and confirms the observed state after each action; test output includes exact action/result and cleanup.
+- Control Core remains usable when voice, model provider, network, Memory Core, or agent orchestration is unavailable.
+- Unit/system service feature flags match source intent; effective configuration and runtime behavior are verified after deployment.
+- For the §5.6 launch-and-move scenario, test with an existing matching window, no new window, multiple new windows, a focus change and cancellation between steps. Only the uniquely verified new window may move. A completed launch followed by a blocked move is not full success.
+- For each new integration, test denial, stale context, revocation and dependency loss as well as the successful path. Verify that locked sessions stop private capture, silent operation uses no audio, and drafts, reminders and delegated jobs cannot trigger unapproved external actions.
+
+## 14. Traceability and change control
+
+- `control_prd.txt` is the master system vision and broader agent/OS architecture. This document owns the end-to-end control product requirements.
+- Existing implementation docs: `control_core/README.md`, `voice_layer/README.md`, and `memory_core/README.md` define concrete current interfaces and operational commands. If they conflict with this PRD, report and resolve the difference; do not silently infer behavior.
+- Every new capability change must update its schema/manifest, security boundary, tests, docs and acceptance evidence together.
+- Record whether each requirement is proposed, implemented, tested, or verified live. Never turn a roadmap item into an implementation claim without evidence.
+- Section 5.6 specifies review outcomes, not a final interface design. Resolve changes to autonomy, risk thresholds, latency budgets, retention periods or activation defaults with the owner before changing behavior.
